@@ -1,9 +1,14 @@
 <!DOCTYPE html><html lang="de"><head><meta charset="UTF-8"><title>Normaflow – SIA 382/1</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Signika:wght@300;400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&display=swap');
+/* Coluna: @font-face { font-family:'Coluna'; src:url('../fonts/Coluna.woff2') format('woff2'); } */
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--nf-black:#1c1c1a;--nf-white:#ffffff;--nf-gray-50:#f5f4f2;--nf-gray-100:#edece9;--nf-gray-200:#d9d7d2;--nf-gray-400:#9a9890;--nf-gray-600:#5c5a54;--nf-gray-800:#2e2d29;--nf-accent:#e05a1e;--nf-accent-light:#fdf0ea;--nf-green:#1a5c30;--nf-green-bg:#e3f5e9;--nf-red:#8c1c1c;--nf-red-bg:#fde8e8;--nf-amber:#7a3c0a;--nf-amber-bg:#fdf2e3;--nf-cyan:#0f5a8c;--nf-cyan-bg:#e3f0fd;--radius-sm:3px;--radius-md:6px;--radius-lg:10px}
-body{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;background:var(--nf-gray-50);color:var(--nf-black);font-size:14px;line-height:1.6;min-height:100vh}
+body{font-family:'Signika','Helvetica Neue',Helvetica,Arial,sans-serif;background:var(--nf-gray-50);color:var(--nf-black);font-size:14px;line-height:1.6;min-height:100vh}
+.hero-label,.hero-title{font-family:'Coluna','Barlow Condensed','Arial Narrow',sans-serif}
+.hero-title span{font-family:'Signika','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:300;text-transform:none;letter-spacing:0}
 nav{background:var(--nf-black);padding:0 2.5rem;display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0;z-index:100;border-bottom:3px solid var(--nf-accent)}
 .nav-logo{display:flex;align-items:center;gap:12px}.nav-logo-mark{width:32px;height:32px;background:var(--nf-accent);border-radius:4px;display:flex;align-items:center;justify-content:center}.nav-logo-mark svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}.nav-logo-text{color:#fff;font-size:16px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}.nav-logo-text span{color:var(--nf-gray-400);font-weight:300;text-transform:none;letter-spacing:0}.nav-badge{background:rgba(255,255,255,.1);color:var(--nf-gray-400);font-size:11px;padding:3px 10px;border-radius:2px;border:0.5px solid rgba(255,255,255,.15);letter-spacing:.05em;text-transform:uppercase}
 .hero{background:var(--nf-black);padding:3.5rem 2.5rem 3rem;border-bottom:0.5px solid rgba(255,255,255,.08);position:relative;overflow:hidden}.hero::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--nf-accent)}.hero-label{font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--nf-accent);margin-bottom:.875rem}.hero-title{font-size:34px;font-weight:800;color:#fff;letter-spacing:-.01em;line-height:1.1;margin-bottom:.875rem;text-transform:uppercase}.hero-title span{color:var(--nf-gray-400);font-weight:300;text-transform:none}.hero-sub{font-size:14px;color:var(--nf-gray-400);max-width:540px;line-height:1.7}
@@ -56,7 +61,7 @@ footer{background:var(--nf-black);padding:1.125rem 2.5rem;display:flex;align-ite
     <div class="sidebar-divider"></div>
     <div class="sidebar-section">Raumklima</div>
     <div class="sidebar-item" onclick="showPanel(7,this)"><i class="ti ti-molecule"></i><span class="sidebar-item-label">CO₂-Konzentration</span><span class="norm-chip">§ 5.4.5</span><span class="beta-chip">Beta</span></div>
-    <div class="sidebar-item" onclick="showPanel(8,this)"><i class="ti ti-mood-happy"></i><span class="sidebar-item-label">PMV/PPD &amp; h,x</span><span class="norm-chip">Anh. D</span><span class="beta-chip">Beta</span></div>
+    <div class="sidebar-item" onclick="showPanel(8,this)"><i class="ti ti-chart-area-line"></i><span class="sidebar-item-label">h,x-Diagramm Rechner</span><span class="norm-chip">Anh. D</span><span class="beta-chip">Beta</span></div>
     <div class="sidebar-item" onclick="showPanel(9,this)"><i class="ti ti-mountain"></i><span class="sidebar-item-label">Luftdichte/-druck</span><span class="norm-chip">§ 1.12</span><span class="beta-chip">Beta</span></div>
     <div class="sidebar-divider"></div>
     <div class="sidebar-section">Referenz</div>
@@ -76,13 +81,82 @@ footer{background:var(--nf-black);padding:1.125rem 2.5rem;display:flex;align-ite
       <div class="field"><label>Raumnutzung</label>
         <select id="nutzung" onchange="updateStunden()">
           <option value="">— Nutzung wählen —</option>
-          <optgroup label="1 · Wohnen"><option value="4380">1.1 Wohnen MFH</option><option value="4380">1.2 Wohnen EFH</option><option value="4380">1.3 Schlafraum</option></optgroup>
-          <optgroup label="2 · Hotel"><option value="4380">2.1 Hotelzimmer</option><option value="3290">2.2 Empfang/Lobby</option><option value="4380">2.3 Hotelrestaurant</option></optgroup>
-          <optgroup label="3 · Büro"><option value="2740">3.1 Einzel-/Gruppenbüro</option><option value="2740">3.2 Grossraumbüro</option><option value="1090">3.3 Sitzungszimmer</option><option value="2740">3.4 Schalterhalle</option></optgroup>
-          <optgroup label="4 · Bildung"><option value="1640">4.1 Schulzimmer</option><option value="1090">4.2 Hörsaal</option><option value="2180">4.3 Bibliothek</option><option value="1640">4.4 Lehrerzimmer</option><option value="2180">4.6 Kita</option></optgroup>
-          <optgroup label="6 · Gastronomie"><option value="4380">6.1 Restaurant</option><option value="5840">6.3 Küche</option><option value="3290">6.5 Bar/Café</option></optgroup>
-          <optgroup label="9 · Sport"><option value="1640">9.1 Turnhalle</option><option value="2740">9.2 Fitnessraum</option><option value="4380">9.3 Schwimmhalle</option></optgroup>
-          <optgroup label="12 · Spezial"><option value="4380">12.1 Parkhaus</option><option value="8760">12.4 Serverraum (24 h)</option><option value="custom">— Manuell eingeben —</option></optgroup>
+          <optgroup label="1 · Wohnen">
+            <option value="4380">1.1 Wohnen MFH</option>
+            <option value="4380">1.2 Wohnen EFH</option>
+            <option value="4380">1.3 Schlafraum</option>
+          </optgroup>
+          <optgroup label="2 · Hotel">
+            <option value="4380">2.1 Hotelzimmer</option>
+            <option value="3290">2.2 Empfang / Lobby</option>
+            <option value="4380">2.3 Hotelrestaurant</option>
+          </optgroup>
+          <optgroup label="3 · Büro / Verwaltung">
+            <option value="2740">3.1 Einzel-/Gruppenbüro</option>
+            <option value="2740">3.2 Grossraumbüro</option>
+            <option value="1090">3.3 Sitzungszimmer</option>
+            <option value="2740">3.4 Schalterhalle / Empfang</option>
+          </optgroup>
+          <optgroup label="4 · Bildung">
+            <option value="1640">4.1 Schulzimmer</option>
+            <option value="1090">4.2 Hörsaal</option>
+            <option value="2180">4.3 Bibliothek</option>
+            <option value="1640">4.4 Lehrerzimmer</option>
+            <option value="1640">4.5 Schulfachraum (Spezialraum)</option>
+            <option value="2180">4.6 Kita / Spielraum</option>
+          </optgroup>
+          <optgroup label="5 · Verkauf">
+            <option value="3290">5.1 Lebensmittelverkauf</option>
+            <option value="2740">5.2 Fachgeschäft / Kaufhaus</option>
+            <option value="2180">5.3 Möbel / Bau / Garten</option>
+          </optgroup>
+          <optgroup label="6 · Gastronomie">
+            <option value="4380">6.1 Restaurant</option>
+            <option value="4380">6.2 Selbstbedienungsrestaurant</option>
+            <option value="5840">6.3 Küche zu Restaurant</option>
+            <option value="5840">6.4 Küche zu SBR</option>
+            <option value="3290">6.5 Bar / Café</option>
+          </optgroup>
+          <optgroup label="7 · Versammlung / Kultur">
+            <option value="1090">7.1 Vorstellungsraum (Theater/Kino)</option>
+            <option value="1090">7.2 Mehrzweckhalle</option>
+            <option value="1090">7.3 Ausstellungshalle</option>
+          </optgroup>
+          <optgroup label="8 · Gesundheit / Pflege">
+            <option value="5840">8.1 Bettenzimmer</option>
+            <option value="2740">8.2 Stationszimmer / Pflege</option>
+            <option value="2180">8.3 Behandlungsraum</option>
+            <option value="2180">8.4 Wartezimmer</option>
+          </optgroup>
+          <optgroup label="9 · Sport">
+            <option value="1640">9.1 Turnhalle</option>
+            <option value="2740">9.2 Fitnessraum</option>
+            <option value="4380">9.3 Schwimmhalle</option>
+            <option value="2740">9.4 Umkleide / Dusche</option>
+          </optgroup>
+          <optgroup label="10 · Industrie / Labor">
+            <option value="2740">10.1 Laborraum</option>
+            <option value="5840">10.2 Produktion (feine Arbeit)</option>
+            <option value="5840">10.3 Produktion (grobe Arbeit)</option>
+            <option value="3290">10.4 Lagerhalle</option>
+          </optgroup>
+          <optgroup label="11 · Nebenräume / Verkehr">
+            <option value="2740">11.1 WC, Bad, Dusche</option>
+            <option value="2740">11.2 WC</option>
+            <option value="2740">11.3 Garderobe, Dusche</option>
+            <option value="2740">11.4 Küche, Teeküche</option>
+            <option value="2740">11.5 Treppenhaus</option>
+            <option value="2740">11.6 Nebenraum</option>
+            <option value="2740">11.7 Verkehrsfläche</option>
+            <option value="8760">11.8 Verkehrsfläche (24 h)</option>
+          </optgroup>
+          <optgroup label="12 · Parking / Spezial">
+            <option value="4380">12.1 Parkhaus / Einstellhalle</option>
+            <option value="2740">12.2 Wasch- und Trockenraum</option>
+            <option value="8760">12.3 Kühlraum (24 h)</option>
+            <option value="8760">12.4 Serverraum (24 h)</option>
+            <option value="custom">— Manuell eingeben —</option>
+          </optgroup>
         </select>
       </div>
       <div class="field"><label>Elektro-Volllaststunden t<sub>V,Fld,el</sub> [h/a]</label>
@@ -486,30 +560,121 @@ footer{background:var(--nf-black);padding:1.125rem 2.5rem;display:flex;align-ite
   </div>
 </div></div></div>
 
-<!-- P8: PMV -->
+<!-- P8: h,x-Diagramm Rechner -->
 <div class="panel" id="p8"><div class="panel-wrap"><div class="watermark">BETA</div><div class="panel-content">
-  <div class="beta-banner"><div class="beta-banner-icon"><i class="ti ti-flask"></i></div><div class="beta-banner-body"><div class="beta-banner-title">Beta</div><div class="beta-banner-sub">Ergebnisse gegenprüfen.</div></div></div>
-  <div class="panel-header"><div class="panel-title">PMV/PPD &amp; h,x-Diagramm</div><span class="norm-ref"><i class="ti ti-file-text" style="font-size:12px"></i> SIA 382/1 Anh. D</span></div>
-  <div class="form-section"><div class="form-section-title">Bekleidung &amp; Aktivität</div>
-    <div class="grid2">
-      <div class="field"><label>I<sub>cl</sub> — Bekleidungswiderstand [clo]</label><input type="number" id="pmv_clo" value="1.0" step="0.1"><span class="field-hint">Wärmewiderstand Bekleidung (1 clo = 0,155 m²K/W)</span></div>
-      <div class="field"><label>M — Aktivitätsniveau [met]</label><input type="number" id="pmv_met" value="1.2" step="0.1"><span class="field-hint">Metabolische Rate (1 met = 58 W/m² — sitzende Tätigkeit ≈ 1,2)</span></div>
+  <div class="beta-banner"><div class="beta-banner-icon"><i class="ti ti-flask"></i></div><div class="beta-banner-body"><div class="beta-banner-title">Beta</div><div class="beta-banner-sub">Psychrometrische Berechnungen nach ASHRAE / SIA 382/1 Anhang D. Ergebnisse gegenprüfen.</div></div></div>
+  <div class="panel-header">
+    <div class="panel-title">h,x-Diagramm Rechner</div>
+    <div class="panel-desc">Startzustand definieren und bis zu 4 Luftbehandlungsschritte simulieren. Alle Zustandspunkte werden im Mollier h,x-Diagramm dargestellt und berechnet.</div>
+    <span class="norm-ref"><i class="ti ti-file-text" style="font-size:12px"></i> SIA 382/1 Anh. D</span>
+    <span class="norm-ref-2024"><i class="ti ti-chart-area-line" style="font-size:12px"></i> Mollier h,x-Diagramm</span>
+  </div>
+
+  <div class="grid2" style="gap:16px;margin-bottom:1.5rem;align-items:start">
+    <div style="background:var(--nf-white);border:1px solid var(--nf-gray-200);border-radius:var(--radius-lg);padding:1.25rem;border-top:3px solid #0f5a8c">
+      <div style="font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#0f5a8c;margin-bottom:.875rem">● Startzustand Z₀</div>
+      <div class="field" style="margin-bottom:.75rem">
+        <label>θ_t — Trockentemperatur [°C]</label>
+        <input type="number" id="hx_t0" value="0" step="0.5" oninput="calcHX()">
+        <span class="field-hint">Trockenthermometertemperatur der Luft</span>
+      </div>
+      <div class="field" style="margin-bottom:.75rem">
+        <label>Zweite Zustandsgrösse</label>
+        <select id="hx_m0" onchange="hxUpdateLabel(0);calcHX()">
+          <option value="phi">φ — Relative Feuchte [%]</option>
+          <option value="x">x — Feuchtegehalt [g/kg]</option>
+          <option value="td">θ_d — Taupunkttemperatur [°C]</option>
+          <option value="twb">θ_f — Feuchtthermometertemperatur [°C]</option>
+          <option value="h">h — Spez. Enthalpie [kJ/kg]</option>
+        </select>
+        <span class="field-hint">Zweiter Eingangsparameter zur Zustandsbestimmung</span>
+      </div>
+      <div class="field">
+        <label id="hx_lbl0">φ₀ — Relative Feuchte [%]</label>
+        <input type="number" id="hx_v0" value="80" step="1" oninput="calcHX()">
+      </div>
+    </div>
+    <div style="background:var(--nf-white);border:1px solid var(--nf-gray-200);border-radius:var(--radius-lg);padding:1.25rem;border-top:3px solid var(--nf-gray-200)">
+      <div style="font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--nf-gray-400);margin-bottom:.875rem">Standort &amp; Luftmenge</div>
+      <div class="grid2">
+        <div class="field"><label>Standorthöhe [m ü.M.]</label><input type="number" id="hx_alt" value="500" step="50" oninput="calcHX()"><span class="field-hint">Beeinflusst Luftdruck p_b</span></div>
+        <div class="field"><label>Volumenstrom [m³/h]</label><input type="number" id="hx_qv" value="3600" step="100" oninput="calcHX()"><span class="field-hint">Für Leistungsberechnung [kW]</span></div>
+      </div>
+      <div class="grid2" style="margin-top:.75rem">
+        <div class="field"><label>Luftdruck p_b (berechnet) [Pa]</label><input type="text" id="hx_pb_disp" readonly style="background:var(--nf-gray-50);color:var(--nf-gray-600)"><span class="field-hint">Aus Standorthöhe ermittelt</span></div>
+        <div class="field"></div>
+      </div>
     </div>
   </div>
-  <div class="form-section"><div class="form-section-title">Raumklima</div>
-    <div class="grid4">
-      <div class="field"><label>θ<sub>a</sub> — Lufttemperatur [°C]</label><input type="number" id="pmv_ta" value="22" step="0.5"><span class="field-hint">Raumlufttemperatur</span></div>
-      <div class="field"><label>θ<sub>r</sub> — Strahlungstemperatur [°C]</label><input type="number" id="pmv_tr" value="22" step="0.5"><span class="field-hint">Mittlere Strahlungstemperatur der Umschliessungsflächen</span></div>
-      <div class="field"><label>φ — Relative Feuchte [%]</label><input type="number" id="pmv_rh" value="40"><span class="field-hint">Relative Luftfeuchtigkeit im Raum</span></div>
-      <div class="field"><label>v<sub>a</sub> — Luftgeschwindigkeit [m/s]</label><input type="number" id="pmv_va" value="0.1" step="0.05"><span class="field-hint">Mittlere Luftgeschwindigkeit im Aufenthaltsbereich</span></div>
+
+  <div class="form-section"><div class="form-section-title">Luftbehandlungsschritte (bis 4)</div>
+    <div style="background:var(--nf-white);border:1px solid var(--nf-gray-200);border-radius:var(--radius-lg);padding:1rem;margin-bottom:.625rem;border-left:3px solid #e05a1e">
+      <div style="font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#e05a1e;margin-bottom:.75rem">Schritt 1 → Z₁</div>
+      <div class="grid3">
+        <div class="field"><label>Prozessart</label><select id="hx_pt1" onchange="hxUpdateProcess(1);calcHX()"><option value="none">— kein Schritt —</option><option value="heat">Heizen</option><option value="cool">Kühlen</option><option value="humidSteam">Befeuchten (Dampf / isotherm)</option><option value="humidAdiab">Befeuchten (adiabat / Verdunstung)</option><option value="dehumid">Entfeuchten (Kühlkondensation)</option><option value="mix">Mischen</option></select></div>
+        <div class="field" id="hx_prow1" style="display:none"><label>Zielgrösse</label><select id="hx_pmode1" onchange="hxUpdateValLabel(1);calcHX()"><option value="T">Zieltemperatur [°C]</option></select></div>
+        <div class="field"><label id="hx_pvlbl1">Zielwert</label><input type="number" id="hx_pval1" value="20" step="0.5" oninput="calcHX()"></div>
+      </div>
+      <div id="hx_mix1" style="display:none;margin-top:.75rem" class="grid3">
+        <div class="field"><label>θ Zumischluft [°C]</label><input type="number" id="hx_mxt1" value="20" step="0.5" oninput="calcHX()"></div>
+        <div class="field"><label>φ Zumischluft [%]</label><input type="number" id="hx_mxv1" value="50" step="1" oninput="calcHX()"></div>
+        <div class="field"><label>Anteil Hauptluft [%]</label><input type="number" id="hx_mxr1" value="50" step="1" oninput="calcHX()"><span class="field-hint">Rest = Zumischluft</span></div>
+      </div>
+    </div>
+    <div style="background:var(--nf-white);border:1px solid var(--nf-gray-200);border-radius:var(--radius-lg);padding:1rem;margin-bottom:.625rem;border-left:3px solid #1a5c30">
+      <div style="font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#1a5c30;margin-bottom:.75rem">Schritt 2 → Z₂</div>
+      <div class="grid3">
+        <div class="field"><label>Prozessart</label><select id="hx_pt2" onchange="hxUpdateProcess(2);calcHX()"><option value="none">— kein Schritt —</option><option value="heat">Heizen</option><option value="cool">Kühlen</option><option value="humidSteam">Befeuchten (Dampf / isotherm)</option><option value="humidAdiab">Befeuchten (adiabat / Verdunstung)</option><option value="dehumid">Entfeuchten (Kühlkondensation)</option><option value="mix">Mischen</option></select></div>
+        <div class="field" id="hx_prow2" style="display:none"><label>Zielgrösse</label><select id="hx_pmode2" onchange="hxUpdateValLabel(2);calcHX()"><option value="T">Zieltemperatur [°C]</option></select></div>
+        <div class="field"><label id="hx_pvlbl2">Zielwert</label><input type="number" id="hx_pval2" value="20" step="0.5" oninput="calcHX()"></div>
+      </div>
+      <div id="hx_mix2" style="display:none;margin-top:.75rem" class="grid3">
+        <div class="field"><label>θ Zumischluft [°C]</label><input type="number" id="hx_mxt2" value="20" step="0.5" oninput="calcHX()"></div>
+        <div class="field"><label>φ Zumischluft [%]</label><input type="number" id="hx_mxv2" value="50" step="1" oninput="calcHX()"></div>
+        <div class="field"><label>Anteil Hauptluft [%]</label><input type="number" id="hx_mxr2" value="50" step="1" oninput="calcHX()"><span class="field-hint">Rest = Zumischluft</span></div>
+      </div>
+    </div>
+    <div style="background:var(--nf-white);border:1px solid var(--nf-gray-200);border-radius:var(--radius-lg);padding:1rem;margin-bottom:.625rem;border-left:3px solid #8c1c1c">
+      <div style="font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#8c1c1c;margin-bottom:.75rem">Schritt 3 → Z₃</div>
+      <div class="grid3">
+        <div class="field"><label>Prozessart</label><select id="hx_pt3" onchange="hxUpdateProcess(3);calcHX()"><option value="none">— kein Schritt —</option><option value="heat">Heizen</option><option value="cool">Kühlen</option><option value="humidSteam">Befeuchten (Dampf / isotherm)</option><option value="humidAdiab">Befeuchten (adiabat / Verdunstung)</option><option value="dehumid">Entfeuchten (Kühlkondensation)</option><option value="mix">Mischen</option></select></div>
+        <div class="field" id="hx_prow3" style="display:none"><label>Zielgrösse</label><select id="hx_pmode3" onchange="hxUpdateValLabel(3);calcHX()"><option value="T">Zieltemperatur [°C]</option></select></div>
+        <div class="field"><label id="hx_pvlbl3">Zielwert</label><input type="number" id="hx_pval3" value="20" step="0.5" oninput="calcHX()"></div>
+      </div>
+      <div id="hx_mix3" style="display:none;margin-top:.75rem" class="grid3">
+        <div class="field"><label>θ Zumischluft [°C]</label><input type="number" id="hx_mxt3" value="20" step="0.5" oninput="calcHX()"></div>
+        <div class="field"><label>φ Zumischluft [%]</label><input type="number" id="hx_mxv3" value="50" step="1" oninput="calcHX()"></div>
+        <div class="field"><label>Anteil Hauptluft [%]</label><input type="number" id="hx_mxr3" value="50" step="1" oninput="calcHX()"><span class="field-hint">Rest = Zumischluft</span></div>
+      </div>
+    </div>
+    <div style="background:var(--nf-white);border:1px solid var(--nf-gray-200);border-radius:var(--radius-lg);padding:1rem;border-left:3px solid #5c1a8c">
+      <div style="font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#5c1a8c;margin-bottom:.75rem">Schritt 4 → Z₄</div>
+      <div class="grid3">
+        <div class="field"><label>Prozessart</label><select id="hx_pt4" onchange="hxUpdateProcess(4);calcHX()"><option value="none">— kein Schritt —</option><option value="heat">Heizen</option><option value="cool">Kühlen</option><option value="humidSteam">Befeuchten (Dampf / isotherm)</option><option value="humidAdiab">Befeuchten (adiabat / Verdunstung)</option><option value="dehumid">Entfeuchten (Kühlkondensation)</option><option value="mix">Mischen</option></select></div>
+        <div class="field" id="hx_prow4" style="display:none"><label>Zielgrösse</label><select id="hx_pmode4" onchange="hxUpdateValLabel(4);calcHX()"><option value="T">Zieltemperatur [°C]</option></select></div>
+        <div class="field"><label id="hx_pvlbl4">Zielwert</label><input type="number" id="hx_pval4" value="20" step="0.5" oninput="calcHX()"></div>
+      </div>
+      <div id="hx_mix4" style="display:none;margin-top:.75rem" class="grid3">
+        <div class="field"><label>θ Zumischluft [°C]</label><input type="number" id="hx_mxt4" value="20" step="0.5" oninput="calcHX()"></div>
+        <div class="field"><label>φ Zumischluft [%]</label><input type="number" id="hx_mxv4" value="50" step="1" oninput="calcHX()"></div>
+        <div class="field"><label>Anteil Hauptluft [%]</label><input type="number" id="hx_mxr4" value="50" step="1" oninput="calcHX()"><span class="field-hint">Rest = Zumischluft</span></div>
+      </div>
     </div>
   </div>
-  <button class="btn-primary" onclick="calcPMV()"><i class="ti ti-calculator"></i> Berechnen</button>
-  <div id="res_pmv" style="display:none" class="result-area">
-    <div class="metrics-row" id="pmv_metrics"></div>
-    <div id="pmv_status"></div>
-    <div class="chart-wrap"><canvas id="hx_chart"></canvas></div>
-    <div id="pmv_note" class="result-note" style="margin-top:.75rem"></div>
+
+  <div style="display:flex;align-items:center;gap:8px;padding:.625rem .875rem;background:var(--nf-gray-100);border-radius:var(--radius-md);font-size:12px;color:var(--nf-gray-600)"><i class="ti ti-refresh" style="color:var(--nf-accent);font-size:15px"></i> Berechnung erfolgt automatisch bei Eingabeänderung</div>
+
+  <div id="hx_results" style="display:none" class="result-area">
+    <div class="metrics-row" id="hx_state_cards"></div>
+    <div style="background:var(--nf-white);border:0.5px solid var(--nf-gray-200);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:.75rem">
+      <div style="font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--nf-gray-400);padding:.875rem 1rem .625rem">Zustandspunkte — Alle psychrometrischen Grössen</div>
+      <table class="sum-table"><thead id="hx_state_thead"></thead><tbody id="hx_state_table"></tbody></table>
+    </div>
+    <div id="hx_proc_wrap" style="background:var(--nf-white);border:0.5px solid var(--nf-gray-200);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:1rem;display:none">
+      <div style="font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--nf-gray-400);padding:.875rem 1rem .625rem">Prozessänderungen</div>
+      <table class="sum-table"><thead><tr><th>Prozess</th><th>Art</th><th>Δθ [K]</th><th>Δx [g/kg]</th><th>Δh [kJ/kg]</th><th>Q [kW]</th></tr></thead><tbody id="hx_proc_table"></tbody></table>
+    </div>
+    <div class="chart-wrap" style="border-top-color:var(--nf-accent);padding:.5rem"><canvas id="hx_canvas"></canvas></div>
   </div>
 </div></div></div>
 
