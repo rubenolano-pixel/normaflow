@@ -9,8 +9,8 @@
 body{font-family:'Signika','Helvetica Neue',Helvetica,Arial,sans-serif;background:var(--nf-gray-50);color:var(--nf-black);font-size:14px;line-height:1.6;min-height:100vh}
 .hero-label,.hero-title{font-family:'Coluna','Barlow Condensed','Arial Narrow',sans-serif}
 .hero-title span{font-family:'Signika','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:300;text-transform:none;letter-spacing:0}
-nav{background:var(--nf-black);padding:0 2.5rem;display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0;z-index:100;border-bottom:3px solid var(--nf-accent)}
-.nav-logo{display:flex;align-items:center;gap:12px}.nav-logo-mark{width:32px;height:32px;background:var(--nf-accent);border-radius:4px;display:flex;align-items:center;justify-content:center}.nav-logo-mark svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}.nav-logo-text{color:#fff;font-size:23px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-family:'Coluna','Barlow Condensed','Arial Narrow',sans-serif}.nav-logo-text span{color:var(--nf-gray-400);font-weight:300;text-transform:none;letter-spacing:0;font-size:14px;font-family:'Signika','Helvetica Neue',Helvetica,Arial,sans-serif}.nav-badge{background:rgba(255,255,255,.1);color:var(--nf-gray-400);font-size:11px;padding:3px 10px;border-radius:2px;border:0.5px solid rgba(255,255,255,.15);letter-spacing:.05em;text-transform:uppercase}
+nav{background:var(--nf-white);padding:0 2.5rem;display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0;z-index:100;border-bottom:3px solid var(--nf-accent)}
+.nav-logo{display:flex;align-items:center;gap:12px}.nav-logo-mark{width:32px;height:32px;background:var(--nf-accent);border-radius:4px;display:flex;align-items:center;justify-content:center}.nav-logo-mark svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}.nav-logo-text{color:var(--nf-accent);font-size:23px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-family:'Coluna','Barlow Condensed','Arial Narrow',sans-serif}.nav-logo-text span{color:var(--nf-gray-600);font-weight:300;text-transform:none;letter-spacing:0;font-size:14px;font-family:'Signika','Helvetica Neue',Helvetica,Arial,sans-serif}.nav-badge{color:var(--nf-gray-600);font-size:14px;font-weight:300;letter-spacing:0;text-transform:none;font-family:'Signika','Helvetica Neue',Helvetica,Arial,sans-serif}
 .hero{background:var(--nf-black);padding:2.75rem 2.5rem 2.5rem;border-bottom:0.5px solid rgba(255,255,255,.08);position:relative;overflow:hidden}.hero::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--nf-accent)}.hero-label{font-size:16px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--nf-accent);margin-bottom:.625rem;font-family:'Coluna','Barlow Condensed','Arial Narrow',sans-serif}.hero-sub{font-size:14px;color:var(--nf-gray-400);max-width:540px;line-height:1.7}
 .app{display:grid;grid-template-columns:250px 1fr;min-height:calc(100vh - 60px - 56px)}.sidebar{background:var(--nf-white);border-right:1px solid var(--nf-gray-200);padding:1.5rem 0;overflow-y:auto;max-height:calc(100vh - 60px)}.sidebar-section{font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--nf-gray-400);padding:.625rem 1.5rem .4rem;margin-top:.5rem}.sidebar-item{display:flex;align-items:center;gap:10px;padding:.65rem 1.5rem;cursor:pointer;font-size:13px;color:var(--nf-gray-600);transition:all .12s;border-left:3px solid transparent;user-select:none}.sidebar-item i{font-size:15px;color:var(--nf-gray-400);flex-shrink:0}.sidebar-item:hover{background:var(--nf-gray-50);color:var(--nf-black)}.sidebar-item:hover i{color:var(--nf-accent)}.sidebar-item.active{background:var(--nf-accent-light);color:var(--nf-accent);border-left-color:var(--nf-accent);font-weight:600}.sidebar-item.active i{color:var(--nf-accent)}.sidebar-item-label{flex:1;min-width:0}.sidebar-divider{height:1px;background:var(--nf-gray-100);margin:.75rem 1.5rem}.norm-chip{font-size:10px;background:var(--nf-gray-100);color:var(--nf-gray-600);padding:2px 6px;border-radius:2px;flex-shrink:0;font-weight:600;letter-spacing:.03em}.beta-chip{font-size:10px;background:var(--nf-amber-bg);color:var(--nf-amber);padding:2px 6px;border-radius:2px;flex-shrink:0;font-weight:700;letter-spacing:.05em}
 .main{padding:0;overflow:hidden}.panel{display:none;padding:2.25rem}.panel.active{display:block}
@@ -35,7 +35,17 @@ nav{background:var(--nf-black);padding:0 2.5rem;display:flex;align-items:center;
 .step-box{background:var(--nf-white);border:1px solid var(--nf-gray-200);border-radius:var(--radius-lg);padding:1rem 1.25rem;margin-bottom:.75rem}.step-box-title{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--nf-gray-400);margin-bottom:.875rem}.step-item{display:flex;gap:12px;padding:.625rem 0;border-bottom:1px solid var(--nf-gray-100)}.step-item:last-child{border-bottom:none}.step-nr{width:22px;height:22px;border-radius:3px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px;font-weight:800;color:#fff}.step-nr.heat{background:var(--nf-accent)}.step-nr.cool{background:#0f5a8c}.step-body{flex:1}.step-title{font-size:13px;font-weight:700;color:var(--nf-black);margin-bottom:2px}.step-formula{font-size:11px;color:var(--nf-gray-400);font-family:monospace;margin-bottom:3px}.step-result{font-size:13px;font-weight:700}.step-result.heat{color:var(--nf-accent)}.step-result.cool{color:#0f5a8c}
 .sum-table{width:100%;border-collapse:collapse;font-size:12px}.sum-table th{background:var(--nf-gray-50);color:var(--nf-gray-600);font-weight:700;padding:8px 12px;text-align:left;border-bottom:1px solid var(--nf-gray-200);text-transform:uppercase;font-size:10px;letter-spacing:.08em}.sum-table td{padding:7px 12px;border-bottom:1px solid var(--nf-gray-100);color:var(--nf-black)}.sum-table td:last-child{text-align:right}.sum-table tr.tr-alt td{background:var(--nf-gray-50)}.sum-table tr.tr-heat td{background:var(--nf-accent-light);color:var(--nf-accent);font-weight:700}.sum-table tr.tr-cool td{background:#e3f0fd;color:#0f5a8c;font-weight:700}
 .section-divider{display:flex;align-items:center;gap:10px;margin:1.5rem 0 1.25rem}.section-divider-line{flex:1;height:1px;background:var(--nf-gray-200)}.section-divider-label{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:2px}.section-divider-label.heat{background:var(--nf-accent-light);color:var(--nf-accent)}.section-divider-label.cool{background:#e3f0fd;color:#0f5a8c}
-footer{background:var(--nf-black);padding:1.125rem 2.5rem;display:flex;align-items:center;justify-content:space-between;border-top:3px solid var(--nf-accent)}.footer-left{font-size:11px;color:var(--nf-gray-600);letter-spacing:.05em;text-transform:uppercase}.footer-right{font-size:11px;display:flex;gap:1.5rem}.footer-right a{color:var(--nf-gray-400);text-decoration:none;letter-spacing:.05em;text-transform:uppercase}.footer-right a:hover{color:var(--nf-accent)}
+footer{background:var(--nf-white);padding:1.125rem 2.5rem;display:flex;align-items:center;justify-content:space-between;border-top:3px solid var(--nf-accent)}.footer-left{font-size:11px;color:var(--nf-gray-600);letter-spacing:.05em;text-transform:uppercase}.footer-right{font-size:11px;display:flex;gap:1.5rem}.footer-right a{color:var(--nf-gray-600);text-decoration:none;letter-spacing:.05em;text-transform:uppercase;cursor:pointer}.footer-right a:hover{color:var(--nf-accent)}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(15,15,14,.6);z-index:1000;align-items:center;justify-content:center;padding:2rem}
+.modal-overlay.active{display:flex}
+.modal-card{background:var(--nf-white);border-radius:var(--radius-lg);max-width:520px;width:100%;max-height:80vh;overflow-y:auto;padding:1.875rem;position:relative;border-top:4px solid var(--nf-accent);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.modal-close{position:absolute;top:1rem;right:1rem;width:28px;height:28px;border-radius:50%;background:var(--nf-gray-100);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--nf-gray-600);font-size:15px}
+.modal-close:hover{background:var(--nf-gray-200);color:var(--nf-black)}
+.modal-sub{font-size:10px;color:var(--nf-accent);font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.4rem}
+.modal-title{font-size:19px;font-weight:800;color:var(--nf-black);margin-bottom:1.125rem;text-transform:uppercase;font-family:'Coluna','Barlow Condensed','Arial Narrow',sans-serif}
+.modal-body{font-size:13px;color:var(--nf-gray-600);line-height:1.7}
+.modal-body p{margin-bottom:.875rem}
+.modal-body p:last-child{margin-bottom:0}
 </style></head><body>
 <nav>
   <div class="nav-logo"><div class="nav-logo-mark"><svg viewBox="0 0 16 16"><path d="M2 8 C2 4.5 5 2 8 2 C11 2 14 4.5 14 8"/><path d="M5 8 C5 6.5 6.5 5.5 8 5.5 C9.5 5.5 11 6.5 11 8"/><circle cx="8" cy="8" r="1.5" fill="#fff" stroke="none"/></svg></div><span class="nav-logo-text">Normaflow <span style="font-size:12px">Basierend auf SIA 382/1:2025 und SIA 2024:2015.</span></span></div>
@@ -50,14 +60,14 @@ footer{background:var(--nf-black);padding:1.125rem 2.5rem;display:flex;align-ite
     <div class="sidebar-item" onclick="showPanel(3,this)"><i class="ti ti-window"></i><span class="sidebar-item-label">Fensterlüftung</span><span class="norm-chip">Anh. I</span><span class="beta-chip">Beta</span></div>
     <div class="sidebar-divider"></div>
     <div class="sidebar-section">Energie &amp; Effizienz</div>
-    <div class="sidebar-item" onclick="showPanel(5,this)"><i class="ti ti-temperature"></i><span class="sidebar-item-label">Lufterhitzer- und Luftkühlerleistung</span><span class="norm-chip">§ 5.7</span><span class="beta-chip">Beta</span></div>
+    <div class="sidebar-item" onclick="showPanel(5,this)"><i class="ti ti-temperature"></i><span class="sidebar-item-label">Lufterhitzer- und Luftkühlerleistung</span><span class="norm-chip">§ 5.7</span></div>
     <div class="sidebar-item" onclick="showPanel(4,this)"><i class="ti ti-chart-bar"></i><span class="sidebar-item-label">Elektrizitätsbedarf</span><span class="norm-chip">Anh. G</span><span class="beta-chip">Beta</span></div>
     <div class="sidebar-item" onclick="showPanel(6,this)"><i class="ti ti-layout-grid"></i><span class="sidebar-item-label">Wärmedämmung</span><span class="norm-chip">§ 5.14</span><span class="beta-chip">Beta</span></div>
     <div class="sidebar-divider"></div>
     <div class="sidebar-section">Raumklima</div>
-    <div class="sidebar-item" onclick="showPanel(7,this)"><i class="ti ti-molecule"></i><span class="sidebar-item-label">CO₂-Konzentration</span><span class="norm-chip">§ 5.4.5</span><span class="beta-chip">Beta</span></div>
-    <div class="sidebar-item" onclick="showPanel(8,this)"><i class="ti ti-chart-area-line"></i><span class="sidebar-item-label">h,x-Diagramm Rechner</span><span class="norm-chip">Anh. D</span><span class="beta-chip">Beta</span></div>
-    <div class="sidebar-item" onclick="showPanel(9,this)"><i class="ti ti-mountain"></i><span class="sidebar-item-label">Luftdichte/-druck</span><span class="norm-chip">§ 1.12</span><span class="beta-chip">Beta</span></div>
+    <div class="sidebar-item" onclick="showPanel(7,this)"><i class="ti ti-molecule"></i><span class="sidebar-item-label">CO₂-Konzentration</span><span class="norm-chip">§ 5.4.5</span></div>
+    <div class="sidebar-item" onclick="showPanel(8,this)"><i class="ti ti-chart-area-line"></i><span class="sidebar-item-label">h,x-Diagramm Rechner</span><span class="norm-chip">Anh. D</span></div>
+    <div class="sidebar-item" onclick="showPanel(9,this)"><i class="ti ti-mountain"></i><span class="sidebar-item-label">Luftdichte/-druck</span><span class="norm-chip">§ 1.12</span></div>
     <div class="sidebar-divider"></div>
     <div class="sidebar-section">Referenz</div>
     <div class="sidebar-item" style="cursor:default;opacity:.4"><i class="ti ti-book"></i><span class="sidebar-item-label">Norm SIA 382/1:2025</span></div>
@@ -707,9 +717,22 @@ footer{background:var(--nf-black);padding:1.125rem 2.5rem;display:flex;align-ite
   </main>
 </div>
 <footer>
-  <span class="footer-left">© 2025 Normaflow · SIA 382/1:2025 &amp; SIA 2024:2015</span>
-  <div class="footer-right"><a href="#">Über Normaflow</a><a href="#">SIA 382/1:2025</a><a href="#">SIA 2024:2015</a></div>
+  <span class="footer-left">© 2025 Normaflow</span>
+  <div class="footer-right">
+    <a onclick="showInfoModal('about')">Über Normaflow</a>
+    <a onclick="showInfoModal('sia382')">SIA 382/1:2025</a>
+    <a onclick="showInfoModal('sia2024')">SIA 2024:2015</a>
+  </div>
 </footer>
+
+<div class="modal-overlay" id="info_modal" onclick="if(event.target===this){closeInfoModal();}">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeInfoModal()"><i class="ti ti-x"></i></button>
+    <div class="modal-sub" id="modal_sub"></div>
+    <div class="modal-title" id="modal_title"></div>
+    <div class="modal-body" id="modal_body"></div>
+  </div>
+</div>
 
 <script>
 function showPanel(n,el){document.querySelectorAll('.panel').forEach(function(p,i){p.classList.toggle('active',i===n);});document.querySelectorAll('.sidebar-item').forEach(function(s){s.classList.remove('active');});el.classList.add('active');}
@@ -849,9 +872,11 @@ function calcCO2_profile(){
   document.getElementById('res_co2p').style.display='block';
 }
 function drawCO2Chart(data,label,nPmax,canvasId){
-  var canvas=document.getElementById(canvasId);canvas.width=900;canvas.height=400;
-  var ctx=canvas.getContext('2d');ctx.clearRect(0,0,900,400);
-  var pad={l:72,r:24,t:40,b:52},W=900-pad.l-pad.r,H=400-pad.t-pad.b;
+  var canvas=document.getElementById(canvasId);
+  var cssW=900,cssH=400;
+  var ctx=hxSetupHiDPI(canvas,cssW,cssH);
+  ctx.clearRect(0,0,cssW,cssH);
+  var pad={l:72,r:24,t:40,b:52},W=cssW-pad.l-pad.r,H=cssH-pad.t-pad.b;
   var allC=data.map(function(d){return d.c;}),maxC=Math.max.apply(null,allC);
   var minAx=350,maxAx=Math.max(Math.ceil((maxC+150)/200)*200,1400);
   function sx(t){return pad.l+t/24*W;}function sy(c){return pad.t+H-(c-minAx)/(maxAx-minAx)*H;}
@@ -1243,6 +1268,35 @@ function hxDrawChart(states,canvas,pb,mode){
 }
 
 function calcLD(){var h=parseFloat(document.getElementById('ld_h').value)||0,theta=parseFloat(document.getElementById('ld_t').value)||20,rh=parseFloat(document.getElementById('ld_rh').value)||50,qvRef=parseFloat(document.getElementById('ld_qv').value)||0,pb=101325*Math.pow(1-0.0065*h/288.15,5.256),pSat=611.2*Math.exp(17.62*theta/(243.12+theta)),pw=rh/100*pSat,T=theta+273.15,rhoF=pb/(287.058*T),qvK=qvRef*1.20/rhoF;document.getElementById('ld_metrics').innerHTML=mc('p<sub>b</sub>',pb.toFixed(0),'Pa')+mc('ρ',rhoF.toFixed(3),'kg/m³')+mc('q<sub>v</sub> korr.',Math.round(qvK),'m³/h');document.getElementById('ld_note').innerHTML='Bei '+h+' m ü.M., '+theta+' °C, '+rh+' % r.F.';document.getElementById('res_ld').style.display='block';}
+
+var modalContent={
+  about:{
+    sub:'Über das Tool',
+    title:'Normaflow',
+    body:'<p>Normaflow ist ein webbasiertes Berechnungstool für Lüftungsplaner. Es unterstützt bei der schnellen, normenkonformen Dimensionierung von Lüftungsanlagen — von der Luftleitungsdimensionierung über die Aussenluftfassung bis zum psychrometrischen h,x-Diagramm.</p><p>Alle Berechnungen orientieren sich an SIA 382/1:2025 und SIA 2024:2015. Module mit dem Hinweis «Beta» befinden sich noch in Überprüfung — Ergebnisse vor der praktischen Verwendung bitte gegenprüfen.</p>'
+  },
+  sia382:{
+    sub:'Norm',
+    title:'SIA 382/1:2025',
+    body:'<p>Die Norm SIA 382/1 «Lüftungs- und Klimaanlagen — Allgemeine Grundlagen und Anforderungen» regelt Planung, Bemessung und Betrieb von Lüftungs- und Klimaanlagen in der Schweiz.</p><p>Sie umfasst unter anderem Anforderungen an Luftvolumenströme, maximale Luftgeschwindigkeiten in Leitungen, die Gestaltung von Aussenluftfassungen, Wärmerückgewinnung sowie Kennwerte zur Energieeffizienz von Lüftungsanlagen.</p><p>Herausgeber: Schweizerischer Ingenieur- und Architektenverein (SIA).</p>'
+  },
+  sia2024:{
+    sub:'Norm',
+    title:'SIA 2024:2015',
+    body:'<p>Die Norm SIA 2024 «Raumnutzungsdaten für die Energie- und Gebäudetechnik» liefert standardisierte Nutzungsrandbedingungen für verschiedene Raumtypen — etwa Personenbelegung, spezifische Aussenluftströme, Betriebszeiten und stündliche Belegungsprofile.</p><p>Diese Werte dienen als einheitliche Grundlage für Energiebedarfsrechnungen, Komfortnachweise und die Dimensionierung haustechnischer Anlagen.</p><p>Herausgeber: Schweizerischer Ingenieur- und Architektenverein (SIA).</p>'
+  }
+};
+function showInfoModal(key){
+  var c=modalContent[key];
+  if(!c){return;}
+  document.getElementById('modal_sub').textContent=c.sub;
+  document.getElementById('modal_title').textContent=c.title;
+  document.getElementById('modal_body').innerHTML=c.body;
+  document.getElementById('info_modal').classList.add('active');
+}
+function closeInfoModal(){
+  document.getElementById('info_modal').classList.remove('active');
+}
 
 (function(){
   function onI(ids,fn){ids.forEach(function(id){var el=document.getElementById(id);if(el){el.addEventListener('input',fn);}});}
