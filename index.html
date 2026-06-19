@@ -896,32 +896,41 @@ function hxDoProc(prev,pt,pm,pv,mx2T,mx2phi,mxR){
   }
   if(pt==='humidSteam'){return hxState(prev.T,pm,pv,pb);}
   if(pt==='humidAdiab'){
-    var twb=prev.twb;
-    if(pm==='phi'){
-      var Tn=prev.T;
-      for(var it=0;it<200;it++){
-        var psT=hxPsat(Tn),psWB=hxPsat(twb),xwbs=621.9*psWB/(pb-psWB),xa=xwbs-0.6667*(Tn-twb),pwa=pb*xa/(621.9+xa),phia=pwa/psT*100;
-        if(Math.abs(phia-pv)<0.05){break;}
-        Tn-=(phia-pv)*0.03;
-      }
-      return hxState(Tn,'twb',twb,pb);
+    // Isenthalpe Näherung: h bleibt konstant (adiabate Befeuchtung)
+    var h0=prev.h;
+    if(pm==='x'){
+      var xT=Math.max(pv,0);
+      var Tx=(h0-2.501*xT)/(1.006+0.00186*xT);
+      return hxState(Tx,'x',xT,pb);
     }
-    var psWB2=hxPsat(twb),xwbs2=621.9*psWB2/(pb-psWB2);
-    return hxState(twb-(xwbs2-pv)/0.6667,'x',pv,pb);
+    // pm==='phi': robuste Bisektion auf T zwischen Sättigungstemperatur und Starttemperatur
+    var Tlo=-60,Thi=prev.T;
+    function phiAtT(Tm){
+      var xm=(h0-1.006*Tm)/(2.501+0.00186*Tm);
+      if(xm<0){xm=0;}
+      var psm=hxPsat(Tm),pwm=pb*xm/(621.9+xm);
+      return{phi:Math.min(pwm/psm*100,100),x:xm};
+    }
+    for(var bi=0;bi<60;bi++){
+      var Tm=(Tlo+Thi)/2,r=phiAtT(Tm);
+      if(r.phi>pv){Tlo=Tm;}else{Thi=Tm;}
+    }
+    var Tfin=(Tlo+Thi)/2,rf=phiAtT(Tfin);
+    return hxState(Tfin,'x',rf.x,pb);
   }
   if(pt==='dehumid'){
-    var Tadp=10;
-    for(var it2=0;it2<200;it2++){
-      var psA=hxPsat(Tadp),xsA=621.9*psA/(pb-psA);
-      if(Math.abs(xsA-pv)<0.005){break;}
-      Tadp+=(pv-xsA)*0.3;
-      if(Tadp>prev.T){Tadp=prev.T;break;}
+    // Kühlkondensation: robuste Bisektion auf Apparate-Taupunkt (gesättigt, x = Zielwert)
+    var Tlo2=-40,Thi2=prev.T;
+    for(var bj=0;bj<60;bj++){
+      var Tm2=(Tlo2+Thi2)/2,psm2=hxPsat(Tm2),xsm2=621.9*psm2/(pb-psm2);
+      if(xsm2>pv){Thi2=Tm2;}else{Tlo2=Tm2;}
     }
+    var Tadp=(Tlo2+Thi2)/2;
     return hxState(Tadp,'phi',100,pb);
   }
   if(pt==='mix'){
-    var s2=hxState(mx2T,'phi',mx2phi,pb),r=mxR/100,xm=r*prev.x+(1-r)*s2.x,hm=r*prev.h+(1-r)*s2.h,Tm=(hm-xm*2.501)/(1.006+xm*0.00186);
-    return hxState(Tm,'x',xm,pb);
+    var s2=hxState(mx2T,'phi',mx2phi,pb),r2=mxR/100,xm2=r2*prev.x+(1-r2)*s2.x,hm2=r2*prev.h+(1-r2)*s2.h,Tm3=(hm2-xm2*2.501)/(1.006+xm2*0.00186);
+    return hxState(Tm3,'x',xm2,pb);
   }
   return prev;
 }
@@ -1056,61 +1065,93 @@ function hxDraw(states,canvas,pb){
   canvas.width=900;canvas.height=560;
   var ctx=canvas.getContext('2d');
   ctx.clearRect(0,0,900,560);
-  var pad={l:78,r:45,t:32,b:58};
+  var pad={l:62,r:34,t:36,b:52};
   var W=900-pad.l-pad.r,H=560-pad.t-pad.b;
-  var xMn=0,xMx=30,hMn=-15,hMx=135;
-  function toX(x){return pad.l+(x-xMn)/(xMx-xMn)*W;}
-  function toY(h){return pad.t+H-(h-hMn)/(hMx-hMn)*H;}
-  ctx.fillStyle='#fafaf8';ctx.fillRect(pad.l,pad.t,W,H);
+  var SKEW=2.5;
+  function yS(h,x){return h-SKEW*x;}
+
+  var pxs=states.map(function(s){return s.x;});
+  var pys=states.map(function(s){return yS(s.h,s.x);});
+  var xMinD=Math.min.apply(null,pxs),xMaxD=Math.max.apply(null,pxs);
+  var yMinD=Math.min.apply(null,pys),yMaxD=Math.max.apply(null,pys);
+  var padX=Math.max(3,(xMaxD-xMinD)*0.35);
+  var padY=Math.max(6,(yMaxD-yMinD)*0.35);
+  var xLo=xMinD-padX,xHi=xMaxD+padX;
+  var yLo=yMinD-padY,yHi=yMaxD+padY;
+  if(xHi-xLo<10){var cx0=(xHi+xLo)/2;xLo=cx0-5;xHi=cx0+5;}
+  if(yHi-yLo<20){var cy0=(yHi+yLo)/2;yLo=cy0-10;yHi=cy0+10;}
+  if(xLo<-1){xLo=-1;}
+  if(xHi>45){xHi=45;}
+  if(xHi-xLo<6){xHi=xLo+6;}
+
+  function toX(x){return pad.l+(x-xLo)/(xHi-xLo)*W;}
+  function toY(yv){return pad.t+H-(yv-yLo)/(yHi-yLo)*H;}
+
+  ctx.fillStyle='#fdfdfb';ctx.fillRect(pad.l,pad.t,W,H);
   ctx.font='10px Signika,sans-serif';
-  for(var hg=-10;hg<=130;hg+=10){
-    var yg=toY(hg);
-    if(yg<pad.t||yg>pad.t+H){continue;}
-    ctx.strokeStyle=hg===0?'rgba(130,130,130,0.7)':'rgba(210,210,210,0.5)';
-    ctx.lineWidth=hg===0?1:0.5;
-    ctx.beginPath();ctx.moveTo(pad.l,yg);ctx.lineTo(pad.l+W,yg);ctx.stroke();
-    ctx.fillStyle='#888';ctx.textAlign='right';ctx.fillText(hg,pad.l-5,yg+3);
-  }
-  for(var xg=0;xg<=30;xg+=2){
+
+  var xStep=(xHi-xLo)>20?5:((xHi-xLo)>8?2:1);
+  for(var xg=Math.ceil(xLo/xStep)*xStep;xg<=xHi;xg+=xStep){
     var cxg=toX(xg);
-    ctx.strokeStyle=xg%5===0?'rgba(185,185,185,0.55)':'rgba(215,215,215,0.4)';
-    ctx.lineWidth=xg%5===0?0.8:0.4;
+    ctx.strokeStyle='rgba(200,200,195,0.45)';ctx.lineWidth=0.6;
     ctx.beginPath();ctx.moveTo(cxg,pad.t);ctx.lineTo(cxg,pad.t+H);ctx.stroke();
-    if(xg%5===0){ctx.fillStyle='#888';ctx.textAlign='center';ctx.fillText(xg,cxg,pad.t+H+14);}
+    ctx.fillStyle='#7a7872';ctx.textAlign='center';ctx.fillText(Math.round(xg*10)/10,cxg,pad.t+H+14);
   }
+
+  for(var T=-30;T<=60;T+=5){
+    var psT=hxPsat(T),xsatT=621.9*psT/(pb-psT);
+    var x1=Math.max(0,xLo),x2=Math.min(xsatT,xHi);
+    if(x2<=x1){continue;}
+    var y1=yS(1.006*T+x1*(2.501+0.00186*T),x1);
+    var y2=yS(1.006*T+x2*(2.501+0.00186*T),x2);
+    if((y1<yLo&&y2<yLo)||(y1>yHi&&y2>yHi)){continue;}
+    var major=(Math.round(T)%10===0);
+    ctx.strokeStyle=T===0?'rgba(150,90,30,0.85)':(major?'rgba(160,100,40,0.65)':'rgba(180,130,80,0.4)');
+    ctx.lineWidth=major?1.3:0.7;
+    ctx.save();ctx.beginPath();ctx.rect(pad.l,pad.t,W,H);ctx.clip();
+    ctx.beginPath();ctx.moveTo(toX(x1),toY(y1));ctx.lineTo(toX(x2),toY(y2));ctx.stroke();
+    ctx.restore();
+    if(y2>=yLo&&y2<=yHi){
+      ctx.fillStyle=T===0?'#8a5a1e':'#9a6a35';
+      ctx.font=(major?'bold ':'')+'9px Signika,sans-serif';ctx.textAlign='left';
+      ctx.fillText(T+'°C',toX(x2)+3,toY(y2)+3);
+    }else if(y1>=yLo&&y1<=yHi){
+      ctx.fillStyle=T===0?'#8a5a1e':'#9a6a35';
+      ctx.font=(major?'bold ':'')+'9px Signika,sans-serif';ctx.textAlign='right';
+      ctx.fillText(T+'°C',toX(x1)-3,toY(y1)+3);
+    }
+  }
+
   for(var phi=10;phi<=100;phi+=10){
     ctx.beginPath();
-    var first=true;
-    for(var T=-25;T<=65;T+=0.5){
-      var ps=hxPsat(T),pw2=phi/100*ps,xv=621.9*pw2/(pb-pw2),hv=1.006*T+xv*(2.501+0.00186*T);
-      if(xv<xMn||xv>xMx||hv<hMn||hv>hMx){first=true;continue;}
-      var cx2=toX(xv),cy2=toY(hv);
-      if(first){ctx.moveTo(cx2,cy2);first=false;}else{ctx.lineTo(cx2,cy2);}
+    var first=true,lastIn=false,lastPt=null;
+    for(var Tt=-30;Tt<=60;Tt+=0.5){
+      var ps=hxPsat(Tt),pw2=phi/100*ps,xv=621.9*pw2/(pb-pw2);
+      if(xv>xHi+2){break;}
+      var hv=1.006*Tt+xv*(2.501+0.00186*Tt),yv=yS(hv,xv);
+      var inside=xv>=xLo-1&&xv<=xHi+1&&yv>=yLo-2&&yv<=yHi+2;
+      if(inside){
+        var cx2=toX(xv),cy2=toY(yv);
+        if(first||!lastIn){ctx.moveTo(cx2,cy2);first=false;}else{ctx.lineTo(cx2,cy2);}
+        lastPt=[cx2,cy2];
+      }
+      lastIn=inside;
     }
-    ctx.strokeStyle=phi===100?'#1a7a3c':'rgba(50,140,50,0.3)';
-    ctx.lineWidth=phi===100?2.5:0.8;
+    ctx.save();ctx.beginPath();ctx.rect(pad.l,pad.t,W,H);ctx.clip();
+    ctx.strokeStyle=phi===100?'#1a7a3c':'rgba(45,140,60,0.55)';
+    ctx.lineWidth=phi===100?2.2:0.8;
     ctx.stroke();
-    var lbT=phi===100?38:32;
-    var psL=hxPsat(lbT),pwL=phi/100*psL,xL=621.9*pwL/(pb-pwL),hL=1.006*lbT+xL*(2.501+0.00186*lbT);
-    if(xL>=xMn&&xL<=xMx&&hL>=hMn&&hL<=hMx){
-      ctx.fillStyle=phi===100?'#1a7a3c':'rgba(40,130,40,0.75)';
+    ctx.restore();
+    if(lastPt){
+      ctx.fillStyle=phi===100?'#1a7a3c':'rgba(35,120,50,0.85)';
       ctx.font='bold 8px Signika,sans-serif';ctx.textAlign='left';
-      ctx.fillText(phi+'%',toX(xL)+3,toY(hL)-3);
+      ctx.fillText(phi+'%',lastPt[0]+3,lastPt[1]-3);
     }
   }
-  for(var T2=-20;T2<=55;T2+=5){
-    var ps2=hxPsat(T2),xs2=Math.min(621.9*ps2/(pb-ps2),xMx),h0t=1.006*T2,hst=1.006*T2+xs2*(2.501+0.00186*T2);
-    ctx.beginPath();ctx.moveTo(toX(0),toY(h0t));ctx.lineTo(toX(xs2),toY(hst));
-    ctx.strokeStyle=T2===0?'rgba(140,110,40,0.7)':'rgba(175,135,65,0.4)';
-    ctx.lineWidth=T2%10===0?1.2:0.6;ctx.stroke();
-    if(h0t>=hMn&&h0t<=hMx){
-      ctx.fillStyle='rgba(120,85,25,0.85)';
-      ctx.font=(T2%10===0?'bold ':'')+'9px Signika,sans-serif';ctx.textAlign='right';
-      ctx.fillText(T2+'°C',pad.l-3,toY(h0t)+3);
-    }
-  }
+
   for(var i=1;i<states.length;i++){
-    var s0=states[i-1],s1=states[i],x0c=toX(s0.x),y0c=toY(s0.h),x1c=toX(s1.x),y1c=toY(s1.h);
+    var s0=states[i-1],s1=states[i];
+    var x0c=toX(s0.x),y0c=toY(yS(s0.h,s0.x)),x1c=toX(s1.x),y1c=toY(yS(s1.h,s1.x));
     ctx.beginPath();ctx.moveTo(x0c,y0c);ctx.lineTo(x1c,y1c);
     ctx.strokeStyle=hxCols[i-1];ctx.lineWidth=2.5;ctx.setLineDash([8,4]);ctx.stroke();ctx.setLineDash([]);
     var ang=Math.atan2(y1c-y0c,x1c-x0c);
@@ -1121,21 +1162,21 @@ function hxDraw(states,canvas,pb){
     ctx.closePath();ctx.fillStyle=hxCols[i-1];ctx.fill();
   }
   for(var i2=0;i2<states.length;i2++){
-    var s=states[i2],cx=toX(s.x),cy=toY(s.h);
-    if(cx<pad.l-5||cx>pad.l+W+5||cy<pad.t-5||cy>pad.t+H+5){continue;}
+    var s=states[i2],cx=toX(s.x),cy=toY(yS(s.h,s.x));
     ctx.beginPath();ctx.arc(cx,cy,10,0,2*Math.PI);ctx.fillStyle='#fff';ctx.fill();
     ctx.strokeStyle=hxCols[i2];ctx.lineWidth=3;ctx.stroke();
     ctx.beginPath();ctx.arc(cx,cy,5,0,2*Math.PI);ctx.fillStyle=hxCols[i2];ctx.fill();
     ctx.fillStyle=hxCols[i2];ctx.font='bold 12px Signika,sans-serif';ctx.textAlign='center';ctx.fillText('Z'+i2,cx,cy-16);
     ctx.font='9px Signika,sans-serif';ctx.fillText(s.T.toFixed(1)+'°C / '+s.phi.toFixed(0)+'%',cx,cy+26);
   }
+
   ctx.fillStyle='#555';ctx.font='11px Signika,sans-serif';ctx.textAlign='center';
-  ctx.fillText('x — Feuchtegehalt [g/kg]',pad.l+W/2,pad.t+H+42);
-  ctx.save();ctx.translate(19,pad.t+H/2);ctx.rotate(-Math.PI/2);
-  ctx.fillText('h — Spez. Enthalpie [kJ/kg]',0,0);ctx.restore();
+  ctx.fillText('x — Wasserdampfgehalt [g/kg]',pad.l+W/2,pad.t+H+34);
+  ctx.save();ctx.translate(15,pad.t+H/2);ctx.rotate(-Math.PI/2);
+  ctx.fillStyle='#555';ctx.fillText('Temperatur t [°C]',0,0);ctx.restore();
   ctx.fillStyle='#333';ctx.font='bold 11px Signika,sans-serif';ctx.textAlign='left';
-  ctx.fillText('Mollier h,x-Diagramm | SIA 382/1 Anh. D',pad.l+6,pad.t+18);
-  ctx.strokeStyle='#aaa';ctx.lineWidth=1.5;ctx.strokeRect(pad.l,pad.t,W,H);
+  ctx.fillText('Mollier h,x-Diagramm — fokussiert auf Zustandspunkte',pad.l+6,pad.t+16);
+  ctx.strokeStyle='#999';ctx.lineWidth=1.3;ctx.strokeRect(pad.l,pad.t,W,H);
 }
 
 function calcLD(){var h=parseFloat(document.getElementById('ld_h').value)||0,theta=parseFloat(document.getElementById('ld_t').value)||20,rh=parseFloat(document.getElementById('ld_rh').value)||50,qvRef=parseFloat(document.getElementById('ld_qv').value)||0,pb=101325*Math.pow(1-0.0065*h/288.15,5.256),pSat=611.2*Math.exp(17.62*theta/(243.12+theta)),pw=rh/100*pSat,T=theta+273.15,rhoF=pb/(287.058*T),qvK=qvRef*1.20/rhoF;document.getElementById('ld_metrics').innerHTML=mc('p<sub>b</sub>',pb.toFixed(0),'Pa')+mc('ρ',rhoF.toFixed(3),'kg/m³')+mc('q<sub>v</sub> korr.',Math.round(qvK),'m³/h');document.getElementById('ld_note').innerHTML='Bei '+h+' m ü.M., '+theta+' °C, '+rh+' % r.F.';document.getElementById('res_ld').style.display='block';}
