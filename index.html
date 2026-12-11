@@ -72,7 +72,7 @@ footer{background:var(--nf-white);padding:1.125rem 2.5rem;display:flex;align-ite
     <div class="sidebar-item" onclick="showPanel(9,this)"><i class="ti ti-mountain"></i><span class="sidebar-item-label">Luftdichte/-druck</span><span class="norm-chip">§ 1.12</span></div>
     <div class="sidebar-divider"></div>
     <div class="sidebar-section">Akustik</div>
-    <div class="sidebar-item" onclick="showPanel(10,this)"><i class="ti ti-volume"></i><span class="sidebar-item-label">Schalldämpfer-Auslegung</span><span class="norm-chip">SIA 181</span><span class="beta-chip">Beta</span></div>
+    <div class="sidebar-item" onclick="showPanel(10,this)"><i class="ti ti-volume"></i><span class="sidebar-item-label">Schalldämpfer-Auslegung</span><span class="norm-chip">SIA 181</span></div>
   </aside>
   <main class="main">
 
@@ -711,8 +711,7 @@ footer{background:var(--nf-white);padding:1.125rem 2.5rem;display:flex;align-ite
 </div></div></div>
 
 <!-- P10: Akustik / Schalldämpfer-Auslegung -->
-<div class="panel" id="p10"><div class="panel-wrap"><div class="watermark">BETA</div><div class="panel-content">
-  <div class="beta-banner"><div class="beta-banner-icon"><i class="ti ti-flask"></i></div><div class="beta-banner-body"><div class="beta-banner-title">Beta</div><div class="beta-banner-sub">Ergebnisse gegenprüfen. Rechenweg 1:1 aus dem Akustiktool (Excel, Version 1.0).</div></div></div>
+<div class="panel" id="p10"><div class="panel-wrap"><div class="panel-content">
   <div class="panel-header"><div class="panel-title">Schalldämpfer-Auslegung</div><div class="panel-desc">Akustikberechnung einer Lüftungsanlage in Oktavbändern 63–8000 Hz: vom Schallleistungspegel des Ventilators über Leitungsnetz, Schalldämpfer, Volumenstromregler, Mündungsreflexion und Raumdämpfung bis zum Schalldruckpegel am Betrachtungspunkt.</div><span class="norm-ref"><i class="ti ti-file-text" style="font-size:12px"></i> SIA 181 / SIA MB 2024</span></div>
   <div class="tab-row"><button class="tab-btn active" onclick="switchAKTab('rechner',this)">Rechner</button><button class="tab-btn" onclick="switchAKTab('anleitung',this)">Anleitung</button><button class="tab-btn" onclick="switchAKTab('beispiel',this)">Rechenbeispiel</button></div>
 
