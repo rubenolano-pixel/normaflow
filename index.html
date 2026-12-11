@@ -48,6 +48,43 @@ footer{background:var(--nf-white);padding:1.125rem 2.5rem;display:flex;align-ite
 .modal-body p:last-child{margin-bottom:0}
 
 .ak-band{width:100%;border-collapse:collapse;font-size:12px;min-width:760px}.ak-band th{font-size:10px;font-weight:700;color:var(--nf-gray-600);text-transform:uppercase;letter-spacing:.06em;padding:6px 4px;text-align:center;border-bottom:1px solid var(--nf-gray-200)}.ak-band td{padding:5px 3px;vertical-align:middle}.ak-band td.ak-lbl{font-size:12px;font-weight:600;color:var(--nf-black);min-width:220px}.ak-band td.ak-lbl .field-hint{display:block;font-weight:400}.ak-band input,.ak-band select,.ak-netz-row select,.ak-netz-row input{width:100%;padding:7px 6px;border:1px solid var(--nf-gray-200);border-radius:var(--radius-md);font-size:12px;background:var(--nf-white);color:var(--nf-black);font-family:inherit}.ak-band input:focus,.ak-band select:focus,.ak-netz-row select:focus,.ak-netz-row input:focus{outline:none;border-color:var(--nf-accent);box-shadow:0 0 0 3px rgba(224,90,30,.12)}.ak-sub{font-size:11px;font-weight:700;color:var(--nf-gray-600);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em}.ak-netz-row{display:grid;grid-template-columns:1fr 70px 28px;gap:4px;margin-bottom:4px}.ak-netz-row button{border:none;background:none;color:var(--nf-gray-400);cursor:pointer}.ak-netz-row button:hover{color:var(--nf-accent)}.ak-add{border:1px dashed var(--nf-gray-200);background:var(--nf-white);color:var(--nf-gray-600);border-radius:var(--radius-md);padding:5px 10px;font-size:11px;cursor:pointer;font-family:inherit}.ak-add:hover{border-color:var(--nf-accent);color:var(--nf-accent)}.ak-res td{text-align:right;white-space:nowrap}.ak-res td:first-child{text-align:left}.ak-res th{text-align:right}.ak-res th:first-child,.ak-res th:nth-child(2){text-align:left}.ak-steps{display:flex;flex-direction:column;gap:8px}.ak-step{display:flex;gap:12px;align-items:flex-start;font-size:13px;line-height:1.55;color:var(--nf-gray-800)}.ak-nr{flex-shrink:0;width:24px;height:24px;border-radius:50%;background:var(--nf-accent);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+#ak_print{display:none}
+@media print{
+@page{size:A4 portrait;margin:14mm 14mm 16mm 14mm;@bottom-right{content:"Seite " counter(page) " / " counter(pages);font-family:Signika,Arial,sans-serif;font-size:8pt;color:#9a9890}@bottom-left{content:"Normaflow · Schalldämpfer-Auslegung";font-family:Signika,Arial,sans-serif;font-size:8pt;color:#9a9890}}
+body.ak-printing{background:#fff;min-height:0}
+body.ak-printing>*{display:none!important}
+body.ak-printing>#ak_print{display:block!important}
+#ak_print{font-family:'Signika','Helvetica Neue',Helvetica,Arial,sans-serif;color:#1c1c1a;font-size:9pt;line-height:1.4;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.akp-head{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #e05a1e;padding-bottom:6px;margin-bottom:10px}
+.akp-logo{display:flex;align-items:center;gap:8px}
+.akp-logo .nav-logo-mark{width:22px;height:22px}
+.akp-logo .nav-logo-mark svg{width:13px;height:13px}
+.akp-brand{color:#e05a1e;font-size:16pt;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-family:'Coluna','Barlow Condensed','Arial Narrow',sans-serif;line-height:1}
+.akp-meta{text-align:right;font-size:8pt;color:#5c5a54}
+.akp-title{font-size:14pt;font-weight:700;margin:2px 0 2px}
+.akp-sub{font-size:8.5pt;color:#5c5a54;margin-bottom:8px}
+.akp-status{padding:6px 10px;border-radius:4px;font-weight:700;font-size:10pt;margin:6px 0 10px}
+.akp-ok{background:#e3f5e9;color:#1a5c30;border-left:3px solid #1a5c30}
+.akp-err{background:#fde8e8;color:#8c1c1c;border-left:3px solid #8c1c1c}
+.akp-warn{background:#fdf2e3;color:#7a3c0a;border-left:3px solid #e07a1e}
+.akp-h{font-size:7.5pt;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#9a9890;margin:10px 0 4px;border-bottom:1px solid #d9d7d2;padding-bottom:2px;break-after:avoid;page-break-after:avoid}
+.akp-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.akp-kv{width:100%;border-collapse:collapse}
+.akp-kv td{padding:2px 0;border-bottom:1px solid #edece9;font-size:8.5pt}
+.akp-kv td:last-child{text-align:right;font-weight:600}
+.akp-t{width:100%;border-collapse:collapse;font-size:7.8pt;break-inside:avoid;page-break-inside:avoid}
+.akp-t th{background:#f5f4f2;font-weight:700;text-align:right;padding:3px 4px;border-bottom:1px solid #d9d7d2;font-size:7pt;text-transform:uppercase;letter-spacing:.04em;color:#5c5a54}
+.akp-t th:nth-child(-n+2){text-align:left}
+.akp-t td{padding:2px 4px;border-bottom:1px solid #edece9;text-align:right;white-space:nowrap}
+.akp-t td:nth-child(-n+2){text-align:left}
+.akp-t tr.tr-alt td{background:#f5f4f2;color:#5c5a54}
+.akp-t tr.tr-heat td{background:#fdf0ea;color:#e05a1e;font-weight:700}
+.akp-t tr.tr-cool td{background:#e3f0fd;color:#0f5a8c;font-weight:700}
+.akp-chart{break-inside:avoid;page-break-inside:avoid;margin-top:4px}
+.akp-chart img{width:100%;display:block}
+.akp-note{font-size:7.5pt;color:#5c5a54;margin-top:8px;border-top:1px solid #d9d7d2;padding-top:4px}
+.akp-block{break-inside:avoid;page-break-inside:avoid}
+}
 </style></head><body>
 <nav>
   <div class="nav-logo"><div class="nav-logo-mark"><svg viewBox="0 0 16 16"><path d="M2 8 C2 4.5 5 2 8 2 C11 2 14 4.5 14 8"/><path d="M5 8 C5 6.5 6.5 5.5 8 5.5 C9.5 5.5 11 6.5 11 8"/><circle cx="8" cy="8" r="1.5" fill="#fff" stroke="none"/></svg></div><span class="nav-logo-text">Normaflow <span style="font-size:12px">Basierend auf SIA 382/1:2025 und SIA 2024:2015.</span></span></div>
@@ -780,7 +817,7 @@ footer{background:var(--nf-white);padding:1.125rem 2.5rem;display:flex;align-ite
     <div class="field-hint" style="margin-top:6px">Zuerst ohne Schalldämpfer rechnen, dann anhand der benötigten Dämpfung auslegen (z.B. Easy Product Finder) und die Werte hier eintragen.</div>
   </div>
 
-  <div class="grid2"><button class="btn-primary" onclick="calcAK()"><i class="ti ti-calculator"></i> Berechnen</button><button class="btn-primary" style="background:var(--nf-gray-600)" onclick="akLoadExample()"><i class="ti ti-file-import"></i> Beispiel laden</button></div>
+  <div class="grid3"><button class="btn-primary" onclick="calcAK()"><i class="ti ti-calculator"></i> Berechnen</button><button class="btn-primary" style="background:var(--nf-gray-600)" onclick="akLoadExample()"><i class="ti ti-file-import"></i> Beispiel laden</button><button class="btn-primary" style="background:var(--nf-black)" onclick="akPrint()"><i class="ti ti-file-type-pdf"></i> PDF (A4)</button></div>
   <div id="res_ak" style="display:none" class="result-area">
     <div id="ak_status"></div>
     <div class="metrics-row" id="ak_metrics"></div>
@@ -905,6 +942,7 @@ footer{background:var(--nf-white);padding:1.125rem 2.5rem;display:flex;align-ite
   </div>
 </div>
 
+<div id="ak_print"></div>
 <script>
 function showPanel(n,el){document.querySelectorAll('.panel').forEach(function(p,i){p.classList.toggle('active',i===n);});document.querySelectorAll('.sidebar-item').forEach(function(s){s.classList.remove('active');});el.classList.add('active');}
 function mc(l,v,u,c){return '<div class="metric-card'+(c?' '+c:'')+'"><div class="metric-card-label">'+l+'</div><div class="metric-card-value">'+v+'<span class="metric-card-unit"> '+u+'</span></div></div>';}
@@ -1599,12 +1637,15 @@ function calcAK(){
   if(msgs.length)note='<b>Hinweise:</b> '+msgs.join(' ')+'<br>'+note;
   document.getElementById('ak_note').innerHTML=note;
   document.getElementById('res_ak').style.display='block';
-  drawAKChart([akSum(r16,true),akSum(r19,true),akSum(r21,true),akSum(r23,true),akSum(r26,true),akSum(r28,true),akSum(r30,true),akSum(r36,true),L9],N9);
+  var pts=[akSum(r16,true),akSum(r19,true),akSum(r21,true),akSum(r23,true),akSum(r26,true),akSum(r28,true),akSum(r30,true),akSum(r36,true),L9];
+  window.akLast={nutz:nutz,N9:N9,T:T,L9:L9,Aabs:Aabs,dR:dR,msgs:msgs,pts:pts};
+  drawAKChart(pts,N9);
 }
 
-function drawAKChart(pts,lim){
-  var canvas=document.getElementById('ak_chart'),cssW=900,cssH=380;
-  var ctx=hxSetupHiDPI(canvas,cssW,cssH);ctx.clearRect(0,0,cssW,cssH);
+function drawAKChart(pts,lim,canvasId,scale){
+  var canvas=document.getElementById(canvasId||'ak_chart'),cssW=900,cssH=380,ctx;
+  if(scale){canvas.width=cssW*scale;canvas.height=cssH*scale;ctx=canvas.getContext('2d');ctx.setTransform(scale,0,0,scale,0,0);ctx.fillStyle='#fff';ctx.fillRect(0,0,cssW,cssH);}
+  else ctx=hxSetupHiDPI(canvas,cssW,cssH);ctx.clearRect(0,0,cssW,cssH);
   var pad={l:64,r:24,t:40,b:56},W=cssW-pad.l-pad.r,H=cssH-pad.t-pad.b;
   var vals=pts.filter(function(v){return v!==null;});if(lim!==null)vals.push(lim);
   var maxY=Math.max(100,Math.ceil((Math.max.apply(null,vals.concat([0]))+5)/10)*10);
@@ -1646,5 +1687,51 @@ function akLoadExample(){
   var p=document.getElementById('ak_pos');p.innerHTML='<option value="">— Position wählen —</option>'+AK_POS.map(function(n,i){return '<option value="'+i+'">'+n[0]+'</option>';}).join('');
   ['A','B','C'].forEach(function(t){akAddNetz(t);});
 })();
+
+// ===== P10: A4-Bericht (Drucken → Als PDF speichern) =====
+function akEsc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function akPrint(){
+  calcAK();
+  var L=window.akLast;if(!L)return;
+  function v(id){var e=document.getElementById(id);return e?e.value:'';}
+  function kv(rows){return '<table class="akp-kv"><tbody>'+rows.filter(function(r){return r[1]!==''&&r[1]!==null;}).map(function(r){return '<tr><td>'+r[0]+'</td><td>'+akEsc(r[1])+'</td></tr>';}).join('')+'</tbody></table>';}
+  function bandRow(lbl,unit,a){return '<tr><td>'+lbl+'</td><td>'+unit+'</td>'+a.map(function(x){return '<td>'+(x===null?'–':x)+'</td>';}).join('')+'</tr>';}
+  var hz='<th>63</th><th>125</th><th>250</th><th>500</th><th>1k</th><th>2k</th><th>4k</th><th>8k</th>';
+  var uF=v('ak_fan_u')==='dBA'?'dB(A)':'dB',uV=v('ak_vsr_u')==='dBA'?'dB(A)':'dB';
+  var src='<table class="akp-t"><thead><tr><th>Eingabe</th><th>Einheit</th>'+hz+'</tr></thead><tbody>'+
+    bandRow('Lw Ventilator / Lüftungsgerät',uF,akBand('ak_fan'))+bandRow('Lw Volumenstromregler',uV,akBand('ak_vsr'))+
+    bandRow('Primärschalldämpfer','dB',akBand('ak_sdp'))+bandRow('Sekundärschalldämpfer','dB',akBand('ak_sds'))+'</tbody></table>';
+  var netz='';['A','B','C'].forEach(function(s){
+    document.querySelectorAll('#ak_netz_'+s+' .ak-netz-row').forEach(function(r){var i=r.children[0].value,l=r.children[1].value;if(i===''||l==='')return;netz+='<tr><td>'+s+'</td><td>'+akEsc(AK_NETZ[+i][0])+'</td><td>'+akEsc(l)+'</td></tr>';});});
+  netz=netz?'<table class="akp-t"><thead><tr><th>Teilstrecke</th><th>Bauteil</th><th>m / Stk.</th></tr></thead><tbody>'+netz+'</tbody></table>':'<div class="akp-sub">Keine Positionen erfasst.</div>';
+  var nz=L.nutz?L.nutz[1]+' '+L.nutz[0]:'–';
+  var pos=v('ak_pos')===''?'':AK_POS[+v('ak_pos')][0];
+  var st=L.L9!==null&&L.N9!==null?(L.L9<=L.N9?'<div class="akp-status akp-ok">Beurteilungspegel eingehalten: '+L.L9.toFixed(1)+' dB(A) ≤ '+L.N9+' dB(A)</div>':'<div class="akp-status akp-err">Beurteilungspegel überschritten: '+L.L9.toFixed(1)+' dB(A) &gt; '+L.N9+' dB(A)</div>'):'<div class="akp-status akp-warn">Berechnung unvollständig</div>';
+  // Diagramm in 3-facher Auflösung als Bild
+  var c=document.createElement('canvas');c.id='ak_chart_print';c.style.display='none';document.body.appendChild(c);
+  drawAKChart(L.pts,L.N9,'ak_chart_print',3);var img=c.toDataURL('image/png');c.remove();
+  var d=new Date(),ds=('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'+d.getFullYear();
+  var room=[v('ak_rnr'),v('ak_rbez')].filter(function(x){return x;}).join(' · ');
+  var html=
+   '<div class="akp-head"><div class="akp-logo"><div class="nav-logo-mark">'+document.querySelector('.nav-logo-mark').innerHTML+'</div><span class="akp-brand">Normaflow</span></div><div class="akp-meta">Akustikberechnung Lüftungsanlage<br>Erstellt am '+ds+'</div></div>'+
+   '<div class="akp-title">Schalldämpfer-Auslegung'+(room?' – '+akEsc(room):'')+'</div>'+
+   '<div class="akp-sub">Oktavbänder 63–8000 Hz · Beurteilungspegel gemäss SIA 181 / SIA MB 2024 · Rechenweg gemäss Akustiktool V1.0</div>'+st+
+   '<div class="akp-grid"><div class="akp-block"><div class="akp-h">Nutzung und Raum</div>'+kv([['Nutzung (SIA 2024)',nz],['Beurteilungspegel [dB(A)]',L.N9===null?'–':L.N9+(v('ak_grenz_man')!==''?' (abweichend)':'')],['Nachhallzeit [s]',L.T===null?'–':L.T],['Raumfläche [m²]',v('ak_fl')],['Raumhöhe [m]',v('ak_hoe')],['Absorptionsvermögen A [m²]',L.Aabs===null?'–':L.Aabs.toFixed(1)],['Raumdämpfung [dB]',L.dR===null?'–':L.dR.toFixed(1)]])+'</div>'+
+   '<div class="akp-block"><div class="akp-h">Luftauslass</div>'+kv([['Anströmfläche [m²]',v('ak_S')],['Position',pos],['Verhältnis Länge/Höhe',v('ak_lh')],['Anzahl Luftdurchlässe',v('ak_n')],['Effektive Auslassfläche [m²]',v('ak_aeff')],['Entfernung Betrachtungspunkt [m]',v('ak_r')]])+'</div></div>'+
+   '<div class="akp-block"><div class="akp-h">Schallquellen und Schalldämpfer</div>'+src+'</div>'+
+   '<div class="akp-block"><div class="akp-h">Leitungsnetz</div>'+netz+'</div>'+
+   '<div class="akp-block"><div class="akp-h">Schallpegel je Stelle [dB]</div><table class="akp-t"><thead><tr><th>Nr.</th><th>Stelle</th>'+hz+'<th>Σ dB</th><th>Σ dB(A)</th></tr></thead><tbody>'+document.getElementById('ak_table').innerHTML+'</tbody></table></div>'+
+   '<div class="akp-block"><div class="akp-h">Auslegung [dB]</div><table class="akp-t"><thead><tr><th>Bauteil</th><th>Grösse</th>'+hz+'<th>Σ dB</th><th>Σ dB(A)</th></tr></thead><tbody>'+document.getElementById('ak_ausl').innerHTML+'</tbody></table></div>'+
+   '<div class="akp-chart"><div class="akp-h">Akustischer Verlauf</div><img src="'+img+'" alt="Akustischer Verlauf"></div>'+
+   '<div class="akp-note">'+(L.msgs.length?'Hinweise: '+akEsc(L.msgs.join(' '))+'<br>':'')+'A-Bewertung 63–8000 Hz: '+AK_A.join(' / ')+' dB. Negative Zwischenwerte werden auf 0 dB begrenzt. Normaflow · Berechnungstool für Lüftungsplaner · Ergebnisse ohne Gewähr, vor Verwendung prüfen.</div>';
+  var p=document.getElementById('ak_print');p.innerHTML=html;
+  var oldTitle=document.title;document.title='Schalldaempfer-Auslegung'+(room?'_'+room.replace(/[^A-Za-z0-9äöüÄÖÜ_-]+/g,'_'):'')+'_'+ds.replace(/\./g,'-');
+  document.body.classList.add('ak-printing');
+  var done=function(){document.body.classList.remove('ak-printing');document.title=oldTitle;window.removeEventListener('afterprint',done);};
+  window.addEventListener('afterprint',done);
+  var im=p.querySelector('img');
+  var go=function(){window.print();setTimeout(done,500);};
+  if(im.complete)go();else im.onload=go;
+}
 </script>
 </body></html>
