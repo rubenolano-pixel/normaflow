@@ -887,7 +887,7 @@ footer{flex-direction:column;align-items:flex-start;gap:.5rem;padding:1rem}
     </div>
     <div class="grid3" style="margin-top:12px">
       <div class="field"><label>Raumhöhe [m]</label><input type="number" id="ak_hoe" step="0.1"><span class="field-hint">Lichte Raumhöhe</span></div>
-      <div class="field"><label>Effektive Auslassfläche [m²]</label><input type="number" id="ak_aeff" step="0.001"><span class="field-hint">Vom Hersteller anzugeben (in der Excel ohne Einfluss auf die Rechnung)</span></div>
+      <div class="field"><label>Effektive Auslassfläche [m²]</label><input type="number" id="ak_aeff" step="0.001"><span class="field-hint">Vom Hersteller anzugeben (zur Dokumentation, ohne Einfluss auf die Rechnung)</span></div>
       <div class="field"><label>Entfernung Betrachtungspunkt zu Auslass [m]</label><input type="number" id="ak_r" step="0.1"><span class="field-hint">Vom Auslass bis zur Begrenzung des Aufenthaltsbereichs (SIA 180)</span></div>
     </div>
   </div>
@@ -962,7 +962,7 @@ footer{flex-direction:column;align-items:flex-start;gap:.5rem;padding:1rem}
 
   <!-- Tab Rechenbeispiel -->
   <div class="tab-content" id="ak_tab_beispiel">
-    <div class="sia-info"><i class="ti ti-info-circle"></i><div class="sia-info-text">Rechenbeispiel «Theorieraum» aus einem ausgefüllten Akustiktool (28.02.2026). Mit <b>«Beispiel laden»</b> im Tab Rechner werden alle Eingaben übernommen und berechnet. Die Ergebnisse stimmen mit der Excel überein.</div></div>
+    <div class="sia-info"><i class="ti ti-info-circle"></i><div class="sia-info-text">Rechenbeispiel «Theorieraum» (28.02.2026). Mit <b>«Beispiel laden»</b> im Tab Rechner werden alle Eingaben übernommen und berechnet.</div></div>
     <div class="form-section"><div class="form-section-title">1 · Nutzung und Anforderung</div>
       <div class="result-note">Für den Theorieraum gilt ein projektspezifischer Beurteilungspegel von <b>28 dB(A)</b>. Er wird im Feld «Beurteilungspegel abweichend» eingetragen. Die Nachhallzeit von 0.7 s stammt aus der gewählten Nutzung «12.8 Garderobe, Dusche».</div>
     </div>
@@ -1000,12 +1000,12 @@ footer{flex-direction:column;align-items:flex-start;gap:.5rem;padding:1rem}
         <tr><td>Entfernung Betrachtungspunkt zu Auslass</td><td>1.2 m</td></tr>
       </tbody></table>
     </div>
-    <div class="form-section"><div class="form-section-title">5 · Ergebnis laut Excel</div>
+    <div class="form-section"><div class="form-section-title">5 · Ergebnis</div>
       <div class="result-note">
         Absorptionsvermögen A = 0.16 · 30 · 2.5 / 0.7 = <b>17.1 m²</b> · Raumdämpfung = −10·lg(2/(4π·1.2²) + 4/17.1) = <b>4.6 dB</b><br>
         Schallleistungspegel am Austritt (8): <b>42.1 dB / 23.9 dB(A)</b><br>
         Schalldruckpegel am Betrachtungspunkt (9): <b>43.5 dB / 25.3 dB(A)</b> → Anforderung 28 dB(A) <b>eingehalten</b>.<br>
-        Benötigte Dämpfung Primärschalldämpfer: 0 dB in allen Bändern. Sekundärschalldämpfer: noch 3.2 dB bei 125 Hz und 2.7 dB bei 4 kHz (in der Excel identisch ausgewiesen).
+        Benötigte Dämpfung Primärschalldämpfer: 0 dB in allen Bändern. Sekundärschalldämpfer: noch 3.2 dB bei 125 Hz und 2.7 dB bei 4 kHz.
       </div>
     </div>
     <div class="form-section"><div class="form-section-title">Tipps aus der Praxis</div>
@@ -1701,7 +1701,7 @@ hxUpdateProcess(3);
 hxUpdateProcess(4);
 calcHX();
 
-// ===== P10: Akustik / Schalldämpfer-Auslegung (aus Akustiktool Excel V1.0) =====
+// ===== P10: Akustik / Schalldämpfer-Auslegung =====
 var AK_F=[63,125,250,500,1000,2000,4000,8000];
 // A-Bewertung gemäss Excel BERECHNUNGSBLATT Zeile 12
 var AK_A=[-26.2,-16.1,-8.6,-3.2,0,1.2,1,-1.1];
@@ -1781,9 +1781,9 @@ function calcAK(){
 
   var L9=akSum(r49,true),msgs=[];
   if(!nutz)msgs.push('Keine Nutzung gewählt: keine Nachhallzeit'+(N9===null?' und kein Beurteilungspegel.':'.'));
-  else{if(N9===null)msgs.push('Für «'+nutz[0]+'» ist in der Excel kein Beurteilungspegel hinterlegt.');if(T===null)msgs.push('Für «'+nutz[0]+'» ist in der Excel keine Nachhallzeit hinterlegt, die Raumdämpfung kann nicht berechnet werden.');}
+  else{if(N9===null)msgs.push('Für «'+nutz[0]+'» ist kein Beurteilungspegel hinterlegt.');if(T===null)msgs.push('Für «'+nutz[0]+'» ist keine Nachhallzeit hinterlegt, die Raumdämpfung kann nicht berechnet werden.');}
   if(r16.some(function(v){return v===null;}))msgs.push('Lw Ventilator unvollständig.');
-  if(r25.some(function(v){return v===null;}))msgs.push('Lw Volumenstromregler unvollständig: Ab Stelle (5) wird nur gerechnet, wenn alle Bänder ausgefüllt sind (wie Excel).');
+  if(r25.some(function(v){return v===null;}))msgs.push('Lw Volumenstromregler unvollständig: Ab Stelle (5) wird nur gerechnet, wenn alle Bänder ausgefüllt sind.');
   if(r35[0]===null)msgs.push('Angaben zum Auslass unvollständig (Anströmfläche, Position, Verhältnis L/H).');
   if(dR===null)msgs.push('Angaben zum Raum unvollständig (Fläche, Höhe, Entfernung, Nachhallzeit).');
   if(n===null)msgs.push('Anzahl Luftdurchlässe fehlt.');
@@ -1824,7 +1824,7 @@ function drawAKChart(pts,lim,canvasId,scale){
 }
 
 function akLoadExample(){
-  // Rechenbeispiel «Theorieraum» (ausgefülltes Akustiktool vom 28.02.2026)
+  // Rechenbeispiel «Theorieraum» (Projektbeispiel vom 28.02.2026)
   function set(id,v){document.getElementById(id).value=v;}
   function band(pref,a){a.forEach(function(v,i){set(pref+'_'+i,v);});}
   function netzIdx(name){for(var i=0;i<AK_NETZ.length;i++)if(AK_NETZ[i][0]===name)return i;return '';}
@@ -1877,7 +1877,7 @@ function akPrint(){
   var html=
    '<div class="akp-head"><div class="akp-logo"><div class="nav-logo-mark">'+document.querySelector('.nav-logo-mark').innerHTML+'</div><span class="akp-brand">Normaflow</span></div><div class="akp-meta">'+(v('ak_proj')?'<b>'+akEsc(v('ak_proj'))+'</b><br>':'')+'Akustikberechnung Lüftungsanlage<br>'+(v('ak_bearb')?'Bearbeitet von '+akEsc(v('ak_bearb'))+' · ':'')+'Erstellt am '+ds+'</div></div>'+
    '<div class="akp-title">Schalldämpfer-Auslegung'+(room?' – '+akEsc(room):'')+'</div>'+
-   '<div class="akp-sub">Oktavbänder 63–8000 Hz · Beurteilungspegel gemäss SIA 181 / SIA MB 2024 · Rechenweg gemäss Akustiktool V1.0</div>'+(v('ak_bem')?'<div class="akp-sub"><b>Bemerkung:</b> '+akEsc(v('ak_bem'))+'</div>':'')+st+
+   '<div class="akp-sub">Oktavbänder 63–8000 Hz · Beurteilungspegel gemäss SIA 181 / SIA MB 2024</div>'+(v('ak_bem')?'<div class="akp-sub"><b>Bemerkung:</b> '+akEsc(v('ak_bem'))+'</div>':'')+st+
    '<div class="akp-grid"><div class="akp-block"><div class="akp-h">Nutzung und Raum</div>'+kv([['Nutzung (SIA 2024)',nz],['Beurteilungspegel [dB(A)]',L.N9===null?'–':L.N9+(v('ak_grenz_man')!==''?' (abweichend)':'')],['Nachhallzeit [s]',L.T===null?'–':L.T],['Raumfläche [m²]',v('ak_fl')],['Raumhöhe [m]',v('ak_hoe')],['Absorptionsvermögen A [m²]',L.Aabs===null?'–':L.Aabs.toFixed(1)],['Raumdämpfung [dB]',L.dR===null?'–':L.dR.toFixed(1)]])+'</div>'+
    '<div class="akp-block"><div class="akp-h">Luftauslass</div>'+kv([['Anströmfläche [m²]',v('ak_S')],['Position',pos],['Verhältnis Länge/Höhe',v('ak_lh')],['Anzahl Luftdurchlässe',v('ak_n')],['Effektive Auslassfläche [m²]',v('ak_aeff')],['Entfernung Betrachtungspunkt [m]',v('ak_r')]])+'</div></div>'+
    '<div class="akp-block"><div class="akp-h">Schallquellen und Schalldämpfer</div>'+src+'</div>'+
