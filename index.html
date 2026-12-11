@@ -76,7 +76,16 @@ body.ak-printing>#ak_print{display:block!important}
 .akp-t tr.tr-heat td{background:#fdf0ea;color:#e05a1e;font-weight:700}
 .akp-t tr.tr-cool td{background:#e3f0fd;color:#0f5a8c;font-weight:700}
 .akp-chart{break-inside:avoid;page-break-inside:avoid;margin-top:4px}
-.akp-chart img{width:100%;display:block}
+.akp-chart img{height:54mm;width:auto;max-width:100%;display:block;margin:0 auto}
+.akp-schema{break-inside:avoid;page-break-inside:avoid}
+.akp-schema svg{height:34mm!important;width:100%!important}
+.akp-schema-leg{font-size:6.8pt;color:#5c5a54;text-align:center;margin-top:2px}
+.akp-p2{break-before:page;page-break-before:always}
+.akp-p2 .akp-h{margin-top:0}
+#ak_print .akp-grid{grid-template-columns:1fr 1fr!important}
+.akp-netz{display:grid;grid-template-columns:1fr 1fr 1fr!important;gap:0 10px;align-items:start}
+.akp-netz-t td{white-space:normal;font-size:7.2pt}
+.akp-netz-t td:last-child,.akp-netz-t th:last-child{text-align:right!important;white-space:nowrap}
 .akp-note{font-size:7.5pt;color:#5c5a54;margin-top:8px;border-top:1px solid #d9d7d2;padding-top:4px}
 .akp-block{break-inside:avoid;page-break-inside:avoid}
 }
@@ -1852,9 +1861,11 @@ function akPrint(){
   var src='<table class="akp-t"><thead><tr><th>Eingabe</th><th>Einheit</th>'+hz+'</tr></thead><tbody>'+
     bandRow('Lw Ventilator / Lüftungsgerät',uF,akBand('ak_fan'))+bandRow('Lw Volumenstromregler',uV,akBand('ak_vsr'))+
     bandRow('Primärschalldämpfer','dB',akBand('ak_sdp'))+bandRow('Sekundärschalldämpfer','dB',akBand('ak_sds'))+'</tbody></table>';
-  var netz='';['A','B','C'].forEach(function(s){
-    document.querySelectorAll('#ak_netz_'+s+' .ak-netz-row').forEach(function(r){var i=r.children[0].value,l=r.children[1].value;if(i===''||l==='')return;netz+='<tr><td>'+s+'</td><td>'+akEsc(AK_NETZ[+i][0])+'</td><td>'+akEsc(l)+'</td></tr>';});});
-  netz=netz?'<table class="akp-t"><thead><tr><th>Teilstrecke</th><th>Bauteil</th><th>m / Stk.</th></tr></thead><tbody>'+netz+'</tbody></table>':'<div class="akp-sub">Keine Positionen erfasst.</div>';
+  var netz='',nAny=false;['A','B','C'].forEach(function(s){
+    var rows='';document.querySelectorAll('#ak_netz_'+s+' .ak-netz-row').forEach(function(r){var i=r.children[0].value,l=r.children[1].value;if(i===''||l==='')return;rows+='<tr><td>'+akEsc(AK_NETZ[+i][0])+'</td><td>'+akEsc(l)+'</td></tr>';});
+    if(rows)nAny=true;
+    netz+='<div><table class="akp-t akp-netz-t"><thead><tr><th>Teilstrecke '+s+'</th><th>m / Stk.</th></tr></thead><tbody>'+(rows||'<tr><td>keine Positionen</td><td>–</td></tr>')+'</tbody></table></div>';});
+  netz='<div class="akp-netz">'+netz+'</div>';
   var nz=L.nutz?L.nutz[1]+' '+L.nutz[0]:'–';
   var pos=v('ak_pos')===''?'':AK_POS[+v('ak_pos')][0];
   var st=L.L9!==null&&L.N9!==null?(L.L9<=L.N9?'<div class="akp-status akp-ok">Beurteilungspegel eingehalten: '+L.L9.toFixed(1)+' dB(A) ≤ '+L.N9+' dB(A)</div>':'<div class="akp-status akp-err">Beurteilungspegel überschritten: '+L.L9.toFixed(1)+' dB(A) &gt; '+L.N9+' dB(A)</div>'):'<div class="akp-status akp-warn">Berechnung unvollständig</div>';
@@ -1871,10 +1882,11 @@ function akPrint(){
    '<div class="akp-block"><div class="akp-h">Luftauslass</div>'+kv([['Anströmfläche [m²]',v('ak_S')],['Position',pos],['Verhältnis Länge/Höhe',v('ak_lh')],['Anzahl Luftdurchlässe',v('ak_n')],['Effektive Auslassfläche [m²]',v('ak_aeff')],['Entfernung Betrachtungspunkt [m]',v('ak_r')]])+'</div></div>'+
    '<div class="akp-block"><div class="akp-h">Schallquellen und Schalldämpfer</div>'+src+'</div>'+
    '<div class="akp-block"><div class="akp-h">Leitungsnetz</div>'+netz+'</div>'+
-   '<div class="akp-block"><div class="akp-h">Schallpegel je Stelle [dB]</div><table class="akp-t"><thead><tr><th>Nr.</th><th>Stelle</th>'+hz+'<th>Σ dB</th><th>Σ dB(A)</th></tr></thead><tbody>'+document.getElementById('ak_table').innerHTML+'</tbody></table></div>'+
+   '<div class="akp-note">'+(L.msgs.length?'Hinweise: '+akEsc(L.msgs.join(' '))+'<br>':'')+'A-Bewertung 63–8000 Hz: '+AK_A.join(' / ')+' dB. Negative Zwischenwerte werden auf 0 dB begrenzt. Normaflow · Berechnungstool für Lüftungsplaner · Ergebnisse ohne Gewähr, vor Verwendung prüfen.</div>'+
+   '<div class="akp-block akp-p2"><div class="akp-h">Schallpegel je Stelle [dB]</div><table class="akp-t"><thead><tr><th>Nr.</th><th>Stelle</th>'+hz+'<th>Σ dB</th><th>Σ dB(A)</th></tr></thead><tbody>'+document.getElementById('ak_table').innerHTML+'</tbody></table></div>'+
    '<div class="akp-block"><div class="akp-h">Auslegung [dB]</div><table class="akp-t"><thead><tr><th>Bauteil</th><th>Grösse</th>'+hz+'<th>Σ dB</th><th>Σ dB(A)</th></tr></thead><tbody>'+document.getElementById('ak_ausl').innerHTML+'</tbody></table></div>'+
    '<div class="akp-chart"><div class="akp-h">Akustischer Verlauf</div><img src="'+img+'" alt="Akustischer Verlauf"></div>'+
-   '<div class="akp-note">'+(L.msgs.length?'Hinweise: '+akEsc(L.msgs.join(' '))+'<br>':'')+'A-Bewertung 63–8000 Hz: '+AK_A.join(' / ')+' dB. Negative Zwischenwerte werden auf 0 dB begrenzt. Normaflow · Berechnungstool für Lüftungsplaner · Ergebnisse ohne Gewähr, vor Verwendung prüfen.</div>';
+   '<div class="akp-schema"><div class="akp-h">Schema der Anlage: Teilstrecken A–C und Stellen 1–9</div>'+akSchemaSVG()+'<div class="akp-schema-leg">1 Lw Ventilator · 2 nach Teilstrecke A · 3 nach Primärschalldämpfer · 4 nach Teilstrecke B · 5 nach Volumenstromregler · 6 nach Sekundärschalldämpfer · 7 nach Teilstrecke C · 8 Lw am Austritt · 9 Lp am Betrachtungspunkt</div></div>';
   var p=document.getElementById('ak_print');p.innerHTML=html;
   var oldTitle=document.title;document.title='Schalldaempfer-Auslegung'+(room?'_'+room.replace(/[^A-Za-z0-9äöüÄÖÜ_-]+/g,'_'):'')+'_'+ds.replace(/\./g,'-');
   document.body.classList.add('ak-printing');
