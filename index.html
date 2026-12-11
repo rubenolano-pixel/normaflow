@@ -148,6 +148,7 @@ footer{flex-direction:column;align-items:flex-start;gap:.5rem;padding:1rem}
 .nf-more[open]>summary::before{transform:rotate(45deg)}
 .field input.nf-missing{border-color:var(--nf-accent);background:var(--nf-accent-light)}
 @media (max-width:820px){.nf-reset{position:static;margin-top:.5rem}}
+.ak-schema{background:var(--nf-white);border:1px solid var(--nf-gray-200);border-radius:var(--radius-lg);padding:1rem 1rem .75rem;margin-bottom:1rem;overflow-x:auto}.ak-schema svg{min-width:560px}.ak-schema-leg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:.6rem;font-size:11px;color:var(--nf-gray-600)}.ak-schema-leg b{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:var(--nf-accent);color:#fff;font-size:10px;margin-right:4px}
 </style>
 </head><body>
 <nav>
@@ -847,6 +848,7 @@ footer{flex-direction:column;align-items:flex-start;gap:.5rem;padding:1rem}
   </div>
 
   <div class="form-section"><div class="form-section-title">3 · Leitungsnetz</div>
+    <div class="ak-schema"></div>
     <div class="sia-info"><i class="ti ti-info-circle"></i><div class="sia-info-text">Teilstrecke A: Ventilator bis Primärschalldämpfer · B: Primärschalldämpfer bis Volumenstromregler · C: Sekundärschalldämpfer bis Luftdurchlass. Länge in m bzw. Anzahl in Stück. Dämpfungswerte gemäss suissetec «Bauteile Lüftungstechnik». Je Teilstrecke max. 10 Positionen.</div></div>
     <div class="grid3">
       <div><div class="ak-sub">Teilstrecke A</div><div id="ak_netz_A"></div><button class="ak-add" onclick="akAddNetz('A')"><i class="ti ti-plus"></i> Position</button></div>
@@ -911,6 +913,10 @@ footer{flex-direction:column;align-items:flex-start;gap:.5rem;padding:1rem}
   <!-- Tab Anleitung -->
   <div class="tab-content" id="ak_tab_anleitung">
     <div class="sia-info"><i class="ti ti-info-circle"></i><div class="sia-info-text"><b>Zweck:</b> Hilfsmittel für die korrekte Auslegung der Schalldämpfer in Lüftungsanlagen.<br><b>Geltungsbereich:</b> Komfortlüftungsanlagen in Zu-, Ab-, Aussen- und Fortluft. Als Schallquellen sind nur Ventilator und Volumenstromregler vorgesehen. Alle weiteren Komponenten (Leitungsnetz, Klappen usw.) sind so auszulegen, dass sie den Schallleistungspegel nicht erhöhen, z.B. durch tiefe Geschwindigkeiten und strömungstechnisch günstige Umlenkungen.</div></div>
+    <div class="form-section"><div class="form-section-title">Schema der Anlage</div>
+      <div class="ak-schema"></div>
+      <div class="field-hint">Teilstrecke A: Ventilator bis Primärschalldämpfer · B: Primärschalldämpfer bis Volumenstromregler · C: Sekundärschalldämpfer bis Luftdurchlass. Die Nummern 1–9 entsprechen den Stellen in der Ergebnistabelle und im Diagramm.</div>
+    </div>
     <div class="form-section"><div class="form-section-title">Vorgehen</div>
       <div class="ak-steps">
         <div class="ak-step"><span class="ak-nr">1</span><div><b>Nutzung auswählen.</b> Die Nutzung bestimmt den einzuhaltenden Beurteilungspegel und die Nachhallzeit.</div></div>
@@ -2001,5 +2007,44 @@ function akPrint(){
   }
   var p8=document.getElementById('p8');if(p8){p8.addEventListener('change',steps);steps();}
 })();
+
+// ===== P10: Schemagrafik Anlage mit Teilstrecken A/B/C und Stellen (1)–(9) (eigene Normaflow-Darstellung) =====
+function akSchemaSVG(){
+  var OR='#e05a1e',ORL='#fdf0ea',K='#1c1c1a',G6='#5c5a54',G4='#9a9890',G2='#d9d7d2',G1='#edece9',W='#ffffff',D=130,s='';
+  function t(x,y,str,sz,col,wt,anc){return '<text x="'+x+'" y="'+y+'" text-anchor="'+(anc||'middle')+'" font-size="'+sz+'" fill="'+col+'" font-weight="'+(wt||400)+'">'+str+'</text>';}
+  function card(x,w,lbl){return '<rect x="'+x+'" y="'+(D-38)+'" width="'+w+'" height="76" rx="8" fill="'+W+'" stroke="'+G2+'" stroke-width="1.5"/><rect x="'+x+'" y="'+(D-38)+'" width="'+w+'" height="4" rx="2" fill="'+OR+'"/>'+t(x+w/2,D+30,lbl,10.5,G6,600);}
+  function mark(x,n,toY){return '<line x1="'+x+'" y1="44" x2="'+x+'" y2="'+toY+'" stroke="'+OR+'" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="'+x+'" cy="'+toY+'" r="3.5" fill="'+OR+'"/><circle cx="'+x+'" cy="30" r="13" fill="'+OR+'"/>'+t(x,35,n,13,W,700);}
+  function span(x1,x2,lbl){return '<path d="M'+x1+' 186 v8 H'+x2+' v-8" fill="none" stroke="'+K+'" stroke-width="1.5"/>'+t((x1+x2)/2,214,lbl,12,K,700);}
+  // Kanal mit Strömungsrichtung
+  s+='<rect x="100" y="'+(D-6)+'" width="736" height="12" rx="6" fill="'+G1+'" stroke="'+G2+'"/>';
+  [175,395,615].forEach(function(x){s+='<path d="M'+(x-5)+' '+(D-4)+' l7 4 l-7 4" fill="none" stroke="'+G4+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>';});
+  // Raum
+  s+='<rect x="836" y="52" width="150" height="160" rx="10" fill="'+ORL+'" stroke="'+OR+'" stroke-width="1.5" stroke-dasharray="6 4"/>'+t(911,202,'Raum',12,OR,700);
+  s+='<rect x="832" y="'+(D-16)+'" width="8" height="32" rx="2" fill="'+K+'"/>';
+  [14,26,38].forEach(function(r){s+='<path d="M'+(842+r*0.2)+' '+(D-r*0.8)+' A'+r+' '+r+' 0 0 1 '+(842+r*0.2)+' '+(D+r*0.8)+'" fill="none" stroke="'+OR+'" stroke-width="1.6" opacity="'+(1-r/60)+'"/>';});
+  s+='<circle cx="935" cy="'+D+'" r="9" fill="'+W+'" stroke="'+K+'" stroke-width="1.5"/><circle cx="935" cy="'+D+'" r="3" fill="'+K+'"/>'+t(935,D+26,'Betrachtungspunkt',9.5,G6,400);
+  // Ventilator
+  s+=card(14,86,'Ventilator');
+  s+='<circle cx="57" cy="'+(D-4)+'" r="20" fill="none" stroke="'+K+'" stroke-width="1.8"/>';
+  for(var i=0;i<3;i++){var a=i*120;s+='<path d="M57 '+(D-4)+' q 4 -14 14 -12" fill="none" stroke="'+OR+'" stroke-width="2.4" stroke-linecap="round" transform="rotate('+a+' 57 '+(D-4)+')"/>';}
+  s+='<circle cx="57" cy="'+(D-4)+'" r="3" fill="'+K+'"/>';
+  // Schalldämpfer (Kulissen senkrecht)
+  function sd(x,lbl){var r=card(x,74,lbl);for(var k=0;k<4;k++)r+='<rect x="'+(x+12+k*14)+'" y="'+(D-24)+'" width="8" height="40" rx="2" fill="'+(k%2?G2:G4)+'"/>';return r;}
+  s+=sd(250,'Primär-SD')+sd(680,'Sekundär-SD');
+  // Volumenstromregler (Klappe)
+  s+=card(445,106,'Volumenstromregler');
+  s+='<circle cx="497" cy="'+(D-4)+'" r="19" fill="none" stroke="'+K+'" stroke-width="1.8"/><line x1="485" y1="'+(D+8)+'" x2="509" y2="'+(D-16)+'" stroke="'+OR+'" stroke-width="3" stroke-linecap="round"/><circle cx="497" cy="'+(D-4)+'" r="2.5" fill="'+K+'"/>';
+  // Teilstrecken als Klammern unter dem Kanal
+  s+=span(104,246,'Teilstrecke A')+span(328,441,'Teilstrecke B')+span(758,830,'Teilstrecke C');
+  // Stellen 1–9
+  [[108,'1'],[240,'2'],[334,'3'],[439,'4'],[557,'5'],[764,'6'],[822,'7']].forEach(function(p){s+=mark(p[0],p[1],D);});
+  s+=mark(868,'8',D-10)+mark(935,'9',D-12);
+  return '<svg viewBox="0 0 1000 224" role="img" aria-label="Schema der Lüftungsanlage mit Teilstrecken A, B, C und Stellen 1 bis 9" style="width:100%;height:auto;display:block;font-family:Signika,Arial,sans-serif">'+s+'</svg>';
+}
+function akSchemaInit(){
+  var leg='<div class="ak-schema-leg"><span><b>1</b> Lw Ventilator</span><span><b>2</b> nach Teilstrecke A</span><span><b>3</b> nach Primärschalldämpfer</span><span><b>4</b> nach Teilstrecke B</span><span><b>5</b> nach Volumenstromregler</span><span><b>6</b> nach Sekundärschalldämpfer</span><span><b>7</b> nach Teilstrecke C</span><span><b>8</b> Lw am Austritt (nach Mündungsreflexion)</span><span><b>9</b> Lp am Betrachtungspunkt</span></div>';
+  document.querySelectorAll('.ak-schema').forEach(function(e){e.innerHTML=akSchemaSVG()+leg;});
+}
+akSchemaInit();
 </script>
 </body></html>
