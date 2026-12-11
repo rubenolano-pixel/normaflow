@@ -126,6 +126,13 @@ footer{flex-direction:column;align-items:flex-start;gap:.5rem;padding:1rem}
 .footer-right{flex-wrap:wrap;gap:.75rem 1.25rem}
 .modal-overlay{padding:1rem}
 }
+/* UX B1: automatisch rechnen, Akustik-Aktionen */
+.nf-auto-note{display:flex;align-items:center;gap:8px;padding:.625rem .875rem;background:var(--nf-gray-100);border-radius:var(--radius-md);font-size:12px;color:var(--nf-gray-600);margin-top:.5rem}
+.nf-auto-note i{color:var(--nf-accent);font-size:15px}
+.nf-ak-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:.5rem}
+.nf-ak-actions .btn-primary{width:auto;margin-top:0}
+.nf-btn-link{display:inline-flex;align-items:center;gap:6px;background:none;border:none;padding:.5rem 0;color:var(--nf-accent);font-size:13px;font-weight:600;cursor:pointer}
+.nf-btn-link:hover{text-decoration:underline}
 </style>
 </head><body>
 <nav>
@@ -864,7 +871,7 @@ footer{flex-direction:column;align-items:flex-start;gap:.5rem;padding:1rem}
     <div class="field-hint" style="margin-top:6px">Zuerst ohne Schalldämpfer rechnen, dann anhand der benötigten Dämpfung auslegen (z.B. Easy Product Finder) und die Werte hier eintragen.</div>
   </div>
 
-  <div class="grid3"><button class="btn-primary" onclick="calcAK()"><i class="ti ti-calculator"></i> Berechnen</button><button class="btn-primary" style="background:var(--nf-gray-600)" onclick="akLoadExample()"><i class="ti ti-file-import"></i> Beispiel laden</button><button class="btn-primary" style="background:var(--nf-black)" onclick="akPrint()"><i class="ti ti-file-type-pdf"></i> PDF (A4)</button></div>
+  <div class="nf-ak-actions"><button class="btn-primary" data-autocalc="calcAK" onclick="calcAK()"><i class="ti ti-calculator"></i> Berechnen</button><button class="nf-btn-link" onclick="akLoadExample()"><i class="ti ti-file-import"></i> Beispiel laden</button><button class="btn-primary" onclick="akPrint()"><i class="ti ti-file-type-pdf"></i> PDF (A4) speichern</button></div>
   <div id="res_ak" style="display:none" class="result-area">
     <div id="ak_status"></div>
     <div class="metrics-row" id="ak_metrics"></div>
@@ -1810,5 +1817,29 @@ function akPrint(){
   var go=function(){window.print();setTimeout(done,500);};
   if(im.complete)go();else im.onload=go;
 }
+</script>
+<script id="nf-ux">
+/* UX: alle Rechner rechnen bei jeder Eingabe automatisch neu */
+(function(){
+  var timers={};
+  function run(fn){clearTimeout(timers[fn]);timers[fn]=setTimeout(function(){try{if(typeof window[fn]==='function')window[fn]();}catch(e){}},250);}
+  var btns=[].slice.call(document.querySelectorAll('.btn-primary[onclick^="calc"]'));
+  btns.forEach(function(b){
+    var fn=(b.getAttribute('data-autocalc')||b.getAttribute('onclick')).replace(/\(.*$/,'');
+    var pn=b.closest('.panel');
+    var box=b.parentElement;
+    while(box&&box!==pn&&!box.querySelector('input,select'))box=box.parentElement;
+    if(!box)return;
+    box.addEventListener('input',function(){run(fn);});
+    box.addEventListener('change',function(){run(fn);});
+    box.addEventListener('click',function(e){var t=e.target.closest('button');if(t&&t!==b&&!/akPrint|akLoadExample|switch/.test(t.getAttribute('onclick')||''))run(fn);});
+    var note=document.createElement('div');note.className='nf-auto-note';
+    note.innerHTML='<i class="ti ti-refresh"></i> Ergebnis wird bei jeder Eingabe automatisch aktualisiert';
+    b.style.display='none';
+    if(b.parentElement.classList.contains('nf-ak-actions'))b.parentElement.parentElement.insertBefore(note,b.parentElement);
+    else b.parentElement.insertBefore(note,b);
+    if(fn!=='calcAK'){try{window[fn]();}catch(e){}}
+  });
+})();
 </script>
 </body></html>
