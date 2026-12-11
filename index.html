@@ -2,16 +2,15 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Signika:wght@300;400;600;700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&display=swap');
-/* Coluna: @font-face { font-family:'Coluna'; src:url('../fonts/Coluna.woff2') format('woff2'); } */
 *{box-sizing:border-box;margin:0;padding:0}
+input,select,textarea,button{font-family:inherit}
 :root{--nf-black:#1c1c1a;--nf-white:#ffffff;--nf-gray-50:#f5f4f2;--nf-gray-100:#edece9;--nf-gray-200:#d9d7d2;--nf-gray-400:#9a9890;--nf-gray-600:#5c5a54;--nf-gray-800:#2e2d29;--nf-accent:#e05a1e;--nf-accent-light:#fdf0ea;--nf-green:#1a5c30;--nf-green-bg:#e3f5e9;--nf-red:#8c1c1c;--nf-red-bg:#fde8e8;--nf-amber:#7a3c0a;--nf-amber-bg:#fdf2e3;--nf-cyan:#0f5a8c;--nf-cyan-bg:#e3f0fd;--radius-sm:3px;--radius-md:6px;--radius-lg:10px}
 body{font-family:'Signika','Helvetica Neue',Helvetica,Arial,sans-serif;background:var(--nf-gray-50);color:var(--nf-black);font-size:14px;line-height:1.6;min-height:100vh}
-.hero-label,.hero-title{font-family:'Coluna','Barlow Condensed','Arial Narrow',sans-serif}
+.hero-label,.hero-title{font-family:'Signika','Helvetica Neue',Helvetica,Arial,sans-serif}
 .hero-title span{font-family:'Signika','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:300;text-transform:none;letter-spacing:0}
 nav{background:var(--nf-white);padding:0 2.5rem;display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0;z-index:100;border-bottom:3px solid var(--nf-accent)}
-.nav-logo{display:flex;align-items:center;gap:12px}.nav-logo-mark{width:32px;height:32px;background:var(--nf-accent);border-radius:4px;display:flex;align-items:center;justify-content:center}.nav-logo-mark svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}.nav-logo-text{color:var(--nf-accent);font-size:23px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-family:'Coluna','Barlow Condensed','Arial Narrow',sans-serif}.nav-logo-text span{color:var(--nf-gray-600);font-weight:300;text-transform:none;letter-spacing:0;font-size:14px;font-family:'Signika','Helvetica Neue',Helvetica,Arial,sans-serif}.nav-badge{color:var(--nf-gray-600);font-size:14px;font-weight:300;letter-spacing:0;text-transform:none;font-family:'Signika','Helvetica Neue',Helvetica,Arial,sans-serif}
-.hero{background:var(--nf-black);padding:2.75rem 2.5rem 2.5rem;border-bottom:0.5px solid rgba(255,255,255,.08);position:relative;overflow:hidden}.hero::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--nf-accent)}.hero-label{font-size:16px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--nf-accent);margin-bottom:.625rem;font-family:'Coluna','Barlow Condensed','Arial Narrow',sans-serif}.hero-sub{font-size:14px;color:var(--nf-gray-400);max-width:540px;line-height:1.7}
+.nav-logo{display:flex;align-items:center;gap:12px}.nav-logo-mark{width:32px;height:32px;background:var(--nf-accent);border-radius:4px;display:flex;align-items:center;justify-content:center}.nav-logo-mark svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}.nav-logo-text{color:var(--nf-accent);font-size:23px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-family:'Signika','Helvetica Neue',Helvetica,Arial,sans-serif}.nav-logo-text span{color:var(--nf-gray-600);font-weight:300;text-transform:none;letter-spacing:0;font-size:14px;font-family:'Signika','Helvetica Neue',Helvetica,Arial,sans-serif}.nav-badge{color:var(--nf-gray-600);font-size:14px;font-weight:300;letter-spacing:0;text-transform:none;font-family:'Signika','Helvetica Neue',Helvetica,Arial,sans-serif}
+.hero{background:var(--nf-black);padding:2.75rem 2.5rem 2.5rem;border-bottom:0.5px solid rgba(255,255,255,.08);position:relative;overflow:hidden}.hero::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--nf-accent)}.hero-label{font-size:16px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--nf-accent);margin-bottom:.625rem;font-family:'Signika','Helvetica Neue',Helvetica,Arial,sans-serif}.hero-sub{font-size:14px;color:var(--nf-gray-400);max-width:540px;line-height:1.7}
 .app{display:grid;grid-template-columns:250px 1fr;min-height:calc(100vh - 60px - 56px)}.sidebar{background:var(--nf-white);border-right:1px solid var(--nf-gray-200);padding:1.5rem 0;overflow-y:auto;max-height:calc(100vh - 60px)}.sidebar-section{font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--nf-gray-400);padding:.625rem 1.5rem .4rem;margin-top:.5rem}.sidebar-item{display:flex;align-items:center;gap:10px;padding:.65rem 1.5rem;cursor:pointer;font-size:13px;color:var(--nf-gray-600);transition:all .12s;border-left:3px solid transparent;user-select:none}.sidebar-item i{font-size:15px;color:var(--nf-gray-400);flex-shrink:0}.sidebar-item:hover{background:var(--nf-gray-50);color:var(--nf-black)}.sidebar-item:hover i{color:var(--nf-accent)}.sidebar-item.active{background:var(--nf-accent-light);color:var(--nf-accent);border-left-color:var(--nf-accent);font-weight:600}.sidebar-item.active i{color:var(--nf-accent)}.sidebar-item-label{flex:1;min-width:0}.sidebar-divider{height:1px;background:var(--nf-gray-100);margin:.75rem 1.5rem}.norm-chip{font-size:10px;background:var(--nf-gray-100);color:var(--nf-gray-600);padding:2px 6px;border-radius:2px;flex-shrink:0;font-weight:600;letter-spacing:.03em}.beta-chip{font-size:10px;background:var(--nf-amber-bg);color:var(--nf-amber);padding:2px 6px;border-radius:2px;flex-shrink:0;font-weight:700;letter-spacing:.05em}
 .main{padding:0;overflow:hidden}.panel{display:none;padding:2.25rem}.panel.active{display:block}
 .beta-banner{display:flex;align-items:center;gap:12px;background:var(--nf-amber-bg);border-left:3px solid #e07a1e;border-radius:var(--radius-md);padding:1rem 1.25rem;margin-bottom:1.5rem}.beta-banner-icon{width:36px;height:36px;background:#e07a1e;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;flex-shrink:0}.beta-banner-icon i{color:#fff;font-size:18px}.beta-banner-title{font-size:13px;font-weight:700;color:var(--nf-amber);letter-spacing:.03em}.beta-banner-sub{font-size:12px;color:#6b3a0a;line-height:1.5;margin-top:1px}
@@ -32,7 +31,7 @@ nav{background:var(--nf-white);padding:0 2.5rem;display:flex;align-items:center;
 .tab-row{display:flex;gap:4px;margin-bottom:1rem;border-bottom:2px solid var(--nf-gray-200)}.tab-btn{padding:.5rem 1rem;background:none;border:none;cursor:pointer;font-size:11px;color:var(--nf-gray-600);font-weight:700;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .12s;letter-spacing:.06em;text-transform:uppercase}.tab-btn.active{color:var(--nf-accent);border-bottom-color:var(--nf-accent)}.tab-content{display:none}.tab-content.active{display:block}
 .sia-info{background:#e3f0fd;border-left:3px solid #0f5a8c;border-radius:var(--radius-md);padding:.875rem 1.125rem;margin-bottom:1.5rem;display:flex;gap:10px;align-items:flex-start}.sia-info i{color:#0f5a8c;font-size:18px;flex-shrink:0;margin-top:2px}.sia-info-text{font-size:12px;color:#0a3d60;line-height:1.6}
 .nutzung-card{background:var(--nf-white);border:1px solid var(--nf-gray-200);border-radius:var(--radius-lg);padding:1rem 1.25rem;margin-bottom:1.25rem;border-top:3px solid var(--nf-accent)}.nutzung-card-title{font-size:10px;font-weight:800;color:var(--nf-gray-600);margin-bottom:.625rem;text-transform:uppercase;letter-spacing:.1em}.nutzung-params{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.nutzung-param{background:var(--nf-gray-50);border-radius:var(--radius-md);padding:.5rem .75rem}.nutzung-param-label{font-size:10px;color:var(--nf-gray-400);font-weight:700;margin-bottom:2px;letter-spacing:.05em;text-transform:uppercase}.nutzung-param-value{font-size:15px;font-weight:800;color:var(--nf-black)}.nutzung-param-unit{font-size:10px;color:var(--nf-gray-600);margin-left:2px}
-.step-box{background:var(--nf-white);border:1px solid var(--nf-gray-200);border-radius:var(--radius-lg);padding:1rem 1.25rem;margin-bottom:.75rem}.step-box-title{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--nf-gray-400);margin-bottom:.875rem}.step-item{display:flex;gap:12px;padding:.625rem 0;border-bottom:1px solid var(--nf-gray-100)}.step-item:last-child{border-bottom:none}.step-nr{width:22px;height:22px;border-radius:3px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px;font-weight:800;color:#fff}.step-nr.heat{background:var(--nf-accent)}.step-nr.cool{background:#0f5a8c}.step-body{flex:1}.step-title{font-size:13px;font-weight:700;color:var(--nf-black);margin-bottom:2px}.step-formula{font-size:11px;color:var(--nf-gray-400);font-family:monospace;margin-bottom:3px}.step-result{font-size:13px;font-weight:700}.step-result.heat{color:var(--nf-accent)}.step-result.cool{color:#0f5a8c}
+.step-box{background:var(--nf-white);border:1px solid var(--nf-gray-200);border-radius:var(--radius-lg);padding:1rem 1.25rem;margin-bottom:.75rem}.step-box-title{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--nf-gray-400);margin-bottom:.875rem}.step-item{display:flex;gap:12px;padding:.625rem 0;border-bottom:1px solid var(--nf-gray-100)}.step-item:last-child{border-bottom:none}.step-nr{width:22px;height:22px;border-radius:3px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px;font-weight:800;color:#fff}.step-nr.heat{background:var(--nf-accent)}.step-nr.cool{background:#0f5a8c}.step-body{flex:1}.step-title{font-size:13px;font-weight:700;color:var(--nf-black);margin-bottom:2px}.step-formula{font-size:11px;color:var(--nf-gray-400);font-family:inherit;margin-bottom:3px}.step-result{font-size:13px;font-weight:700}.step-result.heat{color:var(--nf-accent)}.step-result.cool{color:#0f5a8c}
 .sum-table{width:100%;border-collapse:collapse;font-size:12px}.sum-table th{background:var(--nf-gray-50);color:var(--nf-gray-600);font-weight:700;padding:8px 12px;text-align:left;border-bottom:1px solid var(--nf-gray-200);text-transform:uppercase;font-size:10px;letter-spacing:.08em}.sum-table td{padding:7px 12px;border-bottom:1px solid var(--nf-gray-100);color:var(--nf-black)}.sum-table td:last-child{text-align:right}.sum-table tr.tr-alt td{background:var(--nf-gray-50)}.sum-table tr.tr-heat td{background:var(--nf-accent-light);color:var(--nf-accent);font-weight:700}.sum-table tr.tr-cool td{background:#e3f0fd;color:#0f5a8c;font-weight:700}
 .section-divider{display:flex;align-items:center;gap:10px;margin:1.5rem 0 1.25rem}.section-divider-line{flex:1;height:1px;background:var(--nf-gray-200)}.section-divider-label{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:2px}.section-divider-label.heat{background:var(--nf-accent-light);color:var(--nf-accent)}.section-divider-label.cool{background:#e3f0fd;color:#0f5a8c}
 footer{background:var(--nf-white);padding:1.125rem 2.5rem;display:flex;align-items:center;justify-content:space-between;border-top:3px solid var(--nf-accent)}.footer-left{font-size:11px;color:var(--nf-gray-600);letter-spacing:.05em;text-transform:uppercase}.footer-right{font-size:11px;display:flex;gap:1.5rem}.footer-right a{color:var(--nf-gray-600);text-decoration:none;letter-spacing:.05em;text-transform:uppercase;cursor:pointer}.footer-right a:hover{color:var(--nf-accent)}
@@ -42,12 +41,49 @@ footer{background:var(--nf-white);padding:1.125rem 2.5rem;display:flex;align-ite
 .modal-close{position:absolute;top:1rem;right:1rem;width:28px;height:28px;border-radius:50%;background:var(--nf-gray-100);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--nf-gray-600);font-size:15px}
 .modal-close:hover{background:var(--nf-gray-200);color:var(--nf-black)}
 .modal-sub{font-size:10px;color:var(--nf-accent);font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.4rem}
-.modal-title{font-size:19px;font-weight:800;color:var(--nf-black);margin-bottom:1.125rem;text-transform:uppercase;font-family:'Coluna','Barlow Condensed','Arial Narrow',sans-serif}
+.modal-title{font-size:19px;font-weight:800;color:var(--nf-black);margin-bottom:1.125rem;text-transform:uppercase;font-family:'Signika','Helvetica Neue',Helvetica,Arial,sans-serif}
 .modal-body{font-size:13px;color:var(--nf-gray-600);line-height:1.7}
 .modal-body p{margin-bottom:.875rem}
 .modal-body p:last-child{margin-bottom:0}
 
 .ak-band{width:100%;border-collapse:collapse;font-size:12px;min-width:760px}.ak-band th{font-size:10px;font-weight:700;color:var(--nf-gray-600);text-transform:uppercase;letter-spacing:.06em;padding:6px 4px;text-align:center;border-bottom:1px solid var(--nf-gray-200)}.ak-band td{padding:5px 3px;vertical-align:middle}.ak-band td.ak-lbl{font-size:12px;font-weight:600;color:var(--nf-black);min-width:220px}.ak-band td.ak-lbl .field-hint{display:block;font-weight:400}.ak-band input,.ak-band select,.ak-netz-row select,.ak-netz-row input{width:100%;padding:7px 6px;border:1px solid var(--nf-gray-200);border-radius:var(--radius-md);font-size:12px;background:var(--nf-white);color:var(--nf-black);font-family:inherit}.ak-band input:focus,.ak-band select:focus,.ak-netz-row select:focus,.ak-netz-row input:focus{outline:none;border-color:var(--nf-accent);box-shadow:0 0 0 3px rgba(224,90,30,.12)}.ak-sub{font-size:11px;font-weight:700;color:var(--nf-gray-600);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em}.ak-netz-row{display:grid;grid-template-columns:1fr 70px 28px;gap:4px;margin-bottom:4px}.ak-netz-row button{border:none;background:none;color:var(--nf-gray-400);cursor:pointer}.ak-netz-row button:hover{color:var(--nf-accent)}.ak-add{border:1px dashed var(--nf-gray-200);background:var(--nf-white);color:var(--nf-gray-600);border-radius:var(--radius-md);padding:5px 10px;font-size:11px;cursor:pointer;font-family:inherit}.ak-add:hover{border-color:var(--nf-accent);color:var(--nf-accent)}.ak-res td{text-align:right;white-space:nowrap}.ak-res td:first-child{text-align:left}.ak-res th{text-align:right}.ak-res th:first-child,.ak-res th:nth-child(2){text-align:left}.ak-steps{display:flex;flex-direction:column;gap:8px}.ak-step{display:flex;gap:12px;align-items:flex-start;font-size:13px;line-height:1.55;color:var(--nf-gray-800)}.ak-nr{flex-shrink:0;width:24px;height:24px;border-radius:50%;background:var(--nf-accent);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+#ak_print{display:none}
+@media print{
+@page{size:A4 portrait;margin:14mm 14mm 16mm 14mm;@bottom-right{content:"Seite " counter(page) " / " counter(pages);font-family:Signika,Arial,sans-serif;font-size:8pt;color:#9a9890}@bottom-left{content:"Normaflow · Schalldämpfer-Auslegung";font-family:Signika,Arial,sans-serif;font-size:8pt;color:#9a9890}}
+body.ak-printing{background:#fff;min-height:0}
+body.ak-printing>*{display:none!important}
+body.ak-printing>#ak_print{display:block!important}
+#ak_print{font-family:'Signika','Helvetica Neue',Helvetica,Arial,sans-serif;color:#1c1c1a;font-size:9pt;line-height:1.4;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.akp-head{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #e05a1e;padding-bottom:6px;margin-bottom:10px}
+.akp-logo{display:flex;align-items:center;gap:8px}
+.akp-logo .nav-logo-mark{width:22px;height:22px}
+.akp-logo .nav-logo-mark svg{width:13px;height:13px}
+.akp-brand{color:#e05a1e;font-size:16pt;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-family:'Coluna','Barlow Condensed','Arial Narrow',sans-serif;line-height:1}
+.akp-meta{text-align:right;font-size:8pt;color:#5c5a54}
+.akp-title{font-size:14pt;font-weight:700;margin:2px 0 2px}
+.akp-sub{font-size:8.5pt;color:#5c5a54;margin-bottom:8px}
+.akp-status{padding:6px 10px;border-radius:4px;font-weight:700;font-size:10pt;margin:6px 0 10px}
+.akp-ok{background:#e3f5e9;color:#1a5c30;border-left:3px solid #1a5c30}
+.akp-err{background:#fde8e8;color:#8c1c1c;border-left:3px solid #8c1c1c}
+.akp-warn{background:#fdf2e3;color:#7a3c0a;border-left:3px solid #e07a1e}
+.akp-h{font-size:7.5pt;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#9a9890;margin:10px 0 4px;border-bottom:1px solid #d9d7d2;padding-bottom:2px;break-after:avoid;page-break-after:avoid}
+.akp-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.akp-kv{width:100%;border-collapse:collapse}
+.akp-kv td{padding:2px 0;border-bottom:1px solid #edece9;font-size:8.5pt}
+.akp-kv td:last-child{text-align:right;font-weight:600}
+.akp-t{width:100%;border-collapse:collapse;font-size:7.8pt;break-inside:avoid;page-break-inside:avoid}
+.akp-t th{background:#f5f4f2;font-weight:700;text-align:right;padding:3px 4px;border-bottom:1px solid #d9d7d2;font-size:7pt;text-transform:uppercase;letter-spacing:.04em;color:#5c5a54}
+.akp-t th:nth-child(-n+2){text-align:left}
+.akp-t td{padding:2px 4px;border-bottom:1px solid #edece9;text-align:right;white-space:nowrap}
+.akp-t td:nth-child(-n+2){text-align:left}
+.akp-t tr.tr-alt td{background:#f5f4f2;color:#5c5a54}
+.akp-t tr.tr-heat td{background:#fdf0ea;color:#e05a1e;font-weight:700}
+.akp-t tr.tr-cool td{background:#e3f0fd;color:#0f5a8c;font-weight:700}
+.akp-chart{break-inside:avoid;page-break-inside:avoid;margin-top:4px}
+.akp-chart img{width:100%;display:block}
+.akp-note{font-size:7.5pt;color:#5c5a54;margin-top:8px;border-top:1px solid #d9d7d2;padding-top:4px}
+.akp-block{break-inside:avoid;page-break-inside:avoid}
+}
 </style></head><body>
 <nav>
   <div class="nav-logo"><div class="nav-logo-mark"><svg viewBox="0 0 16 16"><path d="M2 8 C2 4.5 5 2 8 2 C11 2 14 4.5 14 8"/><path d="M5 8 C5 6.5 6.5 5.5 8 5.5 C9.5 5.5 11 6.5 11 8"/><circle cx="8" cy="8" r="1.5" fill="#fff" stroke="none"/></svg></div><span class="nav-logo-text">Normaflow <span style="font-size:12px">Basierend auf SIA 382/1:2025 und SIA 2024:2015.</span></span></div>
@@ -84,87 +120,87 @@ footer{background:var(--nf-white);padding:1.125rem 2.5rem;display:flex;align-ite
     <span class="norm-ref"><i class="ti ti-file-text" style="font-size:12px"></i> SIA 382/1 Tab. 49+50, Ziff. 5.11.5.7–5.11.5.8</span>
   </div>
   <div class="form-section"><div class="form-section-title">Raumnutzung &amp; Betrieb</div>
-    <div class="grid2">
+    <div class="grid3">
       <div class="field"><label>Raumnutzung</label>
         <select id="nutzung" onchange="updateStunden()">
           <option value="">— Nutzung wählen —</option>
           <optgroup label="1 · Wohnen">
-            <option value="4380">1.1 Wohnen MFH</option>
-            <option value="4380">1.2 Wohnen EFH</option>
-            <option value="4380">1.3 Schlafraum</option>
+            <option value="s1_01">1.01 Wohnen MFH</option>
+            <option value="s1_02">1.02 Wohnen EFH</option>
           </optgroup>
           <optgroup label="2 · Hotel">
-            <option value="4380">2.1 Hotelzimmer</option>
-            <option value="3290">2.2 Empfang / Lobby</option>
-            <option value="4380">2.3 Hotelrestaurant</option>
+            <option value="s2_01">2.01 Hotelzimmer</option>
+            <option value="s2_02">2.02 Empfang, Lobby</option>
           </optgroup>
-          <optgroup label="3 · Büro / Verwaltung">
-            <option value="2740">3.1 Einzel-/Gruppenbüro</option>
-            <option value="2740">3.2 Grossraumbüro</option>
-            <option value="1090">3.3 Sitzungszimmer</option>
-            <option value="2740">3.4 Schalterhalle / Empfang</option>
+          <optgroup label="3 · Verwaltung">
+            <option value="s3_01">3.01 Einzel-, Gruppenbüro</option>
+            <option value="s3_02">3.02 Grossraumbüro</option>
+            <option value="s3_03">3.03 Sitzungszimmer</option>
+            <option value="s3_04">3.04 Schalterhalle, Empfang</option>
           </optgroup>
-          <optgroup label="4 · Bildung">
-            <option value="1640">4.1 Schulzimmer</option>
-            <option value="1090">4.2 Hörsaal</option>
-            <option value="2180">4.3 Bibliothek</option>
-            <option value="1640">4.4 Lehrerzimmer</option>
-            <option value="1640">4.5 Schulfachraum (Spezialraum)</option>
-            <option value="2180">4.6 Kita / Spielraum</option>
+          <optgroup label="4 · Schulen">
+            <option value="s4_01">4.01 Schulzimmer</option>
+            <option value="s4_02">4.02 Lehrerzimmer</option>
+            <option value="s4_03">4.03 Bibliothek</option>
+            <option value="s4_04">4.04 Hörsaal</option>
+            <option value="s4_05">4.05 Schulfachraum (Spezialraum)</option>
           </optgroup>
           <optgroup label="5 · Verkauf">
-            <option value="3290">5.1 Lebensmittelverkauf</option>
-            <option value="2740">5.2 Fachgeschäft / Kaufhaus</option>
-            <option value="2180">5.3 Möbel / Bau / Garten</option>
+            <option value="s5_01">5.01 Lebensmittelverkauf</option>
+            <option value="s5_02">5.02 Fachgeschäft</option>
+            <option value="s5_03">5.03 Verkauf Möbel, Bau, Garten</option>
           </optgroup>
-          <optgroup label="6 · Gastronomie">
-            <option value="4380">6.1 Restaurant</option>
-            <option value="4380">6.2 Selbstbedienungsrestaurant</option>
-            <option value="5840">6.3 Küche zu Restaurant</option>
-            <option value="5840">6.4 Küche zu SBR</option>
-            <option value="3290">6.5 Bar / Café</option>
+          <optgroup label="6 · Restaurants">
+            <option value="s6_01">6.01 Restaurant</option>
+            <option value="s6_02">6.02 Selbstbedienungsrestaurant</option>
+            <option value="s6_03">6.03 Küche zu Restaurant</option>
+            <option value="s6_04">6.04 Küche zu Selbstbedienungsrest.</option>
           </optgroup>
-          <optgroup label="7 · Versammlung / Kultur">
-            <option value="1090">7.1 Vorstellungsraum (Theater/Kino)</option>
-            <option value="1090">7.2 Mehrzweckhalle</option>
-            <option value="1090">7.3 Ausstellungshalle</option>
+          <optgroup label="7 · Versammlungslokale">
+            <option value="s7_01">7.01 Vorstellungsraum</option>
+            <option value="s7_02">7.02 Mehrzweckhalle</option>
+            <option value="s7_03">7.03 Ausstellungshalle</option>
           </optgroup>
-          <optgroup label="8 · Gesundheit / Pflege">
-            <option value="5840">8.1 Bettenzimmer</option>
-            <option value="2740">8.2 Stationszimmer / Pflege</option>
-            <option value="2180">8.3 Behandlungsraum</option>
-            <option value="2180">8.4 Wartezimmer</option>
+          <optgroup label="8 · Spitäler">
+            <option value="s8_01">8.01 Bettenzimmer</option>
+            <option value="s8_02">8.02 Stationszimmer</option>
+            <option value="s8_03">8.03 Behandlungsraum</option>
           </optgroup>
-          <optgroup label="9 · Sport">
-            <option value="1640">9.1 Turnhalle</option>
-            <option value="2740">9.2 Fitnessraum</option>
-            <option value="4380">9.3 Schwimmhalle</option>
-            <option value="2740">9.4 Umkleide / Dusche</option>
+          <optgroup label="9 · Industrie">
+            <option value="s9_01">9.01 Produktion (grobe Arbeit)</option>
+            <option value="s9_02">9.02 Produktion (feine Arbeit)</option>
+            <option value="s9_03">9.03 Laborraum</option>
           </optgroup>
-          <optgroup label="10 · Industrie / Labor">
-            <option value="2740">10.1 Laborraum</option>
-            <option value="5840">10.2 Produktion (feine Arbeit)</option>
-            <option value="5840">10.3 Produktion (grobe Arbeit)</option>
-            <option value="3290">10.4 Lagerhalle</option>
+          <optgroup label="10 · Lager">
+            <option value="s10_01">10.01 Lagerhalle</option>
           </optgroup>
-          <optgroup label="11 · Nebenräume / Verkehr">
-            <option value="2740">11.1 WC, Bad, Dusche</option>
-            <option value="2740">11.2 WC</option>
-            <option value="2740">11.3 Garderobe, Dusche</option>
-            <option value="2740">11.4 Küche, Teeküche</option>
-            <option value="2740">11.5 Treppenhaus</option>
-            <option value="2740">11.6 Nebenraum</option>
-            <option value="2740">11.7 Verkehrsfläche</option>
-            <option value="8760">11.8 Verkehrsfläche (24 h)</option>
+          <optgroup label="11 · Sportbauten">
+            <option value="s11_01">11.01 Turnhalle</option>
+            <option value="s11_02">11.02 Fitnessraum</option>
+            <option value="s11_03">11.03 Schwimmhalle</option>
           </optgroup>
-          <optgroup label="12 · Parking / Spezial">
-            <option value="4380">12.1 Parkhaus / Einstellhalle</option>
-            <option value="2740">12.2 Wasch- und Trockenraum</option>
-            <option value="8760">12.3 Kühlraum (24 h)</option>
-            <option value="8760">12.4 Serverraum (24 h)</option>
-            <option value="custom">— Manuell eingeben —</option>
+          <optgroup label="12 · Weitere Nutzungen">
+            <option value="s12_01">12.01 Verkehrsfläche</option>
+            <option value="s12_02">12.02 Verkehrsfläche 24 h</option>
+            <option value="s12_03">12.03 Treppenhaus</option>
+            <option value="s12_04">12.04 Nebenraum</option>
+            <option value="s12_05">12.05 Küche, Teeküche</option>
+            <option value="s12_06">12.06 WC, Bad, Dusche</option>
+            <option value="s12_07">12.07 WC</option>
+            <option value="s12_08">12.08 Garderobe, Dusche</option>
+            <option value="s12_09">12.09 Parkhaus</option>
+            <option value="s12_10">12.10 Wasch- und Trockenraum</option>
+            <option value="s12_12">12.12 Serverraum</option>
           </optgroup>
-        </select>
+          <option value="custom">— Manuell eingeben —</option>
+        </select><span class="field-hint">Raumnutzung nach SIA 2024, setzt die Volllaststunden</span>
+      </div>
+      <div class="field"><label>Regelung der Anlage</label>
+        <select id="regelung" onchange="updateRegelung()">
+          <option value="0">Einstufig</option>
+          <option value="1">Zweistufig</option>
+          <option value="2">Stufenlos (bedarfsgeregelt)</option>
+        </select><span class="field-hint">Vorbelegt mit der Standardregelung nach SIA 2024</span>
       </div>
       <div class="field"><label>Elektro-Volllaststunden t<sub>V,Fld,el</sub> [h/a]</label>
         <input type="number" id="vollstunden" placeholder="z.B. 2740" min="500" max="8760" oninput="clearNutzung()">
@@ -534,14 +570,19 @@ footer{background:var(--nf-white);padding:1.125rem 2.5rem;display:flex;align-ite
         <div class="field"><label>Raumnutzung (SIA 2024)</label>
           <select id="co2p_nutzung" onchange="loadCO2Profile()">
             <option value="">— Nutzung wählen —</option>
-            <optgroup label="1 · Wohnen"><option value="wohnen_mfh">1.1 Wohnen MFH</option><option value="wohnen_efh">1.2 Wohnen EFH</option></optgroup>
-            <optgroup label="2 · Hotel"><option value="hotelzimmer">2.1 Hotelzimmer</option><option value="hotel_lobby">2.2 Empfang/Lobby</option><option value="hotel_rest">2.3 Hotelrestaurant</option></optgroup>
-            <optgroup label="3 · Büro"><option value="einzelbuero">3.1 Einzel-/Gruppenbüro</option><option value="grossraumbuero">3.2 Grossraumbüro</option><option value="sitzung">3.3 Sitzungszimmer</option></optgroup>
-            <optgroup label="4 · Bildung"><option value="schulzimmer">4.1 Schulzimmer</option><option value="hoersaal">4.2 Hörsaal</option><option value="kita">4.5 Kita/Spielraum</option></optgroup>
-            <optgroup label="6 · Gastronomie"><option value="restaurant">6.1 Restaurant</option><option value="sbr">6.2 SBR</option><option value="bar">6.5 Bar/Café</option></optgroup>
-            <optgroup label="8 · Gesundheit"><option value="bettenzimmer">8.1 Bettenzimmer</option><option value="wartezimmer">8.4 Wartezimmer</option></optgroup>
-            <optgroup label="9 · Sport"><option value="turnhalle">9.1 Turnhalle</option><option value="fitness">9.2 Fitnessraum</option></optgroup>
-          </select>
+            <optgroup label="1 · Wohnen"><option value="s1_01">1.01 Wohnen MFH</option><option value="s1_02">1.02 Wohnen EFH</option></optgroup>
+            <optgroup label="2 · Hotel"><option value="s2_01">2.01 Hotelzimmer</option><option value="s2_02">2.02 Empfang, Lobby</option></optgroup>
+            <optgroup label="3 · Verwaltung"><option value="s3_01">3.01 Einzel-, Gruppenbüro</option><option value="s3_02">3.02 Grossraumbüro</option><option value="s3_03">3.03 Sitzungszimmer</option><option value="s3_04">3.04 Schalterhalle, Empfang</option></optgroup>
+            <optgroup label="4 · Schulen"><option value="s4_01">4.01 Schulzimmer</option><option value="s4_02">4.02 Lehrerzimmer</option><option value="s4_03">4.03 Bibliothek</option><option value="s4_04">4.04 Hörsaal</option><option value="s4_05">4.05 Schulfachraum (Spezialraum)</option></optgroup>
+            <optgroup label="5 · Verkauf"><option value="s5_01">5.01 Lebensmittelverkauf</option><option value="s5_02">5.02 Fachgeschäft</option><option value="s5_03">5.03 Verkauf Möbel, Bau, Garten</option></optgroup>
+            <optgroup label="6 · Restaurants"><option value="s6_01">6.01 Restaurant</option><option value="s6_02">6.02 Selbstbedienungsrestaurant</option><option value="s6_03">6.03 Küche zu Restaurant</option><option value="s6_04">6.04 Küche zu Selbstbedienungsrest.</option></optgroup>
+            <optgroup label="7 · Versammlungslokale"><option value="s7_01">7.01 Vorstellungsraum</option><option value="s7_02">7.02 Mehrzweckhalle</option><option value="s7_03">7.03 Ausstellungshalle</option></optgroup>
+            <optgroup label="8 · Spitäler"><option value="s8_01">8.01 Bettenzimmer</option><option value="s8_02">8.02 Stationszimmer</option><option value="s8_03">8.03 Behandlungsraum</option></optgroup>
+            <optgroup label="9 · Industrie"><option value="s9_01">9.01 Produktion (grobe Arbeit)</option><option value="s9_02">9.02 Produktion (feine Arbeit)</option><option value="s9_03">9.03 Laborraum</option></optgroup>
+            <optgroup label="10 · Lager"><option value="s10_01">10.01 Lagerhalle</option></optgroup>
+            <optgroup label="11 · Sportbauten"><option value="s11_01">11.01 Turnhalle</option><option value="s11_02">11.02 Fitnessraum</option><option value="s11_03">11.03 Schwimmhalle</option></optgroup>
+            <optgroup label="12 · Weitere Nutzungen"><option value="s12_01">12.01 Verkehrsfläche</option><option value="s12_02">12.02 Verkehrsfläche 24 h</option><option value="s12_03">12.03 Treppenhaus</option><option value="s12_04">12.04 Nebenraum</option><option value="s12_05">12.05 Küche, Teeküche</option><option value="s12_06">12.06 WC, Bad, Dusche</option><option value="s12_07">12.07 WC</option><option value="s12_08">12.08 Garderobe, Dusche</option><option value="s12_09">12.09 Parkhaus</option><option value="s12_10">12.10 Wasch- und Trockenraum</option><option value="s12_12">12.12 Serverraum</option></optgroup>
+          </select><span class="field-hint">Personenprofil Nutzungstag nach SIA 2024 (Raumdatenblätter V2.21), Stunde 1 = 00–01 Uhr</span>
         </div>
         <div class="field"><label>Max. Personen bei 100 % Belegung</label><input type="number" id="co2p_npmax" value="10" min="1" step="1" oninput="calcCO2_profile()"><span class="field-hint">Profil-% × diese Zahl = tatsächliche Personen je Stunde</span></div>
       </div>
@@ -781,7 +822,7 @@ footer{background:var(--nf-white);padding:1.125rem 2.5rem;display:flex;align-ite
     <div class="field-hint" style="margin-top:6px">Zuerst ohne Schalldämpfer rechnen, dann anhand der benötigten Dämpfung auslegen (z.B. Easy Product Finder) und die Werte hier eintragen.</div>
   </div>
 
-  <div class="grid2"><button class="btn-primary" onclick="calcAK()"><i class="ti ti-calculator"></i> Berechnen</button><button class="btn-primary" style="background:var(--nf-gray-600)" onclick="akLoadExample()"><i class="ti ti-file-import"></i> Beispiel laden</button></div>
+  <div class="grid3"><button class="btn-primary" onclick="calcAK()"><i class="ti ti-calculator"></i> Berechnen</button><button class="btn-primary" style="background:var(--nf-gray-600)" onclick="akLoadExample()"><i class="ti ti-file-import"></i> Beispiel laden</button><button class="btn-primary" style="background:var(--nf-black)" onclick="akPrint()"><i class="ti ti-file-type-pdf"></i> PDF (A4)</button></div>
   <div id="res_ak" style="display:none" class="result-area">
     <div id="ak_status"></div>
     <div class="metrics-row" id="ak_metrics"></div>
@@ -818,7 +859,7 @@ footer{background:var(--nf-white);padding:1.125rem 2.5rem;display:flex;align-ite
       </div>
     </div>
     <div class="form-section"><div class="form-section-title">Rechenweg je Oktavband</div>
-      <div class="result-note" style="font-family:monospace;font-size:11.5px">
+      <div class="result-note" style="font-size:11.5px">
         (1) Lw Ventilator [dB] · (2) = (1) − Teilstrecke A · (3) = (2) − Primärschalldämpfer · (4) = (3) − Teilstrecke B<br>
         (5) = 10·lg(10^((4)/10) + 10^(Lw,VSR/10)) · (6) = (5) − Sekundärschalldämpfer · (7) = (6) − Teilstrecke C<br>
         Mündungsreflexion ΔL<sub>M</sub> = 10·lg(1 + (343/(4π·f))²·Ω/S) + L/H·(0.04283·lg(f·√S) − 0.0303)<br>
@@ -906,13 +947,18 @@ footer{background:var(--nf-white);padding:1.125rem 2.5rem;display:flex;align-ite
   </div>
 </div>
 
+<div id="ak_print"></div>
 <script>
 function showPanel(n,el){document.querySelectorAll('.panel').forEach(function(p,i){p.classList.toggle('active',i===n);});document.querySelectorAll('.sidebar-item').forEach(function(s){s.classList.remove('active');});el.classList.add('active');}
 function mc(l,v,u,c){return '<div class="metric-card'+(c?' '+c:'')+'"><div class="metric-card-label">'+l+'</div><div class="metric-card-value">'+v+'<span class="metric-card-unit"> '+u+'</span></div></div>';}
 function chk(ok,l,s,ist,mn,u){return '<div class="check-item"><div class="check-icon '+(ok?'ok':'err')+'"><i class="ti '+(ok?'ti-check':'ti-x')+'"></i></div><div class="check-body"><div class="check-label">'+l+'</div>'+(s?'<div class="check-sub">'+s+'</div>':'')+'</div>'+(ist!==undefined?'<div class="check-values"><div class="check-ist">'+ist+' '+u+'</div>'+(mn!==''?'<div class="check-min">'+mn+' '+u+'</div>':'')+'</div>':'')+'</div>';}
 
 function clearNutzung(){document.getElementById('nutzung').value='';}
-function updateStunden(){var v=document.getElementById('nutzung').value;if(!v||v==='custom')return;document.getElementById('vollstunden').value=v;calcLeitung();}
+// Elektro-Volllaststunden nach SIA 2024 (Raumdatenblätter V2.21, Blatt Volll_Lüft): e=[einstufig,zweistufig,stufenlos], r=Standardregelung
+var tvSIA={s1_01:{e:[8760,6440,5100],r:0},s1_02:{e:[8760,6440,5100],r:0},s2_01:{e:[7300,5440,4330],r:0},s2_02:{e:[8760,4340,3690],r:1},s3_01:{e:[3900,2740,1780],r:0},s3_02:{e:[3900,2740,1780],r:0},s3_03:{e:[3120,1800,1090],r:2},s3_04:{e:[3900,2740,1780],r:0},s4_01:{e:[3585,2520,1720],r:2},s4_02:{e:[3585,1450,1200],r:2},s4_03:{e:[3585,1450,1200],r:1},s4_04:{e:[3585,2520,1720],r:2},s4_05:{e:[3585,2520,1720],r:1},s5_01:{e:[6260,3670,2440],r:1},s5_02:{e:[6260,3670,2440],r:1},s5_03:{e:[6260,3670,2440],r:0},s6_01:{e:[6260,3270,1650],r:2},s6_02:{e:[3443,1450,860],r:2},s6_03:{e:[5947,3750,2580],r:2},s6_04:{e:[4069,2280,1470],r:2},s7_01:{e:[5008,3810,2190],r:2},s7_02:{e:[6260,4670,3060],r:2},s7_03:{e:[6260,4670,3060],r:2},s8_01:{e:[8760,8760,8760],r:0},s8_02:{e:[8760,5740,3140],r:2},s8_03:{e:[4695,3300,2140],r:1},s9_01:{e:[6240,4090,3200],r:1},s9_02:{e:[3900,2740,1780],r:0},s9_03:{e:[3900,2740,1780],r:0},s10_01:{e:[6240,4090,3200],r:0},s11_01:{e:[4780,3410,2640],r:1},s11_02:{e:[6260,4470,3460],r:2},s11_03:{e:[6260,4470,3460],r:1},s12_01:{e:[4420,1610,920],r:0},s12_02:{e:[6240,2270,1150],r:0},s12_03:{e:[4420,1610,920],r:0},s12_04:{e:[4420,1610,920],r:0},s12_05:{e:[3900,1910,1090],r:2},s12_06:{e:[3900,2410,1380],r:2},s12_07:{e:[3900,2410,1380],r:2},s12_08:{e:[3900,2410,1380],r:2},s12_09:{e:[5475,3380,1930],r:0},s12_10:{e:[3900,2410,1380],r:1},s12_12:{e:[5475,3380,1930],r:0}};
+function setStundenSIA(){var t=tvSIA[document.getElementById('nutzung').value];if(!t)return;document.getElementById('vollstunden').value=t.e[parseInt(document.getElementById('regelung').value,10)||0];calcLeitung();}
+function updateStunden(){var t=tvSIA[document.getElementById('nutzung').value];if(!t)return;document.getElementById('regelung').value=String(t.r);setStundenSIA();}
+function updateRegelung(){setStundenSIA();}
 function updateGeomFeld(){var f=document.getElementById('leitungsform').value;document.getElementById('row_rect_calc').style.display=(f==='rechteckig_calc'||f==='oval_calc')?'grid':'none';}
 updateGeomFeld();
 var t50=[[1,0.941,null],[2,0.914,0.933],[3,0.876,0.893],[4,0.842,0.857],[5,0.813,0.825],[6,0.788,0.798],[7,0.766,0.775],[8,0.746,0.754],[9,0.729,0.736],[10,0.714,0.720]];
@@ -1046,24 +1092,50 @@ function calcCO2(){
   document.getElementById('res_co2').style.display='block';
 }
 var co2Prof={
-  wohnen_mfh:{label:'Wohnen MFH (1.1)',p:[0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.75,0.5,0.25,0.1,0.1,0.1,0.1,0.1,0.1,0.25,0.5,0.75,1,1,1,0.75,0.5]},
-  wohnen_efh:{label:'Wohnen EFH (1.2)',p:[0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.75,0.5,0.25,0.1,0.1,0.1,0.1,0.1,0.1,0.25,0.5,0.75,1,1,1,0.75,0.5]},
-  hotelzimmer:{label:'Hotelzimmer (2.1)',p:[1,1,1,1,1,1,0.75,0.5,0.25,0.1,0.1,0.1,0.1,0.1,0.1,0.25,0.5,0.5,0.5,0.75,1,1,1,1]},
-  hotel_lobby:{label:'Empfang/Lobby (2.2)',p:[0.1,0.1,0.1,0.1,0.1,0.1,0.25,0.5,0.5,0.5,0.5,0.5,0.75,0.75,0.5,0.5,0.5,0.5,0.75,1,1,0.75,0.5,0.25]},
-  hotel_rest:{label:'Hotelrestaurant (2.3)',p:[0,0,0,0,0,0,0.5,1,0.75,0.25,0,0,0.5,0.75,0.25,0,0,0.25,0.75,1,0.75,0.5,0.25,0]},
-  einzelbuero:{label:'Einzel-/Gruppenbüro (3.1)',p:[0,0,0,0,0,0,0,0.1,0.5,0.75,0.75,0.75,0.5,0.5,0.75,0.75,0.75,0.5,0.1,0,0,0,0,0]},
-  grossraumbuero:{label:'Grossraumbüro (3.2)',p:[0,0,0,0,0,0,0,0.1,0.6,0.9,0.9,0.9,0.5,0.6,0.9,0.9,0.8,0.4,0.1,0,0,0,0,0]},
-  sitzung:{label:'Sitzungszimmer (3.3)',p:[0,0,0,0,0,0,0,0,0.5,1,1,1,0.5,0.5,1,1,0.5,0.25,0,0,0,0,0,0]},
-  schulzimmer:{label:'Schulzimmer (4.1)',p:[0,0,0,0,0,0,0,0,0.8,1,1,1,0,0.8,1,1,0.5,0,0,0,0,0,0,0]},
-  hoersaal:{label:'Hörsaal (4.2)',p:[0,0,0,0,0,0,0,0,0.5,1,1,1,0,0.5,1,1,0.5,0,0,0,0,0,0,0]},
-  kita:{label:'Kita/Spielraum (4.5)',p:[0,0,0,0,0,0,0,0.25,0.75,1,1,1,0.75,0.75,1,1,0.75,0.25,0,0,0,0,0,0]},
-  restaurant:{label:'Restaurant (6.1)',p:[0,0,0,0,0,0,0,0,0,0,0,0.5,1,1,0.25,0.1,0.1,0.25,0.75,1,1,0.75,0.25,0]},
-  sbr:{label:'SBR (6.2)',p:[0,0,0,0,0,0,0,0,0,0,0.25,0.75,1,0.75,0.25,0.1,0.1,0.25,0.5,0.75,0.5,0.25,0,0]},
-  bar:{label:'Bar/Café (6.5)',p:[0,0,0,0,0,0,0,0,0.25,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.75,1,1,1,0.75,0.25]},
-  bettenzimmer:{label:'Bettenzimmer (8.1)',p:[1,1,1,1,1,1,0.75,0.5,0.5,0.25,0.25,0.25,0.25,0.25,0.25,0.5,0.5,0.5,0.75,1,1,1,1,1]},
-  wartezimmer:{label:'Wartezimmer (8.4)',p:[0,0,0,0,0,0,0,0,0.5,0.75,0.75,0.75,0.25,0.25,0.75,0.75,0.5,0.25,0,0,0,0,0,0]},
-  turnhalle:{label:'Turnhalle (9.1)',p:[0,0,0,0,0,0,0,0,0.5,0.75,0.75,0.75,0.5,0.5,0.75,0.75,1,1,0.75,0.5,0,0,0,0]},
-  fitness:{label:'Fitnessraum (9.2)',p:[0,0,0,0,0,0,0.25,0.75,0.75,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.75,1,1,0.75,0.5,0.25,0,0]}
+  s1_01:{label:'1.01 Wohnen MFH',p:[1,1,1,1,1,1,0.6,0.4,0,0,0,0,0.8,0.4,0,0,0,0.4,0.8,0.8,0.8,1,1,1]},
+  s1_02:{label:'1.02 Wohnen EFH',p:[1,1,1,1,1,1,0.6,0.4,0,0,0,0,0.8,0.4,0,0,0,0.4,0.8,0.8,0.8,1,1,1]},
+  s2_01:{label:'2.01 Hotelzimmer',p:[1,1,1,1,1,1,0.8,0.4,0.2,0,0,0,0,0,0,0,0,0.2,0.4,0.6,0.8,0.8,1,1]},
+  s2_02:{label:'2.02 Empfang, Lobby',p:[0,0,0,0,0.1,0.1,0.5,1,1,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,1,1,1,0.5,0.5,0.5,0.1]},
+  s3_01:{label:'3.01 Einzel-, Gruppenbüro',p:[0,0,0,0,0,0,0,0.2,0.6,1,1,0.8,0.4,0.6,1,0.8,0.6,0.2,0,0,0,0,0,0]},
+  s3_02:{label:'3.02 Grossraumbüro',p:[0,0,0,0,0,0,0,0.2,0.6,1,1,0.8,0.4,0.6,1,0.8,0.6,0.2,0,0,0,0,0,0]},
+  s3_03:{label:'3.03 Sitzungszimmer',p:[0,0,0,0,0,0,0,0,0,0.6,1,0.4,0,0,0.6,1,0.4,0,0,0,0,0,0,0]},
+  s3_04:{label:'3.04 Schalterhalle, Empfang',p:[0,0,0,0,0,0,0,0.2,0.6,1,1,0.8,0.4,0.6,1,0.8,0.6,0.2,0,0,0,0,0,0]},
+  s4_01:{label:'4.01 Schulzimmer',p:[0,0,0,0,0,0,0,0.4,0.6,1,1,0.8,0.2,0.6,1,0.8,0.8,0.4,0,0,0,0,0,0]},
+  s4_02:{label:'4.02 Lehrerzimmer',p:[0,0,0,0,0,0,0,0.5,0.5,0.5,0.5,0.5,1,0.5,0.5,0.5,0.5,0.5,0,0,0,0,0,0]},
+  s4_03:{label:'4.03 Bibliothek',p:[0,0,0,0,0,0,0,0.5,0.5,0.5,0.5,0.5,1,0.5,0.5,0.5,0.5,0.5,0,0,0,0,0,0]},
+  s4_04:{label:'4.04 Hörsaal',p:[0,0,0,0,0,0,0,0.4,0.6,1,1,0.8,0.2,0.6,1,0.8,0.8,0.4,0,0,0,0,0,0]},
+  s4_05:{label:'4.05 Schulfachraum (Spezialraum)',p:[0,0,0,0,0,0,0,0.4,0.6,1,1,0.8,0.2,0.6,1,0.8,0.8,0.4,0,0,0,0,0,0]},
+  s5_01:{label:'5.01 Lebensmittelverkauf',p:[0,0,0,0,0,0,0.2,0.2,0.4,0.4,0.4,1,1,0.6,0.4,0.4,0.6,1,1,0.6,0.4,0.2,0,0]},
+  s5_02:{label:'5.02 Fachgeschäft',p:[0,0,0,0,0,0,0.2,0.2,0.4,0.4,0.4,1,1,0.6,0.4,0.4,0.6,1,1,0.6,0.4,0.2,0,0]},
+  s5_03:{label:'5.03 Verkauf Möbel, Bau, Garten',p:[0,0,0,0,0,0,0.2,0.2,0.4,0.4,0.4,1,1,0.6,0.4,0.4,0.6,1,1,0.6,0.4,0.2,0,0]},
+  s6_01:{label:'6.01 Restaurant',p:[0,0,0,0,0,0,0,0,0.2,0.2,0.2,0.6,1,0.6,0,0,0,0,0.2,0.2,0.6,1,0.2,0.2]},
+  s6_02:{label:'6.02 Selbstbedienungsrestaurant',p:[0,0,0,0,0,0,0,0,0.4,0.2,0.4,1,0.4,0.2,0.4,0,0,0,0,0,0,0,0,0]},
+  s6_03:{label:'6.03 Küche zu Restaurant',p:[0,0,0,0,0,0,0,0,0.4,0.6,0.8,1,1,0.6,0.4,0,0,0.4,0.8,1,1,0.4,0.2,0]},
+  s6_04:{label:'6.04 Küche zu Selbstbedienungsrest.',p:[0,0,0,0,0,0,0,0.4,0.4,0.8,1,1,0.6,0.4,0.2,0.2,0,0,0,0,0,0,0,0]},
+  s7_01:{label:'7.01 Vorstellungsraum',p:[0,0,0,0,0,0,0,0,0,0,0,0,0.2,0.6,0.6,0.6,0.6,0.6,0.6,1,1,1,0.6,0.2]},
+  s7_02:{label:'7.02 Mehrzweckhalle',p:[0,0,0,0,0,0,0,0.2,0.6,1,1,0.2,0.2,1,1,0.6,0.6,0.6,0.6,1,1,0.6,0.2,0]},
+  s7_03:{label:'7.03 Ausstellungshalle',p:[0,0,0,0,0,0,0,0.2,0.6,1,1,0.2,0.2,1,1,0.6,0.6,0.6,0.6,1,1,0.6,0.2,0]},
+  s8_01:{label:'8.01 Bettenzimmer',p:[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]},
+  s8_02:{label:'8.02 Stationszimmer',p:[0.2,0.2,0.2,0.2,0.2,0.2,0.4,1,0.6,0.6,0.6,0.6,1,0.6,0.6,0.6,0.6,1,0.4,0.2,0.2,0.2,0.2,0.2]},
+  s8_03:{label:'8.03 Behandlungsraum',p:[0,0,0,0,0,0,0,0.2,0.6,1,1,0.8,0.4,0.6,1,0.8,0.6,0.2,0,0,0,0,0,0]},
+  s9_01:{label:'9.01 Produktion (grobe Arbeit)',p:[0.2,0.2,0.2,0.2,0.2,0.5,0.8,1,1,0.8,1,0.5,0.8,1,1,0.8,0.8,0.8,0.5,0.5,0.5,0.5,0.2,0.2]},
+  s9_02:{label:'9.02 Produktion (feine Arbeit)',p:[0,0,0,0,0,0,0,0.2,0.6,1,1,0.8,0.4,0.6,1,0.8,0.6,0.2,0,0,0,0,0,0]},
+  s9_03:{label:'9.03 Laborraum',p:[0,0,0,0,0,0,0,0.2,0.6,1,1,0.8,0.4,0.6,1,0.8,0.6,0.2,0,0,0,0,0,0]},
+  s10_01:{label:'10.01 Lagerhalle',p:[0.2,0.2,0.2,0.2,0.2,0.5,0.8,1,1,0.8,1,0.5,0.8,1,1,0.8,0.8,0.8,0.5,0.5,0.5,0.5,0.2,0.2]},
+  s11_01:{label:'11.01 Turnhalle',p:[0,0,0,0,0,0,0,0.5,0.8,1,1,0.8,0,0.8,1,1,0.8,0.5,0.8,0.8,0.8,0.5,0.5,0]},
+  s11_02:{label:'11.02 Fitnessraum',p:[0,0,0,0,0,0,0,0.5,0.8,1,1,0.8,0,0.8,1,1,0.8,0.5,0.8,0.8,0.8,0.5,0.5,0]},
+  s11_03:{label:'11.03 Schwimmhalle',p:[0,0,0,0,0,0,0,0.5,0.8,1,1,0.8,0,0.8,1,1,0.8,0.5,0.8,0.8,0.8,0.5,0.5,0]},
+  s12_01:{label:'12.01 Verkehrsfläche',p:[0,0,0,0,0,0,0.2,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.2,0,0,0,0,0]},
+  s12_02:{label:'12.02 Verkehrsfläche 24 h',p:[0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.2,0.2,0.2,0.2,0.2,0.2]},
+  s12_03:{label:'12.03 Treppenhaus',p:[0,0,0,0,0,0,0.2,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.2,0,0,0,0,0]},
+  s12_04:{label:'12.04 Nebenraum',p:[0,0,0,0,0,0,0.2,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.2,0,0,0,0,0]},
+  s12_05:{label:'12.05 Küche, Teeküche',p:[0,0,0,0,0,0,0,0.2,0.2,0.2,0.4,0.8,1,0.8,0.4,0.2,0.2,0.2,0,0,0,0,0,0]},
+  s12_06:{label:'12.06 WC, Bad, Dusche',p:[0,0,0,0,0,0,0,0.2,0.4,0.6,0.8,0.8,0.4,0.6,0.8,0.8,0.4,0.2,0,0,0,0,0,0]},
+  s12_07:{label:'12.07 WC',p:[0,0,0,0,0,0,0,0.2,0.4,0.6,0.8,0.8,0.4,0.6,0.8,0.8,0.4,0.2,0,0,0,0,0,0]},
+  s12_08:{label:'12.08 Garderobe, Dusche',p:[0,0,0,0,0,0,0,0.2,0.4,0.6,0.8,0.8,0.4,0.6,0.8,0.8,0.4,0.2,0,0,0,0,0,0]},
+  s12_09:{label:'12.09 Parkhaus',p:[0,0,0,0,0,0,0,0.2,0.4,0.6,0.8,0.8,0.4,0.6,0.8,0.8,0.4,0.2,0,0,0,0,0,0]},
+  s12_10:{label:'12.10 Wasch- und Trockenraum',p:[0,0,0,0,0,0,0,0.2,0.4,0.6,0.8,0.8,0.4,0.6,0.8,0.8,0.4,0.2,0,0,0,0,0,0]},
+  s12_12:{label:'12.12 Serverraum',p:[0,0,0,0,0,0,0,0.2,0.4,0.6,0.8,0.8,0.4,0.6,0.8,0.8,0.4,0.2,0,0,0,0,0,0]}
 };
 function loadCO2Profile(){var key=document.getElementById('co2p_nutzung').value;if(!key)return;calcCO2_profile();}
 function calcCO2_profile(){
@@ -1633,12 +1705,15 @@ function calcAK(){
   if(msgs.length)note='<b>Hinweise:</b> '+msgs.join(' ')+'<br>'+note;
   document.getElementById('ak_note').innerHTML=note;
   document.getElementById('res_ak').style.display='block';
-  drawAKChart([akSum(r16,true),akSum(r19,true),akSum(r21,true),akSum(r23,true),akSum(r26,true),akSum(r28,true),akSum(r30,true),akSum(r36,true),L9],N9);
+  var pts=[akSum(r16,true),akSum(r19,true),akSum(r21,true),akSum(r23,true),akSum(r26,true),akSum(r28,true),akSum(r30,true),akSum(r36,true),L9];
+  window.akLast={nutz:nutz,N9:N9,T:T,L9:L9,Aabs:Aabs,dR:dR,msgs:msgs,pts:pts};
+  drawAKChart(pts,N9);
 }
 
-function drawAKChart(pts,lim){
-  var canvas=document.getElementById('ak_chart'),cssW=900,cssH=380;
-  var ctx=hxSetupHiDPI(canvas,cssW,cssH);ctx.clearRect(0,0,cssW,cssH);
+function drawAKChart(pts,lim,canvasId,scale){
+  var canvas=document.getElementById(canvasId||'ak_chart'),cssW=900,cssH=380,ctx;
+  if(scale){canvas.width=cssW*scale;canvas.height=cssH*scale;ctx=canvas.getContext('2d');ctx.setTransform(scale,0,0,scale,0,0);ctx.fillStyle='#fff';ctx.fillRect(0,0,cssW,cssH);}
+  else ctx=hxSetupHiDPI(canvas,cssW,cssH);ctx.clearRect(0,0,cssW,cssH);
   var pad={l:64,r:24,t:40,b:56},W=cssW-pad.l-pad.r,H=cssH-pad.t-pad.b;
   var vals=pts.filter(function(v){return v!==null;});if(lim!==null)vals.push(lim);
   var maxY=Math.max(100,Math.ceil((Math.max.apply(null,vals.concat([0]))+5)/10)*10);
@@ -1680,5 +1755,51 @@ function akLoadExample(){
   var p=document.getElementById('ak_pos');p.innerHTML='<option value="">— Position wählen —</option>'+AK_POS.map(function(n,i){return '<option value="'+i+'">'+n[0]+'</option>';}).join('');
   ['A','B','C'].forEach(function(t){akAddNetz(t);});
 })();
+
+// ===== P10: A4-Bericht (Drucken → Als PDF speichern) =====
+function akEsc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function akPrint(){
+  calcAK();
+  var L=window.akLast;if(!L)return;
+  function v(id){var e=document.getElementById(id);return e?e.value:'';}
+  function kv(rows){return '<table class="akp-kv"><tbody>'+rows.filter(function(r){return r[1]!==''&&r[1]!==null;}).map(function(r){return '<tr><td>'+r[0]+'</td><td>'+akEsc(r[1])+'</td></tr>';}).join('')+'</tbody></table>';}
+  function bandRow(lbl,unit,a){return '<tr><td>'+lbl+'</td><td>'+unit+'</td>'+a.map(function(x){return '<td>'+(x===null?'–':x)+'</td>';}).join('')+'</tr>';}
+  var hz='<th>63</th><th>125</th><th>250</th><th>500</th><th>1k</th><th>2k</th><th>4k</th><th>8k</th>';
+  var uF=v('ak_fan_u')==='dBA'?'dB(A)':'dB',uV=v('ak_vsr_u')==='dBA'?'dB(A)':'dB';
+  var src='<table class="akp-t"><thead><tr><th>Eingabe</th><th>Einheit</th>'+hz+'</tr></thead><tbody>'+
+    bandRow('Lw Ventilator / Lüftungsgerät',uF,akBand('ak_fan'))+bandRow('Lw Volumenstromregler',uV,akBand('ak_vsr'))+
+    bandRow('Primärschalldämpfer','dB',akBand('ak_sdp'))+bandRow('Sekundärschalldämpfer','dB',akBand('ak_sds'))+'</tbody></table>';
+  var netz='';['A','B','C'].forEach(function(s){
+    document.querySelectorAll('#ak_netz_'+s+' .ak-netz-row').forEach(function(r){var i=r.children[0].value,l=r.children[1].value;if(i===''||l==='')return;netz+='<tr><td>'+s+'</td><td>'+akEsc(AK_NETZ[+i][0])+'</td><td>'+akEsc(l)+'</td></tr>';});});
+  netz=netz?'<table class="akp-t"><thead><tr><th>Teilstrecke</th><th>Bauteil</th><th>m / Stk.</th></tr></thead><tbody>'+netz+'</tbody></table>':'<div class="akp-sub">Keine Positionen erfasst.</div>';
+  var nz=L.nutz?L.nutz[1]+' '+L.nutz[0]:'–';
+  var pos=v('ak_pos')===''?'':AK_POS[+v('ak_pos')][0];
+  var st=L.L9!==null&&L.N9!==null?(L.L9<=L.N9?'<div class="akp-status akp-ok">Beurteilungspegel eingehalten: '+L.L9.toFixed(1)+' dB(A) ≤ '+L.N9+' dB(A)</div>':'<div class="akp-status akp-err">Beurteilungspegel überschritten: '+L.L9.toFixed(1)+' dB(A) &gt; '+L.N9+' dB(A)</div>'):'<div class="akp-status akp-warn">Berechnung unvollständig</div>';
+  // Diagramm in 3-facher Auflösung als Bild
+  var c=document.createElement('canvas');c.id='ak_chart_print';c.style.display='none';document.body.appendChild(c);
+  drawAKChart(L.pts,L.N9,'ak_chart_print',3);var img=c.toDataURL('image/png');c.remove();
+  var d=new Date(),ds=('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'+d.getFullYear();
+  var room=[v('ak_rnr'),v('ak_rbez')].filter(function(x){return x;}).join(' · ');
+  var html=
+   '<div class="akp-head"><div class="akp-logo"><div class="nav-logo-mark">'+document.querySelector('.nav-logo-mark').innerHTML+'</div><span class="akp-brand">Normaflow</span></div><div class="akp-meta">Akustikberechnung Lüftungsanlage<br>Erstellt am '+ds+'</div></div>'+
+   '<div class="akp-title">Schalldämpfer-Auslegung'+(room?' – '+akEsc(room):'')+'</div>'+
+   '<div class="akp-sub">Oktavbänder 63–8000 Hz · Beurteilungspegel gemäss SIA 181 / SIA MB 2024 · Rechenweg gemäss Akustiktool V1.0</div>'+st+
+   '<div class="akp-grid"><div class="akp-block"><div class="akp-h">Nutzung und Raum</div>'+kv([['Nutzung (SIA 2024)',nz],['Beurteilungspegel [dB(A)]',L.N9===null?'–':L.N9+(v('ak_grenz_man')!==''?' (abweichend)':'')],['Nachhallzeit [s]',L.T===null?'–':L.T],['Raumfläche [m²]',v('ak_fl')],['Raumhöhe [m]',v('ak_hoe')],['Absorptionsvermögen A [m²]',L.Aabs===null?'–':L.Aabs.toFixed(1)],['Raumdämpfung [dB]',L.dR===null?'–':L.dR.toFixed(1)]])+'</div>'+
+   '<div class="akp-block"><div class="akp-h">Luftauslass</div>'+kv([['Anströmfläche [m²]',v('ak_S')],['Position',pos],['Verhältnis Länge/Höhe',v('ak_lh')],['Anzahl Luftdurchlässe',v('ak_n')],['Effektive Auslassfläche [m²]',v('ak_aeff')],['Entfernung Betrachtungspunkt [m]',v('ak_r')]])+'</div></div>'+
+   '<div class="akp-block"><div class="akp-h">Schallquellen und Schalldämpfer</div>'+src+'</div>'+
+   '<div class="akp-block"><div class="akp-h">Leitungsnetz</div>'+netz+'</div>'+
+   '<div class="akp-block"><div class="akp-h">Schallpegel je Stelle [dB]</div><table class="akp-t"><thead><tr><th>Nr.</th><th>Stelle</th>'+hz+'<th>Σ dB</th><th>Σ dB(A)</th></tr></thead><tbody>'+document.getElementById('ak_table').innerHTML+'</tbody></table></div>'+
+   '<div class="akp-block"><div class="akp-h">Auslegung [dB]</div><table class="akp-t"><thead><tr><th>Bauteil</th><th>Grösse</th>'+hz+'<th>Σ dB</th><th>Σ dB(A)</th></tr></thead><tbody>'+document.getElementById('ak_ausl').innerHTML+'</tbody></table></div>'+
+   '<div class="akp-chart"><div class="akp-h">Akustischer Verlauf</div><img src="'+img+'" alt="Akustischer Verlauf"></div>'+
+   '<div class="akp-note">'+(L.msgs.length?'Hinweise: '+akEsc(L.msgs.join(' '))+'<br>':'')+'A-Bewertung 63–8000 Hz: '+AK_A.join(' / ')+' dB. Negative Zwischenwerte werden auf 0 dB begrenzt. Normaflow · Berechnungstool für Lüftungsplaner · Ergebnisse ohne Gewähr, vor Verwendung prüfen.</div>';
+  var p=document.getElementById('ak_print');p.innerHTML=html;
+  var oldTitle=document.title;document.title='Schalldaempfer-Auslegung'+(room?'_'+room.replace(/[^A-Za-z0-9äöüÄÖÜ_-]+/g,'_'):'')+'_'+ds.replace(/\./g,'-');
+  document.body.classList.add('ak-printing');
+  var done=function(){document.body.classList.remove('ak-printing');document.title=oldTitle;window.removeEventListener('afterprint',done);};
+  window.addEventListener('afterprint',done);
+  var im=p.querySelector('img');
+  var go=function(){window.print();setTimeout(done,500);};
+  if(im.complete)go();else im.onload=go;
+}
 </script>
 </body></html>
