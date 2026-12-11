@@ -569,14 +569,19 @@ body.ak-printing>#ak_print{display:block!important}
         <div class="field"><label>Raumnutzung (SIA 2024)</label>
           <select id="co2p_nutzung" onchange="loadCO2Profile()">
             <option value="">— Nutzung wählen —</option>
-            <optgroup label="1 · Wohnen"><option value="wohnen_mfh">1.1 Wohnen MFH</option><option value="wohnen_efh">1.2 Wohnen EFH</option></optgroup>
-            <optgroup label="2 · Hotel"><option value="hotelzimmer">2.1 Hotelzimmer</option><option value="hotel_lobby">2.2 Empfang/Lobby</option><option value="hotel_rest">2.3 Hotelrestaurant</option></optgroup>
-            <optgroup label="3 · Büro"><option value="einzelbuero">3.1 Einzel-/Gruppenbüro</option><option value="grossraumbuero">3.2 Grossraumbüro</option><option value="sitzung">3.3 Sitzungszimmer</option></optgroup>
-            <optgroup label="4 · Bildung"><option value="schulzimmer">4.1 Schulzimmer</option><option value="hoersaal">4.2 Hörsaal</option><option value="kita">4.5 Kita/Spielraum</option></optgroup>
-            <optgroup label="6 · Gastronomie"><option value="restaurant">6.1 Restaurant</option><option value="sbr">6.2 SBR</option><option value="bar">6.5 Bar/Café</option></optgroup>
-            <optgroup label="8 · Gesundheit"><option value="bettenzimmer">8.1 Bettenzimmer</option><option value="wartezimmer">8.4 Wartezimmer</option></optgroup>
-            <optgroup label="9 · Sport"><option value="turnhalle">9.1 Turnhalle</option><option value="fitness">9.2 Fitnessraum</option></optgroup>
-          </select>
+            <optgroup label="1 · Wohnen"><option value="s1_01">1.01 Wohnen MFH</option><option value="s1_02">1.02 Wohnen EFH</option></optgroup>
+            <optgroup label="2 · Hotel"><option value="s2_01">2.01 Hotelzimmer</option><option value="s2_02">2.02 Empfang, Lobby</option></optgroup>
+            <optgroup label="3 · Verwaltung"><option value="s3_01">3.01 Einzel-, Gruppenbüro</option><option value="s3_02">3.02 Grossraumbüro</option><option value="s3_03">3.03 Sitzungszimmer</option><option value="s3_04">3.04 Schalterhalle, Empfang</option></optgroup>
+            <optgroup label="4 · Schulen"><option value="s4_01">4.01 Schulzimmer</option><option value="s4_02">4.02 Lehrerzimmer</option><option value="s4_03">4.03 Bibliothek</option><option value="s4_04">4.04 Hörsaal</option><option value="s4_05">4.05 Schulfachraum (Spezialraum)</option></optgroup>
+            <optgroup label="5 · Verkauf"><option value="s5_01">5.01 Lebensmittelverkauf</option><option value="s5_02">5.02 Fachgeschäft</option><option value="s5_03">5.03 Verkauf Möbel, Bau, Garten</option></optgroup>
+            <optgroup label="6 · Restaurants"><option value="s6_01">6.01 Restaurant</option><option value="s6_02">6.02 Selbstbedienungsrestaurant</option><option value="s6_03">6.03 Küche zu Restaurant</option><option value="s6_04">6.04 Küche zu Selbstbedienungsrest.</option></optgroup>
+            <optgroup label="7 · Versammlungslokale"><option value="s7_01">7.01 Vorstellungsraum</option><option value="s7_02">7.02 Mehrzweckhalle</option><option value="s7_03">7.03 Ausstellungshalle</option></optgroup>
+            <optgroup label="8 · Spitäler"><option value="s8_01">8.01 Bettenzimmer</option><option value="s8_02">8.02 Stationszimmer</option><option value="s8_03">8.03 Behandlungsraum</option></optgroup>
+            <optgroup label="9 · Industrie"><option value="s9_01">9.01 Produktion (grobe Arbeit)</option><option value="s9_02">9.02 Produktion (feine Arbeit)</option><option value="s9_03">9.03 Laborraum</option></optgroup>
+            <optgroup label="10 · Lager"><option value="s10_01">10.01 Lagerhalle</option></optgroup>
+            <optgroup label="11 · Sportbauten"><option value="s11_01">11.01 Turnhalle</option><option value="s11_02">11.02 Fitnessraum</option><option value="s11_03">11.03 Schwimmhalle</option></optgroup>
+            <optgroup label="12 · Weitere Nutzungen"><option value="s12_01">12.01 Verkehrsfläche</option><option value="s12_02">12.02 Verkehrsfläche 24 h</option><option value="s12_03">12.03 Treppenhaus</option><option value="s12_04">12.04 Nebenraum</option><option value="s12_05">12.05 Küche, Teeküche</option><option value="s12_06">12.06 WC, Bad, Dusche</option><option value="s12_07">12.07 WC</option><option value="s12_08">12.08 Garderobe, Dusche</option><option value="s12_09">12.09 Parkhaus</option><option value="s12_10">12.10 Wasch- und Trockenraum</option><option value="s12_12">12.12 Serverraum</option></optgroup>
+          </select><span class="field-hint">Personenprofil Nutzungstag nach SIA 2024 (Raumdatenblätter V2.21), Stunde 1 = 00–01 Uhr</span>
         </div>
         <div class="field"><label>Max. Personen bei 100 % Belegung</label><input type="number" id="co2p_npmax" value="10" min="1" step="1" oninput="calcCO2_profile()"><span class="field-hint">Profil-% × diese Zahl = tatsächliche Personen je Stunde</span></div>
       </div>
@@ -1049,24 +1054,50 @@ function calcCO2(){
   document.getElementById('res_co2').style.display='block';
 }
 var co2Prof={
-  wohnen_mfh:{label:'Wohnen MFH (1.1)',p:[0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.75,0.5,0.25,0.1,0.1,0.1,0.1,0.1,0.1,0.25,0.5,0.75,1,1,1,0.75,0.5]},
-  wohnen_efh:{label:'Wohnen EFH (1.2)',p:[0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.75,0.5,0.25,0.1,0.1,0.1,0.1,0.1,0.1,0.25,0.5,0.75,1,1,1,0.75,0.5]},
-  hotelzimmer:{label:'Hotelzimmer (2.1)',p:[1,1,1,1,1,1,0.75,0.5,0.25,0.1,0.1,0.1,0.1,0.1,0.1,0.25,0.5,0.5,0.5,0.75,1,1,1,1]},
-  hotel_lobby:{label:'Empfang/Lobby (2.2)',p:[0.1,0.1,0.1,0.1,0.1,0.1,0.25,0.5,0.5,0.5,0.5,0.5,0.75,0.75,0.5,0.5,0.5,0.5,0.75,1,1,0.75,0.5,0.25]},
-  hotel_rest:{label:'Hotelrestaurant (2.3)',p:[0,0,0,0,0,0,0.5,1,0.75,0.25,0,0,0.5,0.75,0.25,0,0,0.25,0.75,1,0.75,0.5,0.25,0]},
-  einzelbuero:{label:'Einzel-/Gruppenbüro (3.1)',p:[0,0,0,0,0,0,0,0.1,0.5,0.75,0.75,0.75,0.5,0.5,0.75,0.75,0.75,0.5,0.1,0,0,0,0,0]},
-  grossraumbuero:{label:'Grossraumbüro (3.2)',p:[0,0,0,0,0,0,0,0.1,0.6,0.9,0.9,0.9,0.5,0.6,0.9,0.9,0.8,0.4,0.1,0,0,0,0,0]},
-  sitzung:{label:'Sitzungszimmer (3.3)',p:[0,0,0,0,0,0,0,0,0.5,1,1,1,0.5,0.5,1,1,0.5,0.25,0,0,0,0,0,0]},
-  schulzimmer:{label:'Schulzimmer (4.1)',p:[0,0,0,0,0,0,0,0,0.8,1,1,1,0,0.8,1,1,0.5,0,0,0,0,0,0,0]},
-  hoersaal:{label:'Hörsaal (4.2)',p:[0,0,0,0,0,0,0,0,0.5,1,1,1,0,0.5,1,1,0.5,0,0,0,0,0,0,0]},
-  kita:{label:'Kita/Spielraum (4.5)',p:[0,0,0,0,0,0,0,0.25,0.75,1,1,1,0.75,0.75,1,1,0.75,0.25,0,0,0,0,0,0]},
-  restaurant:{label:'Restaurant (6.1)',p:[0,0,0,0,0,0,0,0,0,0,0,0.5,1,1,0.25,0.1,0.1,0.25,0.75,1,1,0.75,0.25,0]},
-  sbr:{label:'SBR (6.2)',p:[0,0,0,0,0,0,0,0,0,0,0.25,0.75,1,0.75,0.25,0.1,0.1,0.25,0.5,0.75,0.5,0.25,0,0]},
-  bar:{label:'Bar/Café (6.5)',p:[0,0,0,0,0,0,0,0,0.25,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.75,1,1,1,0.75,0.25]},
-  bettenzimmer:{label:'Bettenzimmer (8.1)',p:[1,1,1,1,1,1,0.75,0.5,0.5,0.25,0.25,0.25,0.25,0.25,0.25,0.5,0.5,0.5,0.75,1,1,1,1,1]},
-  wartezimmer:{label:'Wartezimmer (8.4)',p:[0,0,0,0,0,0,0,0,0.5,0.75,0.75,0.75,0.25,0.25,0.75,0.75,0.5,0.25,0,0,0,0,0,0]},
-  turnhalle:{label:'Turnhalle (9.1)',p:[0,0,0,0,0,0,0,0,0.5,0.75,0.75,0.75,0.5,0.5,0.75,0.75,1,1,0.75,0.5,0,0,0,0]},
-  fitness:{label:'Fitnessraum (9.2)',p:[0,0,0,0,0,0,0.25,0.75,0.75,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.75,1,1,0.75,0.5,0.25,0,0]}
+  s1_01:{label:'1.01 Wohnen MFH',p:[1,1,1,1,1,1,0.6,0.4,0,0,0,0,0.8,0.4,0,0,0,0.4,0.8,0.8,0.8,1,1,1]},
+  s1_02:{label:'1.02 Wohnen EFH',p:[1,1,1,1,1,1,0.6,0.4,0,0,0,0,0.8,0.4,0,0,0,0.4,0.8,0.8,0.8,1,1,1]},
+  s2_01:{label:'2.01 Hotelzimmer',p:[1,1,1,1,1,1,0.8,0.4,0.2,0,0,0,0,0,0,0,0,0.2,0.4,0.6,0.8,0.8,1,1]},
+  s2_02:{label:'2.02 Empfang, Lobby',p:[0,0,0,0,0.1,0.1,0.5,1,1,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,1,1,1,0.5,0.5,0.5,0.1]},
+  s3_01:{label:'3.01 Einzel-, Gruppenbüro',p:[0,0,0,0,0,0,0,0.2,0.6,1,1,0.8,0.4,0.6,1,0.8,0.6,0.2,0,0,0,0,0,0]},
+  s3_02:{label:'3.02 Grossraumbüro',p:[0,0,0,0,0,0,0,0.2,0.6,1,1,0.8,0.4,0.6,1,0.8,0.6,0.2,0,0,0,0,0,0]},
+  s3_03:{label:'3.03 Sitzungszimmer',p:[0,0,0,0,0,0,0,0,0,0.6,1,0.4,0,0,0.6,1,0.4,0,0,0,0,0,0,0]},
+  s3_04:{label:'3.04 Schalterhalle, Empfang',p:[0,0,0,0,0,0,0,0.2,0.6,1,1,0.8,0.4,0.6,1,0.8,0.6,0.2,0,0,0,0,0,0]},
+  s4_01:{label:'4.01 Schulzimmer',p:[0,0,0,0,0,0,0,0.4,0.6,1,1,0.8,0.2,0.6,1,0.8,0.8,0.4,0,0,0,0,0,0]},
+  s4_02:{label:'4.02 Lehrerzimmer',p:[0,0,0,0,0,0,0,0.5,0.5,0.5,0.5,0.5,1,0.5,0.5,0.5,0.5,0.5,0,0,0,0,0,0]},
+  s4_03:{label:'4.03 Bibliothek',p:[0,0,0,0,0,0,0,0.5,0.5,0.5,0.5,0.5,1,0.5,0.5,0.5,0.5,0.5,0,0,0,0,0,0]},
+  s4_04:{label:'4.04 Hörsaal',p:[0,0,0,0,0,0,0,0.4,0.6,1,1,0.8,0.2,0.6,1,0.8,0.8,0.4,0,0,0,0,0,0]},
+  s4_05:{label:'4.05 Schulfachraum (Spezialraum)',p:[0,0,0,0,0,0,0,0.4,0.6,1,1,0.8,0.2,0.6,1,0.8,0.8,0.4,0,0,0,0,0,0]},
+  s5_01:{label:'5.01 Lebensmittelverkauf',p:[0,0,0,0,0,0,0.2,0.2,0.4,0.4,0.4,1,1,0.6,0.4,0.4,0.6,1,1,0.6,0.4,0.2,0,0]},
+  s5_02:{label:'5.02 Fachgeschäft',p:[0,0,0,0,0,0,0.2,0.2,0.4,0.4,0.4,1,1,0.6,0.4,0.4,0.6,1,1,0.6,0.4,0.2,0,0]},
+  s5_03:{label:'5.03 Verkauf Möbel, Bau, Garten',p:[0,0,0,0,0,0,0.2,0.2,0.4,0.4,0.4,1,1,0.6,0.4,0.4,0.6,1,1,0.6,0.4,0.2,0,0]},
+  s6_01:{label:'6.01 Restaurant',p:[0,0,0,0,0,0,0,0,0.2,0.2,0.2,0.6,1,0.6,0,0,0,0,0.2,0.2,0.6,1,0.2,0.2]},
+  s6_02:{label:'6.02 Selbstbedienungsrestaurant',p:[0,0,0,0,0,0,0,0,0.4,0.2,0.4,1,0.4,0.2,0.4,0,0,0,0,0,0,0,0,0]},
+  s6_03:{label:'6.03 Küche zu Restaurant',p:[0,0,0,0,0,0,0,0,0.4,0.6,0.8,1,1,0.6,0.4,0,0,0.4,0.8,1,1,0.4,0.2,0]},
+  s6_04:{label:'6.04 Küche zu Selbstbedienungsrest.',p:[0,0,0,0,0,0,0,0.4,0.4,0.8,1,1,0.6,0.4,0.2,0.2,0,0,0,0,0,0,0,0]},
+  s7_01:{label:'7.01 Vorstellungsraum',p:[0,0,0,0,0,0,0,0,0,0,0,0,0.2,0.6,0.6,0.6,0.6,0.6,0.6,1,1,1,0.6,0.2]},
+  s7_02:{label:'7.02 Mehrzweckhalle',p:[0,0,0,0,0,0,0,0.2,0.6,1,1,0.2,0.2,1,1,0.6,0.6,0.6,0.6,1,1,0.6,0.2,0]},
+  s7_03:{label:'7.03 Ausstellungshalle',p:[0,0,0,0,0,0,0,0.2,0.6,1,1,0.2,0.2,1,1,0.6,0.6,0.6,0.6,1,1,0.6,0.2,0]},
+  s8_01:{label:'8.01 Bettenzimmer',p:[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]},
+  s8_02:{label:'8.02 Stationszimmer',p:[0.2,0.2,0.2,0.2,0.2,0.2,0.4,1,0.6,0.6,0.6,0.6,1,0.6,0.6,0.6,0.6,1,0.4,0.2,0.2,0.2,0.2,0.2]},
+  s8_03:{label:'8.03 Behandlungsraum',p:[0,0,0,0,0,0,0,0.2,0.6,1,1,0.8,0.4,0.6,1,0.8,0.6,0.2,0,0,0,0,0,0]},
+  s9_01:{label:'9.01 Produktion (grobe Arbeit)',p:[0.2,0.2,0.2,0.2,0.2,0.5,0.8,1,1,0.8,1,0.5,0.8,1,1,0.8,0.8,0.8,0.5,0.5,0.5,0.5,0.2,0.2]},
+  s9_02:{label:'9.02 Produktion (feine Arbeit)',p:[0,0,0,0,0,0,0,0.2,0.6,1,1,0.8,0.4,0.6,1,0.8,0.6,0.2,0,0,0,0,0,0]},
+  s9_03:{label:'9.03 Laborraum',p:[0,0,0,0,0,0,0,0.2,0.6,1,1,0.8,0.4,0.6,1,0.8,0.6,0.2,0,0,0,0,0,0]},
+  s10_01:{label:'10.01 Lagerhalle',p:[0.2,0.2,0.2,0.2,0.2,0.5,0.8,1,1,0.8,1,0.5,0.8,1,1,0.8,0.8,0.8,0.5,0.5,0.5,0.5,0.2,0.2]},
+  s11_01:{label:'11.01 Turnhalle',p:[0,0,0,0,0,0,0,0.5,0.8,1,1,0.8,0,0.8,1,1,0.8,0.5,0.8,0.8,0.8,0.5,0.5,0]},
+  s11_02:{label:'11.02 Fitnessraum',p:[0,0,0,0,0,0,0,0.5,0.8,1,1,0.8,0,0.8,1,1,0.8,0.5,0.8,0.8,0.8,0.5,0.5,0]},
+  s11_03:{label:'11.03 Schwimmhalle',p:[0,0,0,0,0,0,0,0.5,0.8,1,1,0.8,0,0.8,1,1,0.8,0.5,0.8,0.8,0.8,0.5,0.5,0]},
+  s12_01:{label:'12.01 Verkehrsfläche',p:[0,0,0,0,0,0,0.2,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.2,0,0,0,0,0]},
+  s12_02:{label:'12.02 Verkehrsfläche 24 h',p:[0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.2,0.2,0.2,0.2,0.2,0.2]},
+  s12_03:{label:'12.03 Treppenhaus',p:[0,0,0,0,0,0,0.2,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.2,0,0,0,0,0]},
+  s12_04:{label:'12.04 Nebenraum',p:[0,0,0,0,0,0,0.2,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.2,0,0,0,0,0]},
+  s12_05:{label:'12.05 Küche, Teeküche',p:[0,0,0,0,0,0,0,0.2,0.2,0.2,0.4,0.8,1,0.8,0.4,0.2,0.2,0.2,0,0,0,0,0,0]},
+  s12_06:{label:'12.06 WC, Bad, Dusche',p:[0,0,0,0,0,0,0,0.2,0.4,0.6,0.8,0.8,0.4,0.6,0.8,0.8,0.4,0.2,0,0,0,0,0,0]},
+  s12_07:{label:'12.07 WC',p:[0,0,0,0,0,0,0,0.2,0.4,0.6,0.8,0.8,0.4,0.6,0.8,0.8,0.4,0.2,0,0,0,0,0,0]},
+  s12_08:{label:'12.08 Garderobe, Dusche',p:[0,0,0,0,0,0,0,0.2,0.4,0.6,0.8,0.8,0.4,0.6,0.8,0.8,0.4,0.2,0,0,0,0,0,0]},
+  s12_09:{label:'12.09 Parkhaus',p:[0,0,0,0,0,0,0,0.2,0.4,0.6,0.8,0.8,0.4,0.6,0.8,0.8,0.4,0.2,0,0,0,0,0,0]},
+  s12_10:{label:'12.10 Wasch- und Trockenraum',p:[0,0,0,0,0,0,0,0.2,0.4,0.6,0.8,0.8,0.4,0.6,0.8,0.8,0.4,0.2,0,0,0,0,0,0]},
+  s12_12:{label:'12.12 Serverraum',p:[0,0,0,0,0,0,0,0.2,0.4,0.6,0.8,0.8,0.4,0.6,0.8,0.8,0.4,0.2,0,0,0,0,0,0]}
 };
 function loadCO2Profile(){var key=document.getElementById('co2p_nutzung').value;if(!key)return;calcCO2_profile();}
 function calcCO2_profile(){
