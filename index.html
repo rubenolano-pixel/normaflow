@@ -46,6 +46,8 @@ footer{background:var(--nf-white);padding:1.125rem 2.5rem;display:flex;align-ite
 .modal-body{font-size:13px;color:var(--nf-gray-600);line-height:1.7}
 .modal-body p{margin-bottom:.875rem}
 .modal-body p:last-child{margin-bottom:0}
+
+.ak-band{width:100%;border-collapse:collapse;font-size:12px;min-width:760px}.ak-band th{font-size:10px;font-weight:700;color:var(--nf-gray-600);text-transform:uppercase;letter-spacing:.06em;padding:6px 4px;text-align:center;border-bottom:1px solid var(--nf-gray-200)}.ak-band td{padding:5px 3px;vertical-align:middle}.ak-band td.ak-lbl{font-size:12px;font-weight:600;color:var(--nf-black);min-width:220px}.ak-band td.ak-lbl .field-hint{display:block;font-weight:400}.ak-band input,.ak-band select,.ak-netz-row select,.ak-netz-row input{width:100%;padding:7px 6px;border:1px solid var(--nf-gray-200);border-radius:var(--radius-md);font-size:12px;background:var(--nf-white);color:var(--nf-black);font-family:inherit}.ak-band input:focus,.ak-band select:focus,.ak-netz-row select:focus,.ak-netz-row input:focus{outline:none;border-color:var(--nf-accent);box-shadow:0 0 0 3px rgba(224,90,30,.12)}.ak-sub{font-size:11px;font-weight:700;color:var(--nf-gray-600);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em}.ak-netz-row{display:grid;grid-template-columns:1fr 70px 28px;gap:4px;margin-bottom:4px}.ak-netz-row button{border:none;background:none;color:var(--nf-gray-400);cursor:pointer}.ak-netz-row button:hover{color:var(--nf-accent)}.ak-add{border:1px dashed var(--nf-gray-200);background:var(--nf-white);color:var(--nf-gray-600);border-radius:var(--radius-md);padding:5px 10px;font-size:11px;cursor:pointer;font-family:inherit}.ak-add:hover{border-color:var(--nf-accent);color:var(--nf-accent)}.ak-res td{text-align:right;white-space:nowrap}.ak-res td:first-child{text-align:left}.ak-res th{text-align:right}.ak-res th:first-child,.ak-res th:nth-child(2){text-align:left}.ak-steps{display:flex;flex-direction:column;gap:8px}.ak-step{display:flex;gap:12px;align-items:flex-start;font-size:13px;line-height:1.55;color:var(--nf-gray-800)}.ak-nr{flex-shrink:0;width:24px;height:24px;border-radius:50%;background:var(--nf-accent);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
 </style></head><body>
 <nav>
   <div class="nav-logo"><div class="nav-logo-mark"><svg viewBox="0 0 16 16"><path d="M2 8 C2 4.5 5 2 8 2 C11 2 14 4.5 14 8"/><path d="M5 8 C5 6.5 6.5 5.5 8 5.5 C9.5 5.5 11 6.5 11 8"/><circle cx="8" cy="8" r="1.5" fill="#fff" stroke="none"/></svg></div><span class="nav-logo-text">Normaflow <span style="font-size:12px">Basierend auf SIA 382/1:2025 und SIA 2024:2015.</span></span></div>
@@ -68,6 +70,9 @@ footer{background:var(--nf-white);padding:1.125rem 2.5rem;display:flex;align-ite
     <div class="sidebar-item" onclick="showPanel(7,this)"><i class="ti ti-molecule"></i><span class="sidebar-item-label">CO₂-Konzentration</span><span class="norm-chip">§ 5.4.5</span></div>
     <div class="sidebar-item" onclick="showPanel(8,this)"><i class="ti ti-chart-area-line"></i><span class="sidebar-item-label">h,x-Diagramm Rechner</span><span class="norm-chip">Anh. D</span></div>
     <div class="sidebar-item" onclick="showPanel(9,this)"><i class="ti ti-mountain"></i><span class="sidebar-item-label">Luftdichte/-druck</span><span class="norm-chip">§ 1.12</span></div>
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-section">Akustik</div>
+    <div class="sidebar-item" onclick="showPanel(10,this)"><i class="ti ti-volume"></i><span class="sidebar-item-label">Schalldämpfer-Auslegung</span><span class="norm-chip">SIA 181</span></div>
   </aside>
   <main class="main">
 
@@ -705,6 +710,181 @@ footer{background:var(--nf-white);padding:1.125rem 2.5rem;display:flex;align-ite
   </div>
 </div></div></div>
 
+<!-- P10: Akustik / Schalldämpfer-Auslegung -->
+<div class="panel" id="p10"><div class="panel-wrap"><div class="panel-content">
+  <div class="panel-header"><div class="panel-title">Schalldämpfer-Auslegung</div><div class="panel-desc">Akustikberechnung einer Lüftungsanlage in Oktavbändern 63–8000 Hz: vom Schallleistungspegel des Ventilators über Leitungsnetz, Schalldämpfer, Volumenstromregler, Mündungsreflexion und Raumdämpfung bis zum Schalldruckpegel am Betrachtungspunkt.</div><span class="norm-ref"><i class="ti ti-file-text" style="font-size:12px"></i> SIA 181 / SIA MB 2024</span></div>
+  <div class="tab-row"><button class="tab-btn active" onclick="switchAKTab('rechner',this)">Rechner</button><button class="tab-btn" onclick="switchAKTab('anleitung',this)">Anleitung</button><button class="tab-btn" onclick="switchAKTab('beispiel',this)">Rechenbeispiel</button></div>
+
+  <!-- Tab Rechner -->
+  <div class="tab-content active" id="ak_tab_rechner">
+  <div class="form-section"><div class="form-section-title">1 · Nutzung</div>
+    <div class="grid3">
+      <div class="field"><label>Nutzung (SIA 2024)</label><select id="ak_nutz" onchange="akNutzChange()"></select><span class="field-hint">Bestimmt Beurteilungspegel und Nachhallzeit</span></div>
+      <div class="field"><label>Beurteilungspegel haustechn. Anlagen [dB(A)]</label><input type="text" id="ak_grenz" readonly value="—"><span class="field-hint">Geräusche haustechnischer Anlagen (SIA 181 / SIA MB 2024)</span></div>
+      <div class="field"><label>Nachhallzeit [s]</label><input type="text" id="ak_T" readonly value="—"><span class="field-hint">Gemäss SIA 181 / SIA MB 2024 für die Nutzung</span></div>
+    </div>
+    <div class="grid3" style="margin-top:12px">
+      <div class="field"><label>Beurteilungspegel abweichend [dB(A)]</label><input type="number" id="ak_grenz_man" step="1"><span class="field-hint">Optional: ersetzt den Wert der Nutzung, z.B. projektspezifische Anforderung</span></div>
+    </div>
+  </div>
+
+  <div class="form-section"><div class="form-section-title">2 · Schallquellen</div>
+    <div style="overflow-x:auto"><table class="ak-band"><thead><tr><th style="text-align:left">Quelle</th><th>Einheit</th><th>63 Hz</th><th>125 Hz</th><th>250 Hz</th><th>500 Hz</th><th>1 kHz</th><th>2 kHz</th><th>4 kHz</th><th>8 kHz</th></tr></thead>
+      <tbody>
+        <tr><td class="ak-lbl">Schallleistungspegel Lw Ventilator / Lüftungsgerät<span class="field-hint">Gemäss Hersteller, druck- bzw. saugseitig</span></td><td><select id="ak_fan_u"><option value="dB">dB</option><option value="dBA">dB(A)</option></select></td><td><input type="number" id="ak_fan_0"></td><td><input type="number" id="ak_fan_1"></td><td><input type="number" id="ak_fan_2"></td><td><input type="number" id="ak_fan_3"></td><td><input type="number" id="ak_fan_4"></td><td><input type="number" id="ak_fan_5"></td><td><input type="number" id="ak_fan_6"></td><td><input type="number" id="ak_fan_7"></td></tr>
+        <tr><td class="ak-lbl">Schallleistungspegel Lw Volumenstromregler<span class="field-hint">Austritt, gemäss Herstellerkatalog</span></td><td><select id="ak_vsr_u"><option value="dB">dB</option><option value="dBA">dB(A)</option></select></td><td><input type="number" id="ak_vsr_0"></td><td><input type="number" id="ak_vsr_1"></td><td><input type="number" id="ak_vsr_2"></td><td><input type="number" id="ak_vsr_3"></td><td><input type="number" id="ak_vsr_4"></td><td><input type="number" id="ak_vsr_5"></td><td><input type="number" id="ak_vsr_6"></td><td><input type="number" id="ak_vsr_7"></td></tr>
+      </tbody></table></div>
+  </div>
+
+  <div class="form-section"><div class="form-section-title">3 · Leitungsnetz</div>
+    <div class="sia-info"><i class="ti ti-info-circle"></i><div class="sia-info-text">Teilstrecke A: Ventilator bis Primärschalldämpfer · B: Primärschalldämpfer bis Volumenstromregler · C: Sekundärschalldämpfer bis Luftdurchlass. Länge in m bzw. Anzahl in Stück. Dämpfungswerte gemäss suissetec «Bauteile Lüftungstechnik». Je Teilstrecke max. 10 Positionen.</div></div>
+    <div class="grid3">
+      <div><div class="ak-sub">Teilstrecke A</div><div id="ak_netz_A"></div><button class="ak-add" onclick="akAddNetz('A')"><i class="ti ti-plus"></i> Position</button></div>
+      <div><div class="ak-sub">Teilstrecke B</div><div id="ak_netz_B"></div><button class="ak-add" onclick="akAddNetz('B')"><i class="ti ti-plus"></i> Position</button></div>
+      <div><div class="ak-sub">Teilstrecke C</div><div id="ak_netz_C"></div><button class="ak-add" onclick="akAddNetz('C')"><i class="ti ti-plus"></i> Position</button></div>
+    </div>
+  </div>
+
+  <div class="form-section"><div class="form-section-title">4 · Luftauslass (Mündungsreflexion)</div>
+    <div class="grid3">
+      <div class="field"><label>Anströmfläche des nächsten Auslasses [m²]</label><input type="number" id="ak_S" step="0.001"><span class="field-hint">Querschnittsfläche der Anschlussleitung</span></div>
+      <div class="field"><label>Position des Auslasses</label><select id="ak_pos" onchange="akPosChange()"></select><span class="field-hint">Bestimmt Ausbreitungswinkel Ω und Richtfaktor Q</span></div>
+      <div class="field"><label>Verhältnis Länge/Höhe des Auslasses [–]</label><input type="number" id="ak_lh" step="0.1"><span class="field-hint">Länge geteilt durch Höhe der Auslassfläche</span></div>
+    </div>
+    <div class="grid3" style="margin-top:12px">
+      <div class="field"><label>Ausbreitungswinkel Schallwellen Ω [sr]</label><input type="text" id="ak_omega" readonly value="—"><span class="field-hint">Aus Position: Vollkugel 4π bis Achtelkugel π/2</span></div>
+      <div class="field"><label>Richtfaktor Q [–]</label><input type="text" id="ak_Q" readonly value="—"><span class="field-hint">Aus Position: 1, 2, 4 oder 8</span></div>
+      <div class="field"><label>Anzahl Luftdurchlässe [Stk.]</label><input type="number" id="ak_n" step="1" min="1"><span class="field-hint">Gleichartige Durchlässe im Raum</span></div>
+    </div>
+  </div>
+
+  <div class="form-section"><div class="form-section-title">5 · Raum (Raumdämpfung)</div>
+    <div class="grid3">
+      <div class="field"><label>Raumnummer</label><input type="text" id="ak_rnr"><span class="field-hint">Nur zur Dokumentation</span></div>
+      <div class="field"><label>Raumbezeichnung</label><input type="text" id="ak_rbez"><span class="field-hint">Nur zur Dokumentation</span></div>
+      <div class="field"><label>Raumfläche [m²]</label><input type="number" id="ak_fl" step="0.1"><span class="field-hint">Nettogeschossfläche des Raums</span></div>
+    </div>
+    <div class="grid3" style="margin-top:12px">
+      <div class="field"><label>Raumhöhe [m]</label><input type="number" id="ak_hoe" step="0.1"><span class="field-hint">Lichte Raumhöhe</span></div>
+      <div class="field"><label>Effektive Auslassfläche [m²]</label><input type="number" id="ak_aeff" step="0.001"><span class="field-hint">Vom Hersteller anzugeben (in der Excel ohne Einfluss auf die Rechnung)</span></div>
+      <div class="field"><label>Entfernung Betrachtungspunkt zu Auslass [m]</label><input type="number" id="ak_r" step="0.1"><span class="field-hint">Vom Auslass bis zur Begrenzung des Aufenthaltsbereichs (SIA 180)</span></div>
+    </div>
+  </div>
+
+  <div class="form-section"><div class="form-section-title">6 · Gewählte Schalldämpfer</div>
+    <div style="overflow-x:auto"><table class="ak-band"><thead><tr><th style="text-align:left">Einfügungsdämpfung [dB]</th><th>63 Hz</th><th>125 Hz</th><th>250 Hz</th><th>500 Hz</th><th>1 kHz</th><th>2 kHz</th><th>4 kHz</th><th>8 kHz</th></tr></thead>
+      <tbody>
+        <tr><td class="ak-lbl">Primärschalldämpfer<span class="field-hint">Nach Ventilator, gemäss Auslegung Hersteller</span></td><td><input type="number" id="ak_sdp_0"></td><td><input type="number" id="ak_sdp_1"></td><td><input type="number" id="ak_sdp_2"></td><td><input type="number" id="ak_sdp_3"></td><td><input type="number" id="ak_sdp_4"></td><td><input type="number" id="ak_sdp_5"></td><td><input type="number" id="ak_sdp_6"></td><td><input type="number" id="ak_sdp_7"></td></tr>
+        <tr><td class="ak-lbl">Sekundärschalldämpfer<span class="field-hint">Nach Volumenstromregler, leer lassen falls keiner</span></td><td><input type="number" id="ak_sds_0"></td><td><input type="number" id="ak_sds_1"></td><td><input type="number" id="ak_sds_2"></td><td><input type="number" id="ak_sds_3"></td><td><input type="number" id="ak_sds_4"></td><td><input type="number" id="ak_sds_5"></td><td><input type="number" id="ak_sds_6"></td><td><input type="number" id="ak_sds_7"></td></tr>
+      </tbody></table></div>
+    <div class="field-hint" style="margin-top:6px">Zuerst ohne Schalldämpfer rechnen, dann anhand der benötigten Dämpfung auslegen (z.B. Easy Product Finder) und die Werte hier eintragen.</div>
+  </div>
+
+  <div class="grid2"><button class="btn-primary" onclick="calcAK()"><i class="ti ti-calculator"></i> Berechnen</button><button class="btn-primary" style="background:var(--nf-gray-600)" onclick="akLoadExample()"><i class="ti ti-file-import"></i> Beispiel laden</button></div>
+  <div id="res_ak" style="display:none" class="result-area">
+    <div id="ak_status"></div>
+    <div class="metrics-row" id="ak_metrics"></div>
+    <div style="overflow-x:auto;background:var(--nf-white);border:1px solid var(--nf-gray-200);border-radius:var(--radius-lg);margin-bottom:.75rem"><table class="sum-table ak-res"><thead><tr><th>Nr.</th><th>Stelle</th><th>63</th><th>125</th><th>250</th><th>500</th><th>1k</th><th>2k</th><th>4k</th><th>8k</th><th>Σ dB</th><th>Σ dB(A)</th></tr></thead><tbody id="ak_table"></tbody></table></div>
+    <div style="overflow-x:auto;background:var(--nf-white);border:1px solid var(--nf-gray-200);border-radius:var(--radius-lg);margin-bottom:.75rem"><table class="sum-table ak-res"><thead><tr><th>Auslegung</th><th>Grösse</th><th>63</th><th>125</th><th>250</th><th>500</th><th>1k</th><th>2k</th><th>4k</th><th>8k</th><th>Σ dB</th><th>Σ dB(A)</th></tr></thead><tbody id="ak_ausl"></tbody></table></div>
+    <div class="chart-wrap"><canvas id="ak_chart"></canvas></div>
+    <div id="ak_note" class="result-note" style="margin-top:.75rem"></div>
+  </div>
+  </div>
+
+  <!-- Tab Anleitung -->
+  <div class="tab-content" id="ak_tab_anleitung">
+    <div class="sia-info"><i class="ti ti-info-circle"></i><div class="sia-info-text"><b>Zweck:</b> Hilfsmittel für die korrekte Auslegung der Schalldämpfer in Lüftungsanlagen.<br><b>Geltungsbereich:</b> Komfortlüftungsanlagen in Zu-, Ab-, Aussen- und Fortluft. Als Schallquellen sind nur Ventilator und Volumenstromregler vorgesehen. Alle weiteren Komponenten (Leitungsnetz, Klappen usw.) sind so auszulegen, dass sie den Schallleistungspegel nicht erhöhen, z.B. durch tiefe Geschwindigkeiten und strömungstechnisch günstige Umlenkungen.</div></div>
+    <div class="form-section"><div class="form-section-title">Vorgehen</div>
+      <div class="ak-steps">
+        <div class="ak-step"><span class="ak-nr">1</span><div><b>Nutzung auswählen.</b> Die Nutzung bestimmt den einzuhaltenden Beurteilungspegel und die Nachhallzeit.</div></div>
+        <div class="ak-step"><span class="ak-nr">2</span><div><b>Schallleistungspegel Lw des Ventilators</b> je Oktavband eintragen, in dB oder dB(A). dB(A)-Werte werden mit der A-Bewertung in dB umgerechnet.</div></div>
+        <div class="ak-step"><span class="ak-nr">3</span><div><b>Schallleistungspegel Lw des Volumenstromreglers</b> (Austritt) eintragen, in dB oder dB(A).</div></div>
+        <div class="ak-step"><span class="ak-nr">4</span><div><b>Leitungsnetz Teilstrecken A, B und C</b> erfassen. Einbauten nach dem Ventilator (Filter, Erhitzer, Kühler usw.) mitberücksichtigen.</div></div>
+        <div class="ak-step"><span class="ak-nr">5</span><div><b>Angaben zum Auslass</b> für die Mündungsreflexion ausfüllen: Anströmfläche, Position, Verhältnis Länge/Höhe, Anzahl Durchlässe.</div></div>
+        <div class="ak-step"><span class="ak-nr">6</span><div><b>Angaben zum Raum</b> für die Raumdämpfung ausfüllen: Fläche, Höhe, Entfernung zum Betrachtungspunkt.</div></div>
+        <div class="ak-step"><span class="ak-nr">7</span><div><b>Primärschalldämpfer</b> anhand der benötigten Dämpfung auslegen (z.B. Easy Product Finder), dabei das max. zulässige Strömungsrauschen berücksichtigen. Dämpfungswerte gemäss Auslegung eintragen.</div></div>
+        <div class="ak-step"><span class="ak-nr">8</span><div><b>Sekundärschalldämpfer</b> gleich auslegen, falls nötig, und die Werte eintragen.</div></div>
+        <div class="ak-step"><span class="ak-nr">9</span><div><b>Kontrolle:</b> Der Schalldruckpegel am Betrachtungspunkt (9) muss den Beurteilungspegel einhalten. Falls nicht, die Auslegung der Schalldämpfer wiederholen. Den max. Schallleistungspegel des Luftdurchlasses beachten.</div></div>
+      </div>
+    </div>
+    <div class="form-section"><div class="form-section-title">Hinweise zu den Eingaben</div>
+      <div class="result-note">
+        <b>Anströmfläche:</b> bezieht sich auf die Querschnittsfläche der Leitung.<br>
+        <b>Verhältnis Länge/Höhe:</b> Länge geteilt durch Höhe der Auslassfläche (bei einem quadratischen oder runden Auslass = 1).<br>
+        <b>Effektive Auslassfläche:</b> ist vom Hersteller anzugeben.<br>
+        <b>Entfernung Betrachtungspunkt zu Auslass:</b> Entfernung vom Auslass bis zur Begrenzung des Aufenthaltsbereichs gemäss SIA 180.<br>
+        <b>Position des Auslasses:</b> im Raum = Vollkugel (Q = 1), in Wand/Decke = Halbkugel (Q = 2), an der Raumkante = Viertelkugel (Q = 4), in der Raumecke = Achtelkugel (Q = 8).
+      </div>
+    </div>
+    <div class="form-section"><div class="form-section-title">Rechenweg je Oktavband</div>
+      <div class="result-note" style="font-family:monospace;font-size:11.5px">
+        (1) Lw Ventilator [dB] · (2) = (1) − Teilstrecke A · (3) = (2) − Primärschalldämpfer · (4) = (3) − Teilstrecke B<br>
+        (5) = 10·lg(10^((4)/10) + 10^(Lw,VSR/10)) · (6) = (5) − Sekundärschalldämpfer · (7) = (6) − Teilstrecke C<br>
+        Mündungsreflexion ΔL<sub>M</sub> = 10·lg(1 + (343/(4π·f))²·Ω/S) + L/H·(0.04283·lg(f·√S) − 0.0303)<br>
+        (8) = (7) − ΔL<sub>M</sub> · Absorption A = 0.16·Fläche·Höhe/T · Raumdämpfung ΔL<sub>R</sub> = −10·lg(Q/(4π·r²) + 4/A)<br>
+        (9) = (8) − ΔL<sub>R</sub> + 10·lg(n) · Zielwert je Band = Beurteilungspegel − A-Bewertung − 10 dB<br>
+        Negative Zwischenwerte werden auf 0 dB begrenzt.
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab Rechenbeispiel -->
+  <div class="tab-content" id="ak_tab_beispiel">
+    <div class="sia-info"><i class="ti ti-info-circle"></i><div class="sia-info-text">Rechenbeispiel «Theorieraum» aus einem ausgefüllten Akustiktool (28.02.2026). Mit <b>«Beispiel laden»</b> im Tab Rechner werden alle Eingaben übernommen und berechnet. Die Ergebnisse stimmen mit der Excel überein.</div></div>
+    <div class="form-section"><div class="form-section-title">1 · Nutzung und Anforderung</div>
+      <div class="result-note">Für den Theorieraum gilt ein projektspezifischer Beurteilungspegel von <b>28 dB(A)</b>. Er wird im Feld «Beurteilungspegel abweichend» eingetragen. Die Nachhallzeit von 0.7 s stammt aus der gewählten Nutzung «12.8 Garderobe, Dusche».</div>
+    </div>
+    <div class="form-section"><div class="form-section-title">2 · Schallquellen und Schalldämpfer [dB]</div>
+      <div style="overflow-x:auto"><table class="sum-table ak-res" style="background:var(--nf-white)"><thead><tr><th>Grösse</th><th>63</th><th>125</th><th>250</th><th>500</th><th>1k</th><th>2k</th><th>4k</th><th>8k</th></tr></thead><tbody>
+        <tr><td>Lw Ventilator / Lüftungsgerät</td><td>58.1</td><td>57</td><td>57.6</td><td>54.2</td><td>51</td><td>49.8</td><td>52</td><td>40.1</td></tr>
+        <tr class="tr-alt"><td>Lw Volumenstromregler</td><td>62</td><td>61</td><td>54</td><td>53</td><td>50</td><td>48</td><td>46</td><td>37</td></tr>
+        <tr><td>Primärschalldämpfer</td><td>5</td><td>9</td><td>17</td><td>13</td><td>8</td><td>5</td><td>8</td><td>8</td></tr>
+        <tr class="tr-alt"><td>Sekundärschalldämpfer</td><td>5</td><td>14</td><td>30</td><td>32</td><td>34</td><td>25</td><td>17</td><td>14</td></tr>
+      </tbody></table></div>
+      <div class="field-hint" style="margin-top:6px">Liegen Herstellerwerte in dB(A) vor, die Einheit «dB(A)» wählen. Der Rechner rechnet mit der A-Bewertung in dB um.</div>
+    </div>
+    <div class="form-section"><div class="form-section-title">3 · Leitungsnetz</div>
+      <table class="sum-table" style="background:var(--nf-white)"><thead><tr><th>Teilstrecke</th><th>Bauteil</th><th style="text-align:right">m / Stk.</th></tr></thead><tbody>
+        <tr><td>A</td><td>keine Positionen</td><td>–</td></tr>
+        <tr class="tr-alt"><td>B</td><td>Kanal grössere Seite 800-1'000 mm</td><td>6</td></tr>
+        <tr class="tr-alt"><td>B</td><td>Umlenkung Kanal grössere Seite 800-1'000 mm</td><td>3</td></tr>
+        <tr class="tr-alt"><td>B</td><td>Kanal grössere Seite 400-800 mm</td><td>10</td></tr>
+        <tr class="tr-alt"><td>B</td><td>Umlenkung Kanal grössere Seite 400-800 mm</td><td>6</td></tr>
+        <tr class="tr-alt"><td>B</td><td>Kanal grössere Seite 200-400 mm</td><td>3</td></tr>
+        <tr class="tr-alt"><td>B</td><td>Umlenkung Kanal grössere Seite 100-200 mm</td><td>2</td></tr>
+        <tr><td>C</td><td>Kanal grössere Seite 200-400 mm</td><td>7</td></tr>
+        <tr><td>C</td><td>Umlenkung Kanal grössere Seite 200-400 mm</td><td>3</td></tr>
+        <tr><td>C</td><td>Rohr Ø100-200 mm</td><td>0.5</td></tr>
+      </tbody></table>
+    </div>
+    <div class="form-section"><div class="form-section-title">4 · Auslass und Raum</div>
+      <table class="sum-table" style="background:var(--nf-white)"><tbody>
+        <tr><td>Anströmfläche des nächsten Auslasses</td><td>0.08 m²</td></tr>
+        <tr class="tr-alt"><td>Position des Auslasses</td><td>in der Wand/Decke (Ω = 2π, Q = 2)</td></tr>
+        <tr><td>Verhältnis Länge/Höhe des Auslasses</td><td>1</td></tr>
+        <tr class="tr-alt"><td>Anzahl Luftdurchlässe</td><td>4</td></tr>
+        <tr><td>Raumfläche × Raumhöhe</td><td>30 m² × 2.5 m</td></tr>
+        <tr class="tr-alt"><td>Effektive Auslassfläche</td><td>0.12 m²</td></tr>
+        <tr><td>Entfernung Betrachtungspunkt zu Auslass</td><td>1.2 m</td></tr>
+      </tbody></table>
+    </div>
+    <div class="form-section"><div class="form-section-title">5 · Ergebnis laut Excel</div>
+      <div class="result-note">
+        Absorptionsvermögen A = 0.16 · 30 · 2.5 / 0.7 = <b>17.1 m²</b> · Raumdämpfung = −10·lg(2/(4π·1.2²) + 4/17.1) = <b>4.6 dB</b><br>
+        Schallleistungspegel am Austritt (8): <b>42.1 dB / 23.9 dB(A)</b><br>
+        Schalldruckpegel am Betrachtungspunkt (9): <b>43.5 dB / 25.3 dB(A)</b> → Anforderung 28 dB(A) <b>eingehalten</b>.<br>
+        Benötigte Dämpfung Primärschalldämpfer: 0 dB in allen Bändern. Sekundärschalldämpfer: noch 3.2 dB bei 125 Hz und 2.7 dB bei 4 kHz (in der Excel identisch ausgewiesen).
+      </div>
+    </div>
+    <div class="form-section"><div class="form-section-title">Tipps aus der Praxis</div>
+      <div class="result-note">
+        Zuerst ohne Schalldämpfer rechnen. Die Zeile «benötigte Dämpfung» ist die Vorgabe für die Auslegung beim Hersteller (z.B. Easy Product Finder), das «max. Strömungsrauschen» die Obergrenze für das Eigengeräusch des Schalldämpfers. Danach die Einfügungsdämpfung des gewählten Produkts eintragen und erneut rechnen.<br>
+        Verschiedene Produkte können sich deutlich unterscheiden: Im Beispiel der Anleitung (14.09.2023) hielt der Schalldämpfer von Trox die 40 dB(A) ein, der Zubehör-Schalldämpfer von Wolf lag knapp darüber.
+      </div>
+    </div>
+  </div>
+</div></div></div>
+
   </main>
 </div>
 <footer>
@@ -1322,5 +1502,149 @@ hxUpdateProcess(2);
 hxUpdateProcess(3);
 hxUpdateProcess(4);
 calcHX();
+
+// ===== P10: Akustik / Schalldämpfer-Auslegung (aus Akustiktool Excel V1.0) =====
+var AK_F=[63,125,250,500,1000,2000,4000,8000];
+// A-Bewertung gemäss Excel BERECHNUNGSBLATT Zeile 12
+var AK_A=[-26.2,-16.1,-8.6,-3.2,0,1.2,1,-1.1];
+// Grundlagen Mündungsreflexion: [Position, Ω = Faktor·π, Richtfaktor Q]
+var AK_POS=[['im Raum',4*Math.PI,1],['in der Wand/Decke',2*Math.PI,2],['an der Raumkante',1*Math.PI,4],['in der Raumecke',0.5*Math.PI,8]];
+// Grundlagen Nutzungen SIA 2024: [Bezeichnung, Code, Beurteilungspegel dB(A), Nachhallzeit s] (null = in Excel leer)
+var AK_NUTZ=[['Wohnen MFH','1.1',25,0.6],['Wohnen EFH','1.2',25,0.6],['Hotelzimmer','2.1',25,0.6],['Empfang, Lobby','2.2',35,0.9],['Einzel-, Gruppenbüro','3.1',25,0.6],['Grossraumbüro','3.2',33,0.8],['Sitzungszimmer','3.3',30,0.6],['Schalterhalle, Empfang','3.4',35,0.9],['Schulzimmer','4.1',30,0.6],['Lehrerzimmer','4.2',30,0.6],['Bibliothek','4.3',28,0.8],['Hörsaal','4.4',30,0.7],['Schulfachraum (Spezialraum)','4.5',30,0.8],['Lebensmittelverkauf','5.1',40,1],['Fachgeschäft','5.2',40,1],['Verkauf Möbel, Bau, Garten','5.3',35,1],['Restaurant','6.1',35,0.9],['Selbstbedienungsrestaurant','6.2',40,1.1],['Küche zu Restaurant','6.3',50,0.7],['Küche zu Selbstbedienungsrest.','6.4',50,0.8],['Vorstellungsraum','7.1',30,1.2],['Mehrzweckhalle','7.2',30,1.2],['Ausstellungshalle','7.3',30,1.2],['Bettenzimmer','8.1',25,0.6],['Stationszimmer','8.2',25,0.6],['Behandlungsraum','8.3',25,0.6],['Produktion (grobe Arbeit)','9.1',null,1.2],['Produktion (feine Arbeit)','9.2',null,1.2],['Laborraum','9.3',null,0.8],['Lagerhalle','10.1',40,1.2],['Turnhalle','11.1',45,2],['Fitnessraum','11.2',45,0.9],['Schwimmhalle','11.3',45,1.8],['Verkehrsfläche','12.1',40,0.7],['Verkehrsfläche 24 h','12.2',40,0.7],['Treppenhaus','12.3',40,0.7],['Nebenraum','12.4',50,null],['Küche, Teeküche','12.5',45,0.6],['WC, Bad, Dusche','12.6',45,0.7],['WC','12.7',45,0.7],['Garderobe, Dusche','12.8',45,0.7],['Parkhaus','12.9',45,null],['Wasch- und Trockenraum','12.10',45,0.7],['Kühlraum','12.11',45,null],['Serverraum','12.12',45,null]];
+// Grundlagen Dämpfung Kanalnetz (Quelle: suissetec Bauteile Lüftungstechnik), dB je m bzw. Stück
+var AK_NETZ=[["Kanal grössere Seite 100-200 mm",[0.6,0.6,0.45,0.3,0.3,0.3,0.3,0.3]],["Kanal grössere Seite 200-400 mm",[0.6,0.6,0.45,0.3,0.2,0.2,0.2,0.2]],["Kanal grössere Seite 400-800 mm",[0.6,0.6,0.3,0.15,0.15,0.15,0.15,0.15]],["Kanal grössere Seite 800-1'000 mm",[0.45,0.3,0.15,0.1,0.05,0.05,0.05,0.05]],["Umlenkung Kanal grössere Seite 100-200 mm",[0,0,0,0,6,8,4,3]],["Umlenkung Kanal grössere Seite 200-400 mm",[0,0,0,6,8,4,3,3]],["Umlenkung Kanal grössere Seite 400-800 mm",[0,0,6,8,4,3,3,3]],["Umlenkung Kanal grössere Seite 800-1'000 mm",[0,6,8,4,3,3,3,3]],["Rohr Ø100-200 mm",[0.1,0.1,0.15,0.15,0.3,0.3,0.3,0.3]],["Rohr Ø200-400 mm",[0.05,0.1,0.1,0.15,0.2,0.2,0.2,0.2]],["Rohr Ø400-800 mm",[0,0.05,0.05,0.1,0.15,0.15,0.15,0.15]],["Rohr Ø800-1'000 mm",[0,0,0,0.05,0.05,0.05,0.05,0.05]],["Umlenkung Rohr Ø125-250 mm",[0,0,0,0,1,2,3,3]],["Umlenkung Rohr Ø280-500 mm",[0,0,0,1,2,3,3,3]],["Umlenkung Rohr Ø530-1'000 mm",[0,0,1,2,3,3,3,3]],["Umlenkung Rohr Ø1'050-2'000 mm",[0,1,2,3,3,3,3,3]],["Taschenfilter",[1,4,4,7,9,9,9,9]],["Lufterhitzer",[1,1,0,0,1,2,3,1]],["Luftkühler",[4,2,0,2,6,8,5,7]],["Erhitzer/Kühler/Tropfenabscheider hintereinander",[4,1,2,6,6,13,10,10]],["Luftwäscher",[1,1,2,3,4,5,5,5]]];
+
+function switchAKTab(t,el){document.querySelectorAll('#p10 .tab-btn').forEach(function(b){b.classList.remove('active');});el.classList.add('active');document.querySelectorAll('#p10 .tab-content').forEach(function(c){c.classList.remove('active');});document.getElementById('ak_tab_'+t).classList.add('active');}
+function akNum(id){var e=document.getElementById(id);if(!e||e.value==='')return null;var v=parseFloat(e.value);return isNaN(v)?null:v;}
+function akBand(pref){var a=[];for(var i=0;i<8;i++)a.push(akNum(pref+'_'+i));return a;}
+function akSel(){var i=document.getElementById('ak_nutz').value;return i===''?null:AK_NUTZ[+i];}
+function akNutzChange(){var n=akSel();document.getElementById('ak_grenz').value=n&&n[2]!==null?n[2]:'—';document.getElementById('ak_T').value=n&&n[3]!==null?n[3]:'—';}
+function akPosChange(){var i=document.getElementById('ak_pos').value;document.getElementById('ak_omega').value=i===''?'—':AK_POS[+i][1].toFixed(3);document.getElementById('ak_Q').value=i===''?'—':AK_POS[+i][2];}
+function akAddNetz(s,idx,len){
+  var c=document.getElementById('ak_netz_'+s);if(c.children.length>=10)return;
+  var row=document.createElement('div');row.className='ak-netz-row';
+  var opts='<option value="">— Bauteil —</option>'+AK_NETZ.map(function(n,i){return '<option value="'+i+'">'+n[0]+'</option>';}).join('');
+  row.innerHTML='<select>'+opts+'</select><input type="number" step="0.5" placeholder="m / Stk."><button title="Entfernen" onclick="this.parentNode.remove()"><i class="ti ti-x"></i></button>';
+  if(idx!==undefined){row.children[0].value=idx;row.children[1].value=len;}
+  c.appendChild(row);
+}
+// Summe Dämpfung einer Teilstrecke je Band; null wenn 0 (wie Excel: =IF(LEITUNGSNETZ!C16=0,"",...))
+function akNetzSum(s){
+  var sum=[0,0,0,0,0,0,0,0];
+  document.querySelectorAll('#ak_netz_'+s+' .ak-netz-row').forEach(function(r){var i=r.children[0].value,l=parseFloat(r.children[1].value);if(i===''||isNaN(l))return;for(var k=0;k<8;k++)sum[k]+=AK_NETZ[+i][1][k]*l;});
+  return sum.map(function(v){return v===0?null:v;});
+}
+function akLg(x){return Math.log(x)/Math.LN10;}
+function akM0(v){return v===null?0:Math.max(v,0);} // Excel MAX(Zelle,0) mit leerer Zelle = 0
+function akSum(a,w){if(a.some(function(v){return v===null;}))return null;var s=0;for(var i=0;i<8;i++)s+=Math.pow(10,(a[i]+(w?AK_A[i]:0))/10);return 10*akLg(s);}
+function akToDB(a,unit){return a.map(function(v,i){return v===null?null:(unit==='dB'?v:Math.max(v-AK_A[i],0));});}
+function akSub(a,d){return a.map(function(v,i){return v===null?null:(d[i]===null?v:Math.max(v-d[i],0));});}
+
+function calcAK(){
+  var nutz=akSel(),N9=nutz?nutz[2]:null,T=nutz?nutz[3]:null,N9man=akNum('ak_grenz_man');if(N9man!==null)N9=N9man;
+  var r16=akToDB(akBand('ak_fan'),document.getElementById('ak_fan_u').value);
+  var r25=akToDB(akBand('ak_vsr'),document.getElementById('ak_vsr_u').value);
+  var r18=akNetzSum('A'),r22=akNetzSum('B'),r29=akNetzSum('C');
+  var r20=akBand('ak_sdp'),r27=akBand('ak_sds');
+  var r19=akSub(r16,r18),r21=akSub(r19,r20),r23=akSub(r21,r22);
+  var r26=r25.map(function(v,i){return v===null||r23[i]===null?null:10*akLg(Math.pow(10,r23[i]/10)+Math.pow(10,v/10));});
+  var r28=akSub(r26,r27),r30=akSub(r28,r29);
+  var S=akNum('ak_S'),pi=document.getElementById('ak_pos').value,LH=akNum('ak_lh');
+  var Om=pi===''?null:AK_POS[+pi][1],Q=pi===''?null:AK_POS[+pi][2];
+  var r35=AK_F.map(function(f){if(S===null||Om===null||LH===null||S<=0)return null;return 10*akLg(1+Math.pow(343/(4*Math.PI*f),2)*Om/S)+LH*(0.04283*akLg(f*Math.sqrt(S))-0.0303);});
+  var r36=r30.map(function(v,i){return v===null||r35[i]===null?null:Math.max(v-r35[i],0);});
+  var Fl=akNum('ak_fl'),H=akNum('ak_hoe'),r=akNum('ak_r'),n=akNum('ak_n');
+  var Aabs=(Fl===null||H===null||T===null)?null:0.16*Fl*H/T;
+  var dR=(Aabs===null||Q===null||r===null||r<=0)?null:-10*akLg(Q/(4*Math.PI*r*r)+4/Aabs);
+  var r46=AK_F.map(function(){return dR;});
+  var r47=r36.map(function(v){return v===null||dR===null?null:Math.max(v-dR,0);});
+  var r49=r47.map(function(v){return v===null||n===null||n<=0?null:10*akLg(n)+v;});
+  var r54=AK_F.map(function(f,i){return N9===null?null:N9-AK_A[i]-10;});
+  var r58=AK_F.map(function(f,i){if(r49[i]===null||r54[i]===null||r16[i]===null||r35[i]===null)return null;return Math.max(r16[i]-akM0(r18[i])-akM0(r20[i])-akM0(r27[i])-r54[i]-akM0(r22[i])-akM0(r29[i])-r35[i]-(r36[i]-r49[i]),0);});
+  var r59=r58.map(function(v,i){return v===null||r21[i]===null?null:Math.max(r21[i]-v-10,0);});
+  var r63=AK_F.map(function(f,i){if(r49[i]===null||r54[i]===null)return null;return Math.max(akM0(r25[i])-akM0(r27[i])-r54[i]-akM0(r29[i])-r35[i]-(r36[i]-r49[i]),0);});
+  var r64=r63.map(function(v,i){return v===null||r28[i]===null?null:Math.max(r28[i]-v-10,0);});
+  var r68=r36.map(function(v){return v===null?null:Math.max(v-10,0);});
+
+  function cell(v){return '<td>'+(v===null?'–':v.toFixed(1))+'</td>';}
+  function row(nr,lbl,a,cls,noSum){var s=noSum?'<td></td><td></td>':cell(akSum(a,false))+cell(akSum(a,true));return '<tr'+(cls?' class="'+cls+'"':'')+'><td>'+nr+'</td><td style="text-align:left">'+lbl+'</td>'+a.map(cell).join('')+s+'</tr>';}
+  document.getElementById('ak_table').innerHTML=
+    row('(1)','Lw Ventilator',r16)+row('','− Teilstrecke A',r18,'tr-alt',true)+row('(2)','nach Teilstrecke A',r19)+
+    row('','− Primärschalldämpfer',r20,'tr-alt',true)+row('(3)','nach Primärschalldämpfer',r21)+row('','− Teilstrecke B',r22,'tr-alt',true)+
+    row('(4)','nach Teilstrecke B',r23)+row('','+ Lw Volumenstromregler',r25,'tr-alt',true)+row('(5)','nach Volumenstromregler',r26)+
+    row('','− Sekundärschalldämpfer',r27,'tr-alt',true)+row('(6)','nach Sekundärschalldämpfer',r28)+row('','− Teilstrecke C',r29,'tr-alt',true)+
+    row('(7)','nach Teilstrecke C',r30)+row('','− Mündungsreflexion',r35,'tr-alt',true)+row('(8)','Lw am Austritt',r36)+
+    row('','− Raumdämpfung',r46,'tr-alt',true)+row('(9)','Lp am Betrachtungspunkt',r49,'tr-heat')+
+    row('','Zielwert je Band',r54,'tr-alt',true);
+  document.getElementById('ak_ausl').innerHTML=
+    row('Primär','benötigte Dämpfung',r58,'',true)+row('Primär','max. Strömungsrauschen',r59,'tr-alt')+
+    row('Sekundär','benötigte Dämpfung',r63,'',true)+row('Sekundär','max. Strömungsrauschen',r64,'tr-alt')+
+    row('Luftdurchlass','max. Schallleistungspegel',r68,'tr-cool');
+
+  var L9=akSum(r49,true),msgs=[];
+  if(!nutz)msgs.push('Keine Nutzung gewählt: keine Nachhallzeit'+(N9===null?' und kein Beurteilungspegel.':'.'));
+  else{if(N9===null)msgs.push('Für «'+nutz[0]+'» ist in der Excel kein Beurteilungspegel hinterlegt.');if(T===null)msgs.push('Für «'+nutz[0]+'» ist in der Excel keine Nachhallzeit hinterlegt, die Raumdämpfung kann nicht berechnet werden.');}
+  if(r16.some(function(v){return v===null;}))msgs.push('Lw Ventilator unvollständig.');
+  if(r25.some(function(v){return v===null;}))msgs.push('Lw Volumenstromregler unvollständig: Ab Stelle (5) wird nur gerechnet, wenn alle Bänder ausgefüllt sind (wie Excel).');
+  if(r35[0]===null)msgs.push('Angaben zum Auslass unvollständig (Anströmfläche, Position, Verhältnis L/H).');
+  if(dR===null)msgs.push('Angaben zum Raum unvollständig (Fläche, Höhe, Entfernung, Nachhallzeit).');
+  if(n===null)msgs.push('Anzahl Luftdurchlässe fehlt.');
+  var st='';
+  if(L9!==null&&N9!==null){st=L9<=N9?'<div class="status-bar status-ok"><i class="ti ti-circle-check"></i> Beurteilungspegel eingehalten: '+L9.toFixed(1)+' dB(A) ≤ '+N9+' dB(A)</div>':'<div class="status-bar status-err"><i class="ti ti-alert-triangle"></i> Beurteilungspegel überschritten: '+L9.toFixed(1)+' dB(A) > '+N9+' dB(A). Schalldämpfer neu auslegen.</div>';}
+  else st='<div class="status-bar status-warn"><i class="ti ti-alert-circle"></i> Berechnung unvollständig. Siehe Hinweise unten.</div>';
+  document.getElementById('ak_status').innerHTML=st;
+  function mc(lbl,v,u,cls){return '<div class="metric-card'+(cls?' '+cls:'')+'"><div class="metric-card-label">'+lbl+'</div><div class="metric-card-value">'+(v===null?'–':v.toFixed(1))+'<span class="metric-card-unit">'+u+'</span></div></div>';}
+  document.getElementById('ak_metrics').innerHTML=mc('Lw Ventilator Σ',akSum(r16,true),'dB(A)')+mc('Lw Austritt (8) Σ',akSum(r36,true),'dB(A)')+mc('Lp Betrachtungspunkt (9)',L9,'dB(A)','hi-blue')+mc('Beurteilungspegel',N9,'dB(A)',L9!==null&&N9!==null&&L9<=N9?'hi-green':'');
+  var note='A-Bewertung 63–8000 Hz: '+AK_A.join(' / ')+' dB. Absorptionsvermögen A = '+(Aabs===null?'–':Aabs.toFixed(1)+' m²')+', Raumdämpfung ΔL<sub>R</sub> = '+(dR===null?'–':dR.toFixed(1)+' dB')+'. Benötigte Dämpfung: Werte für die Auslegung (z.B. Easy Product Finder), bereits eingetragene Schalldämpfer sind abgezogen. Max. Strömungsrauschen: Eigengeräusch des Schalldämpfers, 10 dB unter dem Pegel an dieser Stelle.';
+  if(msgs.length)note='<b>Hinweise:</b> '+msgs.join(' ')+'<br>'+note;
+  document.getElementById('ak_note').innerHTML=note;
+  document.getElementById('res_ak').style.display='block';
+  drawAKChart([akSum(r16,true),akSum(r19,true),akSum(r21,true),akSum(r23,true),akSum(r26,true),akSum(r28,true),akSum(r30,true),akSum(r36,true),L9],N9);
+}
+
+function drawAKChart(pts,lim){
+  var canvas=document.getElementById('ak_chart'),cssW=900,cssH=380;
+  var ctx=hxSetupHiDPI(canvas,cssW,cssH);ctx.clearRect(0,0,cssW,cssH);
+  var pad={l:64,r:24,t:40,b:56},W=cssW-pad.l-pad.r,H=cssH-pad.t-pad.b;
+  var vals=pts.filter(function(v){return v!==null;});if(lim!==null)vals.push(lim);
+  var maxY=Math.max(100,Math.ceil((Math.max.apply(null,vals.concat([0]))+5)/10)*10);
+  function sx(i){return pad.l+(i+0.5)/9*W;}function sy(v){return pad.t+H-v/maxY*H;}
+  ctx.font='11px Signika,sans-serif';
+  for(var y=0;y<=maxY;y+=10){ctx.strokeStyle='#efefed';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pad.l,sy(y));ctx.lineTo(pad.l+W,sy(y));ctx.stroke();ctx.fillStyle='#5a5854';ctx.textAlign='right';ctx.fillText(y,pad.l-6,sy(y)+4);}
+  var lbl=['Ventilator','Teilstr. A','Primär-SD','Teilstr. B','VSR','Sekundär-SD','Teilstr. C','Austritt','Betr.-Punkt'];
+  for(var i=0;i<9;i++){ctx.fillStyle='#5a5854';ctx.textAlign='center';ctx.fillText('('+(i+1)+')',sx(i),pad.t+H+16);ctx.fillStyle='#9a9890';ctx.font='10px Signika,sans-serif';ctx.fillText(lbl[i],sx(i),pad.t+H+30);ctx.font='11px Signika,sans-serif';}
+  if(lim!==null){ctx.strokeStyle='#8c1c1c';ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.beginPath();ctx.moveTo(pad.l,sy(lim));ctx.lineTo(pad.l+W,sy(lim));ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#8c1c1c';ctx.font='bold 10px Signika,sans-serif';ctx.textAlign='left';ctx.fillText('Beurteilungspegel '+lim+' dB(A)',pad.l+4,sy(lim)-5);ctx.font='11px Signika,sans-serif';}
+  ctx.strokeStyle='#e05a1e';ctx.lineWidth=2.5;ctx.beginPath();var started=false;
+  pts.forEach(function(v,i){if(v===null){started=false;return;}if(!started){ctx.moveTo(sx(i),sy(v));started=true;}else ctx.lineTo(sx(i),sy(v));});ctx.stroke();
+  pts.forEach(function(v,i){if(v===null)return;ctx.fillStyle='#e05a1e';ctx.beginPath();ctx.arc(sx(i),sy(v),3.5,0,2*Math.PI);ctx.fill();var tx=v.toFixed(1),tw=ctx.measureText(tx).width;ctx.fillStyle='rgba(255,255,255,0.85)';ctx.fillRect(sx(i)-tw/2-2,sy(v)-19,tw+4,14);ctx.fillStyle='#1c1c1a';ctx.textAlign='center';ctx.fillText(tx,sx(i),sy(v)-8);});
+  ctx.strokeStyle='#2c2b28';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(pad.l,pad.t);ctx.lineTo(pad.l,pad.t+H);ctx.lineTo(pad.l+W,pad.t+H);ctx.stroke();
+  ctx.fillStyle='#0a0a0a';ctx.font='bold 12px Signika,sans-serif';ctx.textAlign='left';ctx.fillText('Akustischer Verlauf in der Anlage — Σ dB(A)',pad.l,pad.t-16);
+  ctx.save();ctx.translate(16,pad.t+H/2);ctx.rotate(-Math.PI/2);ctx.fillStyle='#5a5854';ctx.font='11px Signika,sans-serif';ctx.textAlign='center';ctx.fillText('Schallpegel [dB(A)]',0,0);ctx.restore();
+}
+
+function akLoadExample(){
+  // Rechenbeispiel «Theorieraum» (ausgefülltes Akustiktool vom 28.02.2026)
+  function set(id,v){document.getElementById(id).value=v;}
+  function band(pref,a){a.forEach(function(v,i){set(pref+'_'+i,v);});}
+  function netzIdx(name){for(var i=0;i<AK_NETZ.length;i++)if(AK_NETZ[i][0]===name)return i;return '';}
+  var iN='';AK_NUTZ.forEach(function(n,i){if(n[1]==='12.8')iN=i;});
+  set('ak_nutz',iN);akNutzChange();set('ak_grenz_man',28);
+  set('ak_fan_u','dB');band('ak_fan',[58.1,57,57.6,54.2,51,49.8,52,40.1]);
+  set('ak_vsr_u','dB');band('ak_vsr',[62,61,54,53,50,48,46,37]);
+  band('ak_sdp',[5,9,17,13,8,5,8,8]);band('ak_sds',[5,14,30,32,34,25,17,14]);
+  ['A','B','C'].forEach(function(s){document.getElementById('ak_netz_'+s).innerHTML='';});
+  akAddNetz('A');
+  [["Kanal grössere Seite 800-1'000 mm",6],["Umlenkung Kanal grössere Seite 800-1'000 mm",3],["Kanal grössere Seite 400-800 mm",10],["Umlenkung Kanal grössere Seite 400-800 mm",6],["Kanal grössere Seite 200-400 mm",3],["Umlenkung Kanal grössere Seite 100-200 mm",2]].forEach(function(x){akAddNetz('B',netzIdx(x[0]),x[1]);});
+  [["Kanal grössere Seite 200-400 mm",7],["Umlenkung Kanal grössere Seite 200-400 mm",3],["Rohr Ø100-200 mm",0.5]].forEach(function(x){akAddNetz('C',netzIdx(x[0]),x[1]);});
+  set('ak_S',0.08);set('ak_pos',1);akPosChange();set('ak_lh',1);set('ak_n',4);
+  set('ak_rnr','');set('ak_rbez','Theorieraum');set('ak_fl',30);set('ak_hoe',2.5);set('ak_aeff',0.12);set('ak_r',1.2);
+  calcAK();
+}
+
+(function akInit(){
+  var s=document.getElementById('ak_nutz');s.innerHTML='<option value="">— Nutzung wählen —</option>'+AK_NUTZ.map(function(n,i){return '<option value="'+i+'">'+n[1]+' '+n[0]+'</option>';}).join('');
+  var p=document.getElementById('ak_pos');p.innerHTML='<option value="">— Position wählen —</option>'+AK_POS.map(function(n,i){return '<option value="'+i+'">'+n[0]+'</option>';}).join('');
+  ['A','B','C'].forEach(function(t){akAddNetz(t);});
+})();
 </script>
 </body></html>
