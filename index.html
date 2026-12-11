@@ -1264,7 +1264,7 @@ function hxDrawChart(states,canvas,pb,mode){
   ctx.strokeStyle='#999';ctx.lineWidth=1.2;ctx.strokeRect(pad.l,pad.t,W,H);
 }
 
-function calcLD(){var h=parseFloat(document.getElementById('ld_h').value)||0,theta=parseFloat(document.getElementById('ld_t').value)||20,rh=parseFloat(document.getElementById('ld_rh').value)||50,qvRef=parseFloat(document.getElementById('ld_qv').value)||0,pb=101325*Math.pow(1-0.0065*h/288.15,5.256),pSat=611.2*Math.exp(17.62*theta/(243.12+theta)),pw=rh/100*pSat,T=theta+273.15,rhoF=pb/(287.058*T),qvK=qvRef*1.20/rhoF;document.getElementById('ld_metrics').innerHTML=mc('p<sub>b</sub>',pb.toFixed(0),'Pa')+mc('ρ',rhoF.toFixed(3),'kg/m³')+mc('q<sub>v</sub> korr.',Math.round(qvK),'m³/h');document.getElementById('ld_note').innerHTML='Bei '+h+' m ü.M., '+theta+' °C, '+rh+' % r.F.';document.getElementById('res_ld').style.display='block';}
+function calcLD(){var h=parseFloat(document.getElementById('ld_h').value)||0,theta=parseFloat(document.getElementById('ld_t').value)||20,rh=parseFloat(document.getElementById('ld_rh').value)||50,qvRef=parseFloat(document.getElementById('ld_qv').value)||0,pb=101325*Math.pow(1-0.0065*h/288.15,5.256),pSat=611.2*Math.exp(17.62*theta/(243.12+theta)),pw=rh/100*pSat,T=theta+273.15,rhoT=pb/(287.058*T),x=0.622*pw/(pb-pw),rhoF=pb/(287.058*T)*0.622*(x+1)/(x+0.622),qvK=qvRef*1.20/rhoF;document.getElementById('ld_metrics').innerHTML=mc('p<sub>b</sub>',pb.toFixed(0),'Pa')+mc('ρ trocken',rhoT.toFixed(3),'kg/m³')+mc('ρ feucht',rhoF.toFixed(3),'kg/m³')+mc('q<sub>v</sub> korr.',Math.round(qvK),'m³/h');document.getElementById('ld_note').innerHTML='Bei '+h+' m ü.M., '+theta+' °C, '+rh+' % r.F.';document.getElementById('res_ld').style.display='block';}
 
 var modalContent={
   about:{
