@@ -887,6 +887,13 @@ footer{flex-direction:column;align-items:flex-start;gap:.5rem;padding:1rem}
     <div class="field-hint" style="margin-top:6px">Zuerst ohne Schalldämpfer rechnen, dann anhand der benötigten Dämpfung auslegen (z.B. Easy Product Finder) und die Werte hier eintragen.</div>
   </div>
 
+  <div class="form-section"><div class="form-section-title">7 · Angaben für den PDF-Bericht (optional)</div>
+    <div class="grid3">
+      <div class="field"><label>Projekt</label><input type="text" id="ak_proj" placeholder="z.B. Neubau Schulhaus"><span class="field-hint">Erscheint im Kopf des Berichts</span></div>
+      <div class="field"><label>Bearbeitet von</label><input type="text" id="ak_bearb"><span class="field-hint">Name oder Büro</span></div>
+      <div class="field"><label>Bemerkung</label><input type="text" id="ak_bem"><span class="field-hint">Kurzer Vermerk im Bericht</span></div>
+    </div>
+  </div>
   <div class="nf-ak-actions"><button class="btn-primary" data-autocalc="calcAK" onclick="calcAK()"><i class="ti ti-calculator"></i> Berechnen</button><button class="nf-btn-link" onclick="akLoadExample()"><i class="ti ti-file-import"></i> Beispiel laden</button><button class="btn-primary" onclick="akPrint()"><i class="ti ti-file-type-pdf"></i> PDF (A4) speichern</button></div>
   <div id="res_ak" style="display:none" class="result-area">
     <div id="ak_status"></div>
@@ -1848,9 +1855,9 @@ function akPrint(){
   var d=new Date(),ds=('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'+d.getFullYear();
   var room=[v('ak_rnr'),v('ak_rbez')].filter(function(x){return x;}).join(' · ');
   var html=
-   '<div class="akp-head"><div class="akp-logo"><div class="nav-logo-mark">'+document.querySelector('.nav-logo-mark').innerHTML+'</div><span class="akp-brand">Normaflow</span></div><div class="akp-meta">Akustikberechnung Lüftungsanlage<br>Erstellt am '+ds+'</div></div>'+
+   '<div class="akp-head"><div class="akp-logo"><div class="nav-logo-mark">'+document.querySelector('.nav-logo-mark').innerHTML+'</div><span class="akp-brand">Normaflow</span></div><div class="akp-meta">'+(v('ak_proj')?'<b>'+akEsc(v('ak_proj'))+'</b><br>':'')+'Akustikberechnung Lüftungsanlage<br>'+(v('ak_bearb')?'Bearbeitet von '+akEsc(v('ak_bearb'))+' · ':'')+'Erstellt am '+ds+'</div></div>'+
    '<div class="akp-title">Schalldämpfer-Auslegung'+(room?' – '+akEsc(room):'')+'</div>'+
-   '<div class="akp-sub">Oktavbänder 63–8000 Hz · Beurteilungspegel gemäss SIA 181 / SIA MB 2024 · Rechenweg gemäss Akustiktool V1.0</div>'+st+
+   '<div class="akp-sub">Oktavbänder 63–8000 Hz · Beurteilungspegel gemäss SIA 181 / SIA MB 2024 · Rechenweg gemäss Akustiktool V1.0</div>'+(v('ak_bem')?'<div class="akp-sub"><b>Bemerkung:</b> '+akEsc(v('ak_bem'))+'</div>':'')+st+
    '<div class="akp-grid"><div class="akp-block"><div class="akp-h">Nutzung und Raum</div>'+kv([['Nutzung (SIA 2024)',nz],['Beurteilungspegel [dB(A)]',L.N9===null?'–':L.N9+(v('ak_grenz_man')!==''?' (abweichend)':'')],['Nachhallzeit [s]',L.T===null?'–':L.T],['Raumfläche [m²]',v('ak_fl')],['Raumhöhe [m]',v('ak_hoe')],['Absorptionsvermögen A [m²]',L.Aabs===null?'–':L.Aabs.toFixed(1)],['Raumdämpfung [dB]',L.dR===null?'–':L.dR.toFixed(1)]])+'</div>'+
    '<div class="akp-block"><div class="akp-h">Luftauslass</div>'+kv([['Anströmfläche [m²]',v('ak_S')],['Position',pos],['Verhältnis Länge/Höhe',v('ak_lh')],['Anzahl Luftdurchlässe',v('ak_n')],['Effektive Auslassfläche [m²]',v('ak_aeff')],['Entfernung Betrachtungspunkt [m]',v('ak_r')]])+'</div></div>'+
    '<div class="akp-block"><div class="akp-h">Schallquellen und Schalldämpfer</div>'+src+'</div>'+
