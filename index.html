@@ -154,8 +154,8 @@ footer{flex-direction:column;align-items:flex-start;gap:.5rem;padding:1rem}
     <div class="sidebar-divider"></div>
     <div class="sidebar-section">Raumklima</div>
     <div class="sidebar-item" onclick="showPanel(7,this)"><i class="ti ti-molecule"></i><span class="sidebar-item-label">CO₂-Konzentration</span><span class="norm-chip">§ 5.4.5</span></div>
-    <div class="sidebar-item" onclick="showPanel(8,this)"><i class="ti ti-chart-area-line"></i><span class="sidebar-item-label">h,x-Diagramm Rechner</span><span class="norm-chip">Anh. D</span></div>
-    <div class="sidebar-item" onclick="showPanel(9,this)"><i class="ti ti-mountain"></i><span class="sidebar-item-label">Luftdichte/-druck</span><span class="norm-chip">§ 1.12</span></div>
+    <div class="sidebar-item" onclick="showPanel(8,this)"><i class="ti ti-chart-area-line"></i><span class="sidebar-item-label">h,x-Diagramm-Rechner</span><span class="norm-chip">Anh. D</span></div>
+    <div class="sidebar-item" onclick="showPanel(9,this)"><i class="ti ti-mountain"></i><span class="sidebar-item-label">Luftdichte und Luftdruck</span><span class="norm-chip">§ 1.12</span></div>
     <div class="sidebar-divider"></div>
     <div class="sidebar-section">Akustik</div>
     <div class="sidebar-item" onclick="showPanel(10,this)"><i class="ti ti-volume"></i><span class="sidebar-item-label">Schalldämpfer-Auslegung</span><span class="norm-chip">SIA 181</span></div>
@@ -265,7 +265,7 @@ footer{flex-direction:column;align-items:flex-start;gap:.5rem;padding:1rem}
           <option value="rund_calc">Rund</option>
           <option value="rechteckig_calc">Rechteckig</option>
           <option value="oval_calc">Flachoval</option>
-        </select>
+        </select><span class="field-hint">Nicht-runde Leitungen mit Reduktionsfaktor nach Tab. 50</span>
       </div>
       <div class="field"><label>Luftvolumenstrom q<sub>v</sub> [m³/h]</label>
         <input type="number" id="vol_strom" value="5800" min="10">
@@ -273,7 +273,7 @@ footer{flex-direction:column;align-items:flex-start;gap:.5rem;padding:1rem}
       </div>
     </div>
     <div class="grid4" id="row_rect_calc" style="display:none;margin-top:12px">
-      <div class="field"><label>Vorgegebene Seite</label><select id="rect_fixed_side"><option value="b">Höhe b → Breite a berechnen</option><option value="a">Breite a → Höhe b berechnen</option></select></div>
+      <div class="field"><label>Vorgegebene Seite</label><select id="rect_fixed_side"><option value="b">Höhe b → Breite a berechnen</option><option value="a">Breite a → Höhe b berechnen</option></select><span class="field-hint">Welche Kantenlänge vorgegeben ist, die andere wird berechnet</span></div>
       <div class="field"><label>Vorgegebener Wert [mm]</label><input type="number" id="rect_fixed_val" value="200" min="50" step="25"><span class="field-hint">z.B. lichtes Einbaumass (Deckenhöhe)</span></div>
       <div class="field"><label>Berechnete Seite [mm]</label><input type="text" id="rect_calc_result" readonly value="—" style="background:var(--nf-accent-light);color:var(--nf-accent);font-weight:600;border-color:var(--nf-accent)"><span class="field-hint">Auf 25-mm-Stufe aufgerundet</span></div>
       <div class="field"><label>Reduktionsfaktor f (Tab. 50)</label><input type="text" id="rect_calc_f" readonly value="—"><span class="field-hint">Abminderung v<sub>max</sub> für Rechteck/Oval</span></div>
@@ -293,10 +293,10 @@ footer{flex-direction:column;align-items:flex-start;gap:.5rem;padding:1rem}
 
 <!-- P1: Aussenluftfassung -->
 <div class="panel" id="p1"><div class="panel-wrap"><div class="panel-content">
-  <div class="panel-header"><div class="panel-title">Aussenluftfassung</div><span class="norm-ref"><i class="ti ti-file-text" style="font-size:12px"></i> SIA 382/1 Ziff. 5.12.2 + 5.12.4</span></div>
+  <div class="panel-header"><div class="panel-title">Aussenluftfassung</div><div class="panel-desc">Prüft Lage und Abstände der Aussenluftfassung sowie die Anströmgeschwindigkeit am Wetterschutzgitter.</div><span class="norm-ref"><i class="ti ti-file-text" style="font-size:12px"></i> SIA 382/1 Ziff. 5.12.2 + 5.12.4</span></div>
   <div class="form-section"><div class="form-section-title">Standort &amp; Lage</div>
     <div class="grid2"><div class="field"><label>Höhe über Terrain [m]</label><input type="number" id="h_terrain" value="3.0" step="0.1"><span class="field-hint">Unterkante Gitter über Geländeoberfläche</span></div><div class="field"><label>Max. Schneehöhe [m]</label><input type="number" id="h_schnee" value="0.5" step="0.1"><span class="field-hint">Massgebende Schneehöhe am Standort</span></div></div>
-    <div class="grid2" style="margin-top:12px"><div class="field"><label>Lage</label><select id="lage_durchlass"><option value="fassade">Fassade</option><option value="dach">Dach</option></select></div><div class="field"><label>Öffentlich zugänglich?</label><select id="oeffentlich"><option value="nein">Nein</option><option value="ja">Ja</option></select><span class="field-hint">Erhöht Mindesthöhe auf 3,0 m</span></div></div>
+    <div class="grid2" style="margin-top:12px"><div class="field"><label>Lage</label><select id="lage_durchlass"><option value="fassade">Fassade</option><option value="dach">Dach</option></select><span class="field-hint">Einbauort der Aussenluftfassung</span></div><div class="field"><label>Öffentlich zugänglich?</label><select id="oeffentlich"><option value="nein">Nein</option><option value="ja">Ja</option></select><span class="field-hint">Erhöht Mindesthöhe auf 3,0 m</span></div></div>
   </div>
   <div class="form-section"><div class="form-section-title">Abstände</div>
     <div class="grid2"><div class="field"><label>Abstand Schadstoffquellen [m]</label><input type="number" id="abst_schad" value="10" step="0.5"><span class="field-hint">Zu Strassen, Parkplätzen, Abluftstellen</span></div><div class="field"><label>Abstand Fortluft [m]</label><input type="number" id="abst_fortluft" value="10" step="0.5"><span class="field-hint">Horizontalabstand zur Fortluftöffnung</span></div></div>
@@ -304,7 +304,7 @@ footer{flex-direction:column;align-items:flex-start;gap:.5rem;padding:1rem}
   </div>
   <div class="form-section"><div class="form-section-title">Wetterschutzgitter</div>
     <div class="grid3"><div class="field"><label>Breite [mm]</label><input type="number" id="ald_breite" value="500" step="10" oninput="calcNettoALD()"><span class="field-hint">Äussere Breite des Gitters</span></div><div class="field"><label>Höhe [mm]</label><input type="number" id="ald_hoehe" value="300" step="10" oninput="calcNettoALD()"><span class="field-hint">Äussere Höhe des Gitters</span></div><div class="field"><label>Freier Querschnitt [%]</label><input type="number" id="ald_gitter" value="60" oninput="calcNettoALD()"><span class="field-hint">Netto-Durchströmungsfläche des Gitters</span></div></div>
-    <div class="grid3" style="margin-top:12px"><div class="field"><label>Brutto [m²]</label><input type="text" id="a_brutto" readonly value="—"><span class="field-hint">Gesamtfläche des Gitters</span></div><div class="field"><label>Netto [m²]</label><input type="text" id="a_ald" readonly value="—"><span class="field-hint">Effektive Durchströmungsfläche</span></div><div class="field"><label>Volumenstrom [m³/h]</label><input type="number" id="q_ald" value="2000" oninput="calcNettoALD()"><span class="field-hint">Zuluft-Volumenstrom durch das Gitter</span></div></div>
+    <div class="grid3" style="margin-top:12px"><div class="field"><label>Bruttofläche [m²]</label><input type="text" id="a_brutto" readonly value="—"><span class="field-hint">Gesamtfläche des Gitters</span></div><div class="field"><label>Nettofläche [m²]</label><input type="text" id="a_ald" readonly value="—"><span class="field-hint">Effektive Durchströmungsfläche</span></div><div class="field"><label>Volumenstrom [m³/h]</label><input type="number" id="q_ald" value="2000" oninput="calcNettoALD()"><span class="field-hint">Zuluft-Volumenstrom durch das Gitter</span></div></div>
     <div id="ald_v_preview" style="display:none;margin-top:10px"></div>
   </div>
   <button class="btn-primary" onclick="calcAussen()"><i class="ti ti-list-check"></i> Kriterien prüfen</button>
@@ -321,35 +321,35 @@ footer{flex-direction:column;align-items:flex-start;gap:.5rem;padding:1rem}
   <div id="vs_tab_manuell">
     <div class="form-section"><div class="form-section-title">Raumdaten</div>
       <div class="grid3">
-        <div class="field"><label>A<sub>NFA</sub> [m²]</label><input type="number" id="vs_anfa" value="50" min="1"><span class="field-hint">Nettogrundfläche des Raums</span></div>
+        <div class="field"><label>Nettogrundfläche A<sub>NFA</sub> [m²]</label><input type="number" id="vs_anfa" value="50" min="1"><span class="field-hint">Nettogrundfläche des Raums</span></div>
         <div class="field"><label>Raumhöhe [m]</label><input type="number" id="vs_hr" value="2.5" step="0.1"><span class="field-hint">Lichte Raumhöhe</span></div>
         <div class="field"><label>Anzahl Personen</label><input type="number" id="vs_np" value="5" min="0"><span class="field-hint">Maximale gleichzeitige Belegung</span></div>
       </div>
       <div class="grid3" style="margin-top:12px">
         <div class="field"><label>Standorthöhe [m ü.M.]</label><input type="number" id="vs_hoehe" value="500" step="50"><span class="field-hint">Beeinflusst Luftdichte und ρ·c<sub>p</sub></span></div>
         <div class="field"><label>IDA-Kategorie</label><select id="vs_ida"><option value="36">IDA 1 — 36 m³/h</option><option value="25" selected>IDA 2 — 25 m³/h</option><option value="15">IDA 3 — 15 m³/h</option></select><span class="field-hint">Mindestaussenluftstrom je Person</span></div>
-        <div class="field"><label>ε<sub>V</sub> — Lüftungseffektivität</label><input type="number" id="vs_ev" value="1.0" step="0.1"><span class="field-hint">Mischung=1,0 / Quelllüftung=1,2–2,0</span></div>
+        <div class="field"><label>Lüftungseffektivität ε<sub>V</sub> [–]</label><input type="number" id="vs_ev" value="1.0" step="0.1"><span class="field-hint">Mischung=1,0 / Quelllüftung=1,2–2,0</span></div>
       </div>
     </div>
     <div class="form-section"><div class="form-section-title">Thermische Lasten (optional)</div>
       <div class="grid3">
-        <div class="field"><label>Φ<sub>HC</sub> — Heiz-/Kühlleistung [W]</label><input type="number" id="vs_phc" value="0" step="100"><span class="field-hint">Wärme- oder Kühllast im Raum</span></div>
-        <div class="field"><label>θ<sub>Zuluft</sub> — Zulufttemperatur [°C]</label><input type="number" id="vs_tsup" value="18" step="0.5"><span class="field-hint">Einblastemperatur der Zuluft</span></div>
-        <div class="field"><label>θ<sub>Raumluft</sub> — Raumsolltemperatur [°C]</label><input type="number" id="vs_tida" value="24" step="0.5"><span class="field-hint">Gewünschte Raumlufttemperatur</span></div>
+        <div class="field"><label>Heiz-/Kühlleistung Φ<sub>HC</sub> [W]</label><input type="number" id="vs_phc" value="0" step="100"><span class="field-hint">Wärme- oder Kühllast im Raum</span></div>
+        <div class="field"><label>Zulufttemperatur θ<sub>Zuluft</sub> [°C]</label><input type="number" id="vs_tsup" value="18" step="0.5"><span class="field-hint">Einblastemperatur der Zuluft</span></div>
+        <div class="field"><label>Raumsolltemperatur θ<sub>Raumluft</sub> [°C]</label><input type="number" id="vs_tida" value="24" step="0.5"><span class="field-hint">Gewünschte Raumlufttemperatur</span></div>
       </div>
     </div>
     <div class="form-section"><div class="form-section-title">CO₂-Verdünnung</div>
       <div class="grid3">
         <div class="field"><label>CO₂-Abgabe je Person [l/h]</label><input type="number" id="vs_co2_g" value="20" min="5"><span class="field-hint">Typisch: 15–25 l/h (Büroarbeit ≈ 20)</span></div>
-        <div class="field"><label>C<sub>IDA</sub> max. — Raumluft [ppm]</label><input type="number" id="vs_cida" value="1200" step="50"><span class="field-hint">Max. zulässige CO₂-Konzentration im Raum</span></div>
-        <div class="field"><label>C<sub>ODA</sub> — Aussenluft [ppm]</label><input type="number" id="vs_coda" value="400" step="10"><span class="field-hint">CO₂-Gehalt der Aussenluft (≈ 400–450 ppm)</span></div>
+        <div class="field"><label>Max. CO₂-Gehalt Raumluft C<sub>IDA</sub> [ppm]</label><input type="number" id="vs_cida" value="1200" step="50"><span class="field-hint">Max. zulässige CO₂-Konzentration im Raum</span></div>
+        <div class="field"><label>CO₂-Gehalt Aussenluft C<sub>ODA</sub> [ppm]</label><input type="number" id="vs_coda" value="400" step="10"><span class="field-hint">CO₂-Gehalt der Aussenluft (≈ 400–450 ppm)</span></div>
       </div>
     </div>
     <div class="form-section"><div class="form-section-title">Feuchteabfuhr (optional)</div>
       <div class="grid3">
-        <div class="field"><label>G — Feuchteabgabe [g/h]</label><input type="number" id="vs_gh" value="0" step="10"><span class="field-hint">Feuchteabgabe von Personen und Prozessen</span></div>
-        <div class="field"><label>x<sub>Zuluft</sub> — Zuluft [g/kg]</label><input type="number" id="vs_xsup" value="5" step="0.5"><span class="field-hint">Feuchtegehalt der eingeblasenen Zuluft</span></div>
-        <div class="field"><label>x<sub>IDA</sub> max. — Raumluft [g/kg]</label><input type="number" id="vs_xida" value="11" step="0.5"><span class="field-hint">Max. zulässiger Feuchtegehalt Raumluft</span></div>
+        <div class="field"><label>Feuchteabgabe G [g/h]</label><input type="number" id="vs_gh" value="0" step="10"><span class="field-hint">Feuchteabgabe von Personen und Prozessen</span></div>
+        <div class="field"><label>Feuchtegehalt Zuluft x<sub>Zuluft</sub> [g/kg]</label><input type="number" id="vs_xsup" value="5" step="0.5"><span class="field-hint">Feuchtegehalt der eingeblasenen Zuluft</span></div>
+        <div class="field"><label>Max. Feuchtegehalt Raumluft x<sub>IDA</sub> [g/kg]</label><input type="number" id="vs_xida" value="11" step="0.5"><span class="field-hint">Max. zulässiger Feuchtegehalt Raumluft</span></div>
       </div>
     </div>
     <button class="btn-primary" onclick="calcVS()"><i class="ti ti-calculator"></i> Volumenströme berechnen</button>
@@ -375,13 +375,13 @@ footer{flex-direction:column;align-items:flex-start;gap:.5rem;padding:1rem}
                 <optgroup label="12 · Weitere Nutzungen"><option value="s12_01">12.01 Verkehrsfläche</option><option value="s12_02">12.02 Verkehrsfläche 24 h</option><option value="s12_03">12.03 Treppenhaus</option><option value="s12_04">12.04 Nebenraum</option><option value="s12_05">12.05 Küche, Teeküche</option><option value="s12_06">12.06 WC, Bad, Dusche</option><option value="s12_07">12.07 WC</option><option value="s12_08">12.08 Garderobe, Dusche</option><option value="s12_10">12.10 Wasch- und Trockenraum</option><option value="s12_12">12.12 Serverraum</option></optgroup>
               </select>
         </div>
-        <div class="field"><label>A<sub>NFA</sub> [m²]</label><input type="number" id="vs_sia_anfa" placeholder="z.B. 80" min="1" oninput="calcVSSIA2024()"><span class="field-hint">Nettogrundfläche des Raums</span></div>
+        <div class="field"><label>Nettogrundfläche A<sub>NFA</sub> [m²]</label><input type="number" id="vs_sia_anfa" placeholder="z.B. 80" min="1" oninput="calcVSSIA2024()"><span class="field-hint">Nettogrundfläche des Raums</span></div>
       </div>
     </div>
     <div id="vs_sia_params_box" style="display:none" class="nutzung-card"><div class="nutzung-card-title" id="vs_sia_params_title">Normwerte SIA 2024</div><div class="nutzung-params" id="vs_sia_params_grid"></div></div>
     <div id="vs_sia_manual_box" style="display:none" class="form-section"><div class="form-section-title">Werte anpassen (optional)</div>
       <div class="grid3">
-        <div class="field"><label>q<sub>v,spez</sub> [m³/(h·m²)]</label><input type="number" id="vs_sia_qvspez" step="0.5" oninput="calcVSSIA2024()"><span class="field-hint">Flächenbezogener Aussenluftstrom</span></div>
+        <div class="field"><label>Spez. Aussenluft-Volumenstrom q<sub>v,spez</sub> [m³/(h·m²)]</label><input type="number" id="vs_sia_qvspez" step="0.5" oninput="calcVSSIA2024()"><span class="field-hint">Flächenbezogener Aussenluftstrom</span></div>
         <div class="field"><label>Personendichte [P/m²]</label><input type="number" id="vs_sia_persdichte" step="0.01" oninput="calcVSSIA2024()"><span class="field-hint">Gleichzeitig anwesende Personen je m²</span></div>
         <div class="field"><label>Luftmenge/Person [m³/(h·P)]</label><input type="number" id="vs_sia_qvpers" step="1" oninput="calcVSSIA2024()"><span class="field-hint">Personenbezogener Aussenluftstrom</span></div>
       </div>
@@ -398,10 +398,10 @@ footer{flex-direction:column;align-items:flex-start;gap:.5rem;padding:1rem}
 
 <!-- P3: Fensterlüftung -->
 <div class="panel" id="p3"><div class="panel-wrap"><div class="panel-content">
-  <div class="panel-header"><div class="panel-title">Fensterlüftung &amp; Nachtauskühlung</div><span class="norm-ref"><i class="ti ti-file-text" style="font-size:12px"></i> SIA 382/1 Anhang I</span></div>
+  <div class="panel-header"><div class="panel-title">Fensterlüftung &amp; Nachtauskühlung</div><div class="panel-desc">Prüft, ob Fensterlüftung möglich ist: freie Öffnungsfläche, Raumtiefe sowie Luftqualität und Lärm aussen.</div><span class="norm-ref"><i class="ti ti-file-text" style="font-size:12px"></i> SIA 382/1 Anhang I</span></div>
   <div class="form-section"><div class="form-section-title">Geometrie</div>
     <div class="grid3">
-      <div class="field"><label>A<sub>NFA</sub> [m²]</label><input type="number" id="fl_anfa" value="30" min="5"><span class="field-hint">Nettogrundfläche des Raums</span></div>
+      <div class="field"><label>Nettogrundfläche A<sub>NFA</sub> [m²]</label><input type="number" id="fl_anfa" value="30" min="5"><span class="field-hint">Nettogrundfläche des Raums</span></div>
       <div class="field"><label>Raumhöhe [m]</label><input type="number" id="fl_hr" value="2.7" step="0.1"><span class="field-hint">Lichte Raumhöhe</span></div>
       <div class="field"><label>Raumtiefe [m]</label><input type="number" id="fl_dr" value="5" step="0.1"><span class="field-hint">Tiefe ab Fensterfassade</span></div>
     </div>
@@ -410,14 +410,14 @@ footer{flex-direction:column;align-items:flex-start;gap:.5rem;padding:1rem}
     <div class="grid3">
       <div class="field"><label>Freie Öffnungsfläche [m²]</label><input type="number" id="fl_af" value="2.0" step="0.1"><span class="field-hint">Gesamte freie Fläche aller Fenster geöffnet</span></div>
       <div class="field"><label>Fassadenseiten</label><select id="fl_seiten"><option value="1">Eine</option><option value="2">Zwei</option></select><span class="field-hint">Einseitig oder Querlüftung möglich</span></div>
-      <div class="field"><label>Zweck</label><select id="fl_zweck"><option value="normal">Normal (3% Mindestfläche)</option><option value="intensiv">Nachtauskühlung (5% Mindestfläche)</option></select></div>
+      <div class="field"><label>Zweck</label><select id="fl_zweck"><option value="normal">Normal (3% Mindestfläche)</option><option value="intensiv">Nachtauskühlung (5% Mindestfläche)</option></select><span class="field-hint">Bestimmt die geforderte Mindestöffnungsfläche</span></div>
     </div>
   </div>
   <div class="form-section"><div class="form-section-title">Aussenbedingungen</div>
     <div class="grid3">
-      <div class="field"><label>NO₂ [μg/m³]</label><input type="number" id="fl_no2" value="20"><span class="field-hint">Stickstoffdioxid-Belastung (Grenzwert: 45 μg/m³)</span></div>
-      <div class="field"><label>PM10 [μg/m³]</label><input type="number" id="fl_pm10" value="15"><span class="field-hint">Feinstaub-Belastung (Grenzwert: 30 μg/m³)</span></div>
-      <div class="field"><label>Lärmpegel</label><select id="fl_laerm"><option value="gering">Gering — Lüftung möglich</option><option value="mittel">Mittel — Lüftung möglich</option><option value="hoch">Zu hoch — Lüftung nicht möglich</option></select></div>
+      <div class="field"><label>Stickstoffdioxid NO₂ [μg/m³]</label><input type="number" id="fl_no2" value="20"><span class="field-hint">Stickstoffdioxid-Belastung (Grenzwert: 45 μg/m³)</span></div>
+      <div class="field"><label>Feinstaub PM10 [μg/m³]</label><input type="number" id="fl_pm10" value="15"><span class="field-hint">Feinstaub-Belastung (Grenzwert: 30 μg/m³)</span></div>
+      <div class="field"><label>Lärmpegel</label><select id="fl_laerm"><option value="gering">Gering — Lüftung möglich</option><option value="mittel">Mittel — Lüftung möglich</option><option value="hoch">Zu hoch — Lüftung nicht möglich</option></select><span class="field-hint">Lärmbelastung aussen bei geöffnetem Fenster</span></div>
     </div>
   </div>
   <button class="btn-primary" onclick="calcFL()"><i class="ti ti-list-check"></i> Prüfen</button>
@@ -430,27 +430,27 @@ footer{flex-direction:column;align-items:flex-start;gap:.5rem;padding:1rem}
 
 <!-- P4: Elektrizitätsbedarf -->
 <div class="panel" id="p4"><div class="panel-wrap"><div class="panel-content">
-  <div class="panel-header"><div class="panel-title">Jährlicher Elektrizitätsbedarf</div><span class="norm-ref"><i class="ti ti-file-text" style="font-size:12px"></i> SIA 382/1 Anh. G</span></div>
+  <div class="panel-header"><div class="panel-title">Elektrizitätsbedarf pro Jahr</div><div class="panel-desc">Elektrizitätsbedarf der Ventilatoren pro Jahr, wahlweise über Volllaststunden oder Steuer-/Regelfaktor.</div><span class="norm-ref"><i class="ti ti-file-text" style="font-size:12px"></i> SIA 382/1 Anh. G</span></div>
   <div class="form-section"><div class="form-section-title">Methode</div>
     <div class="tab-row"><button class="tab-btn active" onclick="switchEVTab('m1',this)">Volllaststunden</button><button class="tab-btn" onclick="switchEVTab('m2',this)">Steuer-/Regelfaktor</button></div>
   </div>
   <div class="form-section"><div class="form-section-title">Anlagedaten</div>
     <div class="grid3">
-      <div class="field"><label>q<sub>v,a</sub> — Anlagen-Volumenstrom [m³/h]</label><input type="number" id="ev_qv" value="5800"><span class="field-hint">Nennvolumenstrom der Lüftungsanlage</span></div>
-      <div class="field"><label>P<sub>SFP,d</sub> — Spez. Ventilatordruck [W/(m³/h)]</label><input type="number" id="ev_psfp" value="0.55" step="0.01"><span class="field-hint">Specific Fan Power bei Auslegungspunkt</span></div>
-      <div class="field"><label>Δp<sub>sys</sub> — Druckabfall System [Pa]</label><input type="number" id="ev_dp" value="0" step="50"><span class="field-hint">Gesamtdruckabfall (alternativ zu SFP)</span></div>
+      <div class="field"><label>Anlagen-Volumenstrom q<sub>v,a</sub> [m³/h]</label><input type="number" id="ev_qv" value="5800"><span class="field-hint">Nennvolumenstrom der Lüftungsanlage</span></div>
+      <div class="field"><label>Spez. Ventilatordruck P<sub>SFP,d</sub> [W/(m³/h)]</label><input type="number" id="ev_psfp" value="0.55" step="0.01"><span class="field-hint">Specific Fan Power bei Auslegungspunkt</span></div>
+      <div class="field"><label>Druckabfall System Δp<sub>sys</sub> [Pa]</label><input type="number" id="ev_dp" value="0" step="50"><span class="field-hint">Gesamtdruckabfall (alternativ zu SFP)</span></div>
     </div>
   </div>
   <div class="tab-content active" id="ev_m1"><div class="form-section"><div class="form-section-title">Volllaststunden-Methode</div>
     <div class="grid2">
-      <div class="field"><label>t<sub>V,Fld,el</sub> — Elektro-Volllaststunden [h/a]</label><input type="number" id="ev_tvfld" value="2740"><span class="field-hint">Jährliche Betriebsstunden mit Nennleistung</span></div>
-      <div class="field"><label>η<sub>tot</sub> — Gesamtwirkungsgrad [%]</label><input type="number" id="ev_eta" value="55"><span class="field-hint">Wirkungsgrad Motor + Ventilator (bei Δp-Eingabe)</span></div>
+      <div class="field"><label>Elektro-Volllaststunden t<sub>V,Fld,el</sub> [h/a]</label><input type="number" id="ev_tvfld" value="2740"><span class="field-hint">Jährliche Betriebsstunden mit Nennleistung</span></div>
+      <div class="field"><label>Gesamtwirkungsgrad η<sub>tot</sub> [%]</label><input type="number" id="ev_eta" value="55"><span class="field-hint">Wirkungsgrad Motor + Ventilator (bei Δp-Eingabe)</span></div>
     </div>
   </div></div>
   <div class="tab-content" id="ev_m2"><div class="form-section"><div class="form-section-title">Steuer-/Regelfaktor-Methode</div>
     <div class="grid2">
-      <div class="field"><label>t<sub>V,op</sub> — Betriebsstunden [h/a]</label><input type="number" id="ev_top" value="3290"><span class="field-hint">Jährliche Laufzeit der Anlage</span></div>
-      <div class="field"><label>f<sub>flow,ctrl</sub> — Regelungsfaktor</label><select id="ev_f"><option value="1.00">1,00 — Dauerbetrieb (keine Regelung)</option><option value="0.82" selected>0,82 — 2-stufig</option><option value="0.72">0,72 — Stufenlos (VAV)</option></select><span class="field-hint">Energiereduktion durch Drehzahlregelung</span></div>
+      <div class="field"><label>Betriebsstunden t<sub>V,op</sub> [h/a]</label><input type="number" id="ev_top" value="3290"><span class="field-hint">Jährliche Laufzeit der Anlage</span></div>
+      <div class="field"><label>Regelungsfaktor f<sub>flow,ctrl</sub> [–]</label><select id="ev_f"><option value="1.00">1,00 — Dauerbetrieb (keine Regelung)</option><option value="0.82" selected>0,82 — 2-stufig</option><option value="0.72">0,72 — Stufenlos (VAV)</option></select><span class="field-hint">Energiereduktion durch Drehzahlregelung</span></div>
     </div>
   </div></div>
   <button class="btn-primary" onclick="calcEV()"><i class="ti ti-calculator"></i> Berechnen</button>
@@ -469,26 +469,26 @@ footer{flex-direction:column;align-items:flex-start;gap:.5rem;padding:1rem}
       <div class="grid3">
         <div class="field"><label>Volumenstrom q<sub>v</sub> [m³/h]</label><input type="number" id="le_qv" value="11000" min="100" step="100"><span class="field-hint">Zuluft-Fördervolumenstrom der Anlage</span></div>
         <div class="field"><label>Luftdichte ρ [kg/m³]</label><input type="number" id="le_rho" value="1.2" step="0.01"><span class="field-hint">Standard: 1,2 kg/m³ (höhenabhängig)</span></div>
-        <div class="field"><label>c<sub>p</sub> Luft [J/(kg·K)]</label><input type="number" id="le_cp" value="1005" step="5"><span class="field-hint">Spez. Wärmekapazität Luft (Standard: 1005)</span></div>
+        <div class="field"><label>Wärmekapazität Luft c<sub>p</sub> [J/(kg·K)]</label><input type="number" id="le_cp" value="1005" step="5"><span class="field-hint">Spez. Wärmekapazität Luft (Standard: 1005)</span></div>
       </div>
     </div>
     <div class="section-divider"><div class="section-divider-line"></div><span class="section-divider-label heat"><i class="ti ti-flame" style="font-size:11px;margin-right:4px"></i>Winterbetrieb — Heizen</span><div class="section-divider-line"></div></div>
     <div class="form-section"><div class="form-section-title">Temperaturen Winter</div>
       <div class="grid4">
-        <div class="field"><label>T<sub>AUL</sub> — Aussenluft [°C]</label><input type="number" id="le_taul" value="-13" step="0.5" oninput="updateTwrg()"><span class="field-hint">Aussenlufttemperatur Auslegung Winter</span></div>
-        <div class="field"><label>T<sub>ABL</sub> — Abluft [°C]</label><input type="number" id="le_tabl" value="22" step="0.5" oninput="updateTwrg()"><span class="field-hint">Ablufttemperatur (≈ Raumtemperatur)</span></div>
+        <div class="field"><label>Aussenlufttemperatur T<sub>AUL</sub> [°C]</label><input type="number" id="le_taul" value="-13" step="0.5" oninput="updateTwrg()"><span class="field-hint">Aussenlufttemperatur Auslegung Winter</span></div>
+        <div class="field"><label>Ablufttemperatur T<sub>ABL</sub> [°C]</label><input type="number" id="le_tabl" value="22" step="0.5" oninput="updateTwrg()"><span class="field-hint">Ablufttemperatur (≈ Raumtemperatur)</span></div>
         <div class="field"><label>Rückwärmzahl WRG [%]</label><input type="number" id="le_rwz_w" value="74" min="0" max="100" step="1" oninput="updateTwrg()"><span class="field-hint">Wärmerückgewinnungsgrad (typisch 70–85 %)</span></div>
-        <div class="field"><label>T<sub>Soll</sub> — Zuluft Heizen [°C]</label><input type="number" id="le_tsoll" value="20" step="0.5"><span class="field-hint">Gewünschte Zulufttemperatur nach Heizregister</span></div>
+        <div class="field"><label>Zulufttemperatur Heizen T<sub>Soll</sub> [°C]</label><input type="number" id="le_tsoll" value="20" step="0.5"><span class="field-hint">Gewünschte Zulufttemperatur nach Heizregister</span></div>
       </div>
       <div class="grid4" style="margin-top:8px"><div class="field"><label>T nach WRG (berechnet) [°C]</label><input type="text" id="le_twrg" readonly style="background:var(--nf-accent-light);color:var(--nf-accent);font-weight:600;border-color:var(--nf-accent)"><span class="field-hint">Zulufttemperatur nach Wärmerückgewinnung</span></div><div class="field"></div><div class="field"></div><div class="field"></div></div>
     </div>
     <div class="section-divider"><div class="section-divider-line"></div><span class="section-divider-label cool"><i class="ti ti-snowflake" style="font-size:11px;margin-right:4px"></i>Sommerbetrieb — Kühlen</span><div class="section-divider-line"></div></div>
     <div class="form-section"><div class="form-section-title">Temperaturen Sommer</div>
       <div class="grid4">
-        <div class="field"><label>T<sub>AUL,S</sub> — Aussenluft [°C]</label><input type="number" id="le_taul_s" value="32" step="0.5" oninput="updateTwrgS()"><span class="field-hint">Aussenlufttemperatur Auslegung Sommer</span></div>
-        <div class="field"><label>T<sub>ABL,S</sub> — Abluft [°C]</label><input type="number" id="le_tabl_s" value="26" step="0.5" oninput="updateTwrgS()"><span class="field-hint">Ablufttemperatur im Sommerbetrieb</span></div>
+        <div class="field"><label>Aussenlufttemperatur Sommer T<sub>AUL,S</sub> [°C]</label><input type="number" id="le_taul_s" value="32" step="0.5" oninput="updateTwrgS()"><span class="field-hint">Aussenlufttemperatur Auslegung Sommer</span></div>
+        <div class="field"><label>Ablufttemperatur Sommer T<sub>ABL,S</sub> [°C]</label><input type="number" id="le_tabl_s" value="26" step="0.5" oninput="updateTwrgS()"><span class="field-hint">Ablufttemperatur im Sommerbetrieb</span></div>
         <div class="field"><label>Rückwärmzahl WRG Sommer [%]</label><input type="number" id="le_rwz_s" value="74" min="0" max="100" step="1" oninput="updateTwrgS()"><span class="field-hint">0 % = kein WRG / Freecooling aktiv</span></div>
-        <div class="field"><label>T<sub>Soll</sub> — Zuluft Kühlen [°C]</label><input type="number" id="le_tsoll_s" value="16" step="0.5"><span class="field-hint">Gewünschte Zulufttemperatur nach Kühlregister</span></div>
+        <div class="field"><label>Zulufttemperatur Kühlen T<sub>Soll</sub> [°C]</label><input type="number" id="le_tsoll_s" value="16" step="0.5"><span class="field-hint">Gewünschte Zulufttemperatur nach Kühlregister</span></div>
       </div>
       <div class="grid4" style="margin-top:8px"><div class="field"><label>T nach WRG/Freecooling (berechnet) [°C]</label><input type="text" id="le_twrg_s" readonly style="background:#f0f9ff;color:#0369a1;font-weight:600;border-color:#0369a1"><span class="field-hint">Zulufttemperatur nach Wärmerückgewinnung Sommer</span></div><div class="field"></div><div class="field"></div><div class="field"></div></div>
     </div>
@@ -506,22 +506,22 @@ footer{flex-direction:column;align-items:flex-start;gap:.5rem;padding:1rem}
     <div class="form-section"><div class="form-section-title">WRG-Kategorie &amp; Volumenstrom</div>
       <div class="grid2">
         <div class="field"><label>WRG-Kategorie</label><select id="hrc_kat"><option value="HRC1a">HRC1a — Platten ohne Feuchte</option><option value="HRC1x">HRC1x — Platten mit Feuchte</option><option value="HRC2a">HRC2a — Kreislaufverbund</option><option value="HRC2b">HRC2b — Wärmerohr</option><option value="HRC3a" selected>HRC3a — Rotation ohne Feuchte</option><option value="HRC3x">HRC3x — Rotation mit Feuchte</option></select><span class="field-hint">Bestimmt Grenz- und Zielwerte nach Tab. 40</span></div>
-        <div class="field"><label>q<sub>v,a</sub> — Anlagen-Volumenstrom [m³/h]</label><input type="number" id="hrc_qv" value="11000"><span class="field-hint">Nennvolumenstrom der Lüftungsanlage</span></div>
+        <div class="field"><label>Anlagen-Volumenstrom q<sub>v,a</sub> [m³/h]</label><input type="number" id="hrc_qv" value="11000"><span class="field-hint">Nennvolumenstrom der Lüftungsanlage</span></div>
       </div>
     </div>
     <div class="form-section"><div class="form-section-title">Temperaturen</div>
       <div class="grid4">
-        <div class="field"><label>θ<sub>11</sub> — Abluft Eintritt [°C]</label><input type="number" id="hrc_t11" value="22" step="0.5"><span class="field-hint">Ablufttemperatur eintretend in WRG</span></div>
-        <div class="field"><label>θ<sub>21</sub> — Aussenluft [°C]</label><input type="number" id="hrc_t21" value="-13" step="0.5"><span class="field-hint">Aussenlufttemperatur eintretend in WRG</span></div>
-        <div class="field"><label>θ<sub>22</sub> — Zuluft Austritt [°C]</label><input type="number" id="hrc_t22" value="13" step="0.5"><span class="field-hint">Zulufttemperatur austretend aus WRG</span></div>
-        <div class="field"><label>Δp<sub>hrs</sub> — Druckabfall WRG [Pa]</label><input type="number" id="hrc_dp" value="200"><span class="field-hint">Druckverlust durch den Wärmetauscher</span></div>
+        <div class="field"><label>Ablufttemperatur Eintritt θ<sub>11</sub> [°C]</label><input type="number" id="hrc_t11" value="22" step="0.5"><span class="field-hint">Ablufttemperatur eintretend in WRG</span></div>
+        <div class="field"><label>Aussenlufttemperatur θ<sub>21</sub> [°C]</label><input type="number" id="hrc_t21" value="-13" step="0.5"><span class="field-hint">Aussenlufttemperatur eintretend in WRG</span></div>
+        <div class="field"><label>Zulufttemperatur Austritt θ<sub>22</sub> [°C]</label><input type="number" id="hrc_t22" value="13" step="0.5"><span class="field-hint">Zulufttemperatur austretend aus WRG</span></div>
+        <div class="field"><label>Druckabfall WRG Δp<sub>hrs</sub> [Pa]</label><input type="number" id="hrc_dp" value="200"><span class="field-hint">Druckverlust durch den Wärmetauscher</span></div>
       </div>
     </div>
     <div class="form-section"><div class="form-section-title">Feuchtegehalte (nur HRC1x/3x)</div>
       <div class="grid3">
-        <div class="field"><label>x<sub>11</sub> — Abluft [g/kg]</label><input type="number" id="hrc_x11" value="8" step="0.1"><span class="field-hint">Feuchtegehalt Abluft eintretend</span></div>
-        <div class="field"><label>x<sub>21</sub> — Aussenluft [g/kg]</label><input type="number" id="hrc_x21" value="2" step="0.1"><span class="field-hint">Feuchtegehalt Aussenluft eintretend</span></div>
-        <div class="field"><label>x<sub>22</sub> — Zuluft [g/kg]</label><input type="number" id="hrc_x22" value="5" step="0.1"><span class="field-hint">Feuchtegehalt Zuluft austretend</span></div>
+        <div class="field"><label>Feuchtegehalt Abluft x<sub>11</sub> [g/kg]</label><input type="number" id="hrc_x11" value="8" step="0.1"><span class="field-hint">Feuchtegehalt Abluft eintretend</span></div>
+        <div class="field"><label>Feuchtegehalt Aussenluft x<sub>21</sub> [g/kg]</label><input type="number" id="hrc_x21" value="2" step="0.1"><span class="field-hint">Feuchtegehalt Aussenluft eintretend</span></div>
+        <div class="field"><label>Feuchtegehalt Zuluft x<sub>22</sub> [g/kg]</label><input type="number" id="hrc_x22" value="5" step="0.1"><span class="field-hint">Feuchtegehalt Zuluft austretend</span></div>
       </div>
     </div>
     <button class="btn-primary" onclick="calcHRC()"><i class="ti ti-list-check"></i> WRG-Effizienz prüfen</button>
@@ -536,15 +536,15 @@ footer{flex-direction:column;align-items:flex-start;gap:.5rem;padding:1rem}
 
 <!-- P6: Wärmedämmung -->
 <div class="panel" id="p6"><div class="panel-wrap"><div class="panel-content">
-  <div class="panel-header"><div class="panel-title">Wärmedämmung Luftleitungen</div><span class="norm-ref"><i class="ti ti-file-text" style="font-size:12px"></i> SIA 382/1 § 5.14</span></div>
+  <div class="panel-header"><div class="panel-title">Wärmedämmung Luftleitungen</div><div class="panel-desc">Mindestdämmdicke von Luftleitungen nach Luftart, Lage und Temperaturdifferenz sowie der verbleibende Wärmestrom.</div><span class="norm-ref"><i class="ti ti-file-text" style="font-size:12px"></i> SIA 382/1 § 5.14</span></div>
   <div class="form-section"><div class="form-section-title">Leitungseigenschaften</div>
     <div class="grid2">
       <div class="field"><label>Luftart</label><select id="wd_art"><option value="oda">ODA/EHA — Aussenluft / Fortluft</option><option value="sup" selected>SUP/ETA — Zuluft / Abluft</option></select><span class="field-hint">Bestimmt die Mindestdämmdicke nach Tab. 53</span></div>
-      <div class="field"><label>Lage der Luftleitung</label><select id="wd_lage"><option value="innen" selected>Innerhalb der Gebäudehülle</option><option value="geschlossen">Geschlossen ausserhalb (Technikraum)</option><option value="frei">Im Freien</option></select></div>
+      <div class="field"><label>Lage der Luftleitung</label><select id="wd_lage"><option value="innen" selected>Innerhalb der Gebäudehülle</option><option value="geschlossen">Geschlossen ausserhalb (Technikraum)</option><option value="frei">Im Freien</option></select><span class="field-hint">Bestimmt zusammen mit der Luftart die Mindestdämmdicke</span></div>
     </div>
     <div class="grid3" style="margin-top:12px">
-      <div class="field"><label>ΔT — Temperaturdifferenz [K]</label><input type="number" id="wd_dt" value="10"><span class="field-hint">Differenz Lufttemperatur zur Umgebung</span></div>
-      <div class="field"><label>λ — Wärmeleitfähigkeit [W/(m·K)]</label><input type="number" id="wd_lambda" value="0.04" step="0.005"><span class="field-hint">Wärmeleitfähigkeit des Dämmmaterials</span></div>
+      <div class="field"><label>Temperaturdifferenz ΔT [K]</label><input type="number" id="wd_dt" value="10"><span class="field-hint">Differenz Lufttemperatur zur Umgebung</span></div>
+      <div class="field"><label>Wärmeleitfähigkeit λ [W/(m·K)]</label><input type="number" id="wd_lambda" value="0.04" step="0.005"><span class="field-hint">Wärmeleitfähigkeit des Dämmmaterials</span></div>
       <div class="field"><label>Vorerwärmung ODA</label><select id="wd_preh"><option value="0" selected>Nein — ohne Vorerwärmung</option><option value="1">Ja — mit Vorerwärmung</option></select><span class="field-hint">Reduziert Mindestdämmdicke bei ODA</span></div>
     </div>
   </div>
@@ -659,7 +659,7 @@ footer{flex-direction:column;align-items:flex-start;gap:.5rem;padding:1rem}
 <!-- P8: h,x-Diagramm Rechner -->
 <div class="panel" id="p8"><div class="panel-wrap"><div class="panel-content">
   <div class="panel-header">
-    <div class="panel-title">h,x-Diagramm Rechner</div>
+    <div class="panel-title">h,x-Diagramm-Rechner</div>
     <div class="panel-desc">Startzustand definieren und bis zu 4 Luftbehandlungsschritte simulieren. Alle Zustandspunkte werden im Mollier h,x-Diagramm dargestellt und berechnet.</div>
     <span class="norm-ref"><i class="ti ti-file-text" style="font-size:12px"></i> SIA 382/1 Anh. D</span>
     <span class="norm-ref-2024"><i class="ti ti-chart-area-line" style="font-size:12px"></i> Mollier h,x-Diagramm</span>
@@ -706,52 +706,52 @@ footer{flex-direction:column;align-items:flex-start;gap:.5rem;padding:1rem}
     <div style="background:var(--nf-white);border:1px solid var(--nf-gray-200);border-radius:var(--radius-lg);padding:1rem;margin-bottom:.625rem;border-left:3px solid #e05a1e">
       <div style="font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#e05a1e;margin-bottom:.75rem">Schritt 1 → Z1</div>
       <div class="grid3">
-        <div class="field"><label>Prozessart</label><select id="hx_pt1" onchange="hxUpdateProcess(1);calcHX()"><option value="none">— kein Schritt —</option><option value="heat">Heizen</option><option value="cool">Kühlen</option><option value="humidSteam">Befeuchten (Dampf / isotherm)</option><option value="humidAdiab">Befeuchten (adiabat / Verdunstung)</option><option value="dehumid">Entfeuchten (Kühlkondensation)</option><option value="mix">Mischen</option></select></div>
-        <div class="field" id="hx_prow1" style="display:none"><label>Zielgrösse</label><select id="hx_pmode1" onchange="hxUpdateValLabel(1);calcHX()"></select></div>
-        <div class="field"><label id="hx_pvlbl1">Zielwert</label><input type="number" id="hx_pval1" value="20" step="0.5" oninput="calcHX()"></div>
+        <div class="field"><label>Prozessart</label><select id="hx_pt1" onchange="hxUpdateProcess(1);calcHX()"><option value="none">— kein Schritt —</option><option value="heat">Heizen</option><option value="cool">Kühlen</option><option value="humidSteam">Befeuchten (Dampf / isotherm)</option><option value="humidAdiab">Befeuchten (adiabat / Verdunstung)</option><option value="dehumid">Entfeuchten (Kühlkondensation)</option><option value="mix">Mischen</option></select><span class="field-hint">Art der Luftbehandlung in diesem Schritt</span></div>
+        <div class="field" id="hx_prow1" style="display:none"><label>Zielgrösse</label><select id="hx_pmode1" onchange="hxUpdateValLabel(1);calcHX()"></select><span class="field-hint">Grösse, die nach dem Schritt erreicht wird</span></div>
+        <div class="field"><label id="hx_pvlbl1">Zielwert</label><input type="number" id="hx_pval1" value="20" step="0.5" oninput="calcHX()"><span class="field-hint">Wert der Zielgrösse nach dem Schritt</span></div>
       </div>
       <div id="hx_mix1" style="display:none;margin-top:.75rem" class="grid3">
-        <div class="field"><label>θ Zumischluft [°C]</label><input type="number" id="hx_mxt1" value="20" step="0.5" oninput="calcHX()"></div>
-        <div class="field"><label>φ Zumischluft [%]</label><input type="number" id="hx_mxv1" value="50" step="1" oninput="calcHX()"></div>
+        <div class="field"><label>Temperatur Zumischluft θ [°C]</label><input type="number" id="hx_mxt1" value="20" step="0.5" oninput="calcHX()"></div>
+        <div class="field"><label>Relative Feuchte Zumischluft φ [%]</label><input type="number" id="hx_mxv1" value="50" step="1" oninput="calcHX()"></div>
         <div class="field"><label>Anteil Hauptluft [%]</label><input type="number" id="hx_mxr1" value="50" step="1" oninput="calcHX()"><span class="field-hint">Rest = Zumischluft</span></div>
       </div>
     </div>
     <div style="background:var(--nf-white);border:1px solid var(--nf-gray-200);border-radius:var(--radius-lg);padding:1rem;margin-bottom:.625rem;border-left:3px solid #1a5c30">
       <div style="font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#1a5c30;margin-bottom:.75rem">Schritt 2 → Z2</div>
       <div class="grid3">
-        <div class="field"><label>Prozessart</label><select id="hx_pt2" onchange="hxUpdateProcess(2);calcHX()"><option value="none">— kein Schritt —</option><option value="heat">Heizen</option><option value="cool">Kühlen</option><option value="humidSteam">Befeuchten (Dampf / isotherm)</option><option value="humidAdiab">Befeuchten (adiabat / Verdunstung)</option><option value="dehumid">Entfeuchten (Kühlkondensation)</option><option value="mix">Mischen</option></select></div>
-        <div class="field" id="hx_prow2" style="display:none"><label>Zielgrösse</label><select id="hx_pmode2" onchange="hxUpdateValLabel(2);calcHX()"></select></div>
-        <div class="field"><label id="hx_pvlbl2">Zielwert</label><input type="number" id="hx_pval2" value="20" step="0.5" oninput="calcHX()"></div>
+        <div class="field"><label>Prozessart</label><select id="hx_pt2" onchange="hxUpdateProcess(2);calcHX()"><option value="none">— kein Schritt —</option><option value="heat">Heizen</option><option value="cool">Kühlen</option><option value="humidSteam">Befeuchten (Dampf / isotherm)</option><option value="humidAdiab">Befeuchten (adiabat / Verdunstung)</option><option value="dehumid">Entfeuchten (Kühlkondensation)</option><option value="mix">Mischen</option></select><span class="field-hint">Art der Luftbehandlung in diesem Schritt</span></div>
+        <div class="field" id="hx_prow2" style="display:none"><label>Zielgrösse</label><select id="hx_pmode2" onchange="hxUpdateValLabel(2);calcHX()"></select><span class="field-hint">Grösse, die nach dem Schritt erreicht wird</span></div>
+        <div class="field"><label id="hx_pvlbl2">Zielwert</label><input type="number" id="hx_pval2" value="20" step="0.5" oninput="calcHX()"><span class="field-hint">Wert der Zielgrösse nach dem Schritt</span></div>
       </div>
       <div id="hx_mix2" style="display:none;margin-top:.75rem" class="grid3">
-        <div class="field"><label>θ Zumischluft [°C]</label><input type="number" id="hx_mxt2" value="20" step="0.5" oninput="calcHX()"></div>
-        <div class="field"><label>φ Zumischluft [%]</label><input type="number" id="hx_mxv2" value="50" step="1" oninput="calcHX()"></div>
+        <div class="field"><label>Temperatur Zumischluft θ [°C]</label><input type="number" id="hx_mxt2" value="20" step="0.5" oninput="calcHX()"></div>
+        <div class="field"><label>Relative Feuchte Zumischluft φ [%]</label><input type="number" id="hx_mxv2" value="50" step="1" oninput="calcHX()"></div>
         <div class="field"><label>Anteil Hauptluft [%]</label><input type="number" id="hx_mxr2" value="50" step="1" oninput="calcHX()"><span class="field-hint">Rest = Zumischluft</span></div>
       </div>
     </div>
     <div style="background:var(--nf-white);border:1px solid var(--nf-gray-200);border-radius:var(--radius-lg);padding:1rem;margin-bottom:.625rem;border-left:3px solid #8c1c1c">
       <div style="font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#8c1c1c;margin-bottom:.75rem">Schritt 3 → Z3</div>
       <div class="grid3">
-        <div class="field"><label>Prozessart</label><select id="hx_pt3" onchange="hxUpdateProcess(3);calcHX()"><option value="none">— kein Schritt —</option><option value="heat">Heizen</option><option value="cool">Kühlen</option><option value="humidSteam">Befeuchten (Dampf / isotherm)</option><option value="humidAdiab">Befeuchten (adiabat / Verdunstung)</option><option value="dehumid">Entfeuchten (Kühlkondensation)</option><option value="mix">Mischen</option></select></div>
-        <div class="field" id="hx_prow3" style="display:none"><label>Zielgrösse</label><select id="hx_pmode3" onchange="hxUpdateValLabel(3);calcHX()"></select></div>
-        <div class="field"><label id="hx_pvlbl3">Zielwert</label><input type="number" id="hx_pval3" value="20" step="0.5" oninput="calcHX()"></div>
+        <div class="field"><label>Prozessart</label><select id="hx_pt3" onchange="hxUpdateProcess(3);calcHX()"><option value="none">— kein Schritt —</option><option value="heat">Heizen</option><option value="cool">Kühlen</option><option value="humidSteam">Befeuchten (Dampf / isotherm)</option><option value="humidAdiab">Befeuchten (adiabat / Verdunstung)</option><option value="dehumid">Entfeuchten (Kühlkondensation)</option><option value="mix">Mischen</option></select><span class="field-hint">Art der Luftbehandlung in diesem Schritt</span></div>
+        <div class="field" id="hx_prow3" style="display:none"><label>Zielgrösse</label><select id="hx_pmode3" onchange="hxUpdateValLabel(3);calcHX()"></select><span class="field-hint">Grösse, die nach dem Schritt erreicht wird</span></div>
+        <div class="field"><label id="hx_pvlbl3">Zielwert</label><input type="number" id="hx_pval3" value="20" step="0.5" oninput="calcHX()"><span class="field-hint">Wert der Zielgrösse nach dem Schritt</span></div>
       </div>
       <div id="hx_mix3" style="display:none;margin-top:.75rem" class="grid3">
-        <div class="field"><label>θ Zumischluft [°C]</label><input type="number" id="hx_mxt3" value="20" step="0.5" oninput="calcHX()"></div>
-        <div class="field"><label>φ Zumischluft [%]</label><input type="number" id="hx_mxv3" value="50" step="1" oninput="calcHX()"></div>
+        <div class="field"><label>Temperatur Zumischluft θ [°C]</label><input type="number" id="hx_mxt3" value="20" step="0.5" oninput="calcHX()"></div>
+        <div class="field"><label>Relative Feuchte Zumischluft φ [%]</label><input type="number" id="hx_mxv3" value="50" step="1" oninput="calcHX()"></div>
         <div class="field"><label>Anteil Hauptluft [%]</label><input type="number" id="hx_mxr3" value="50" step="1" oninput="calcHX()"><span class="field-hint">Rest = Zumischluft</span></div>
       </div>
     </div>
     <div style="background:var(--nf-white);border:1px solid var(--nf-gray-200);border-radius:var(--radius-lg);padding:1rem;border-left:3px solid #5c1a8c">
       <div style="font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#5c1a8c;margin-bottom:.75rem">Schritt 4 → Z4</div>
       <div class="grid3">
-        <div class="field"><label>Prozessart</label><select id="hx_pt4" onchange="hxUpdateProcess(4);calcHX()"><option value="none">— kein Schritt —</option><option value="heat">Heizen</option><option value="cool">Kühlen</option><option value="humidSteam">Befeuchten (Dampf / isotherm)</option><option value="humidAdiab">Befeuchten (adiabat / Verdunstung)</option><option value="dehumid">Entfeuchten (Kühlkondensation)</option><option value="mix">Mischen</option></select></div>
-        <div class="field" id="hx_prow4" style="display:none"><label>Zielgrösse</label><select id="hx_pmode4" onchange="hxUpdateValLabel(4);calcHX()"></select></div>
-        <div class="field"><label id="hx_pvlbl4">Zielwert</label><input type="number" id="hx_pval4" value="20" step="0.5" oninput="calcHX()"></div>
+        <div class="field"><label>Prozessart</label><select id="hx_pt4" onchange="hxUpdateProcess(4);calcHX()"><option value="none">— kein Schritt —</option><option value="heat">Heizen</option><option value="cool">Kühlen</option><option value="humidSteam">Befeuchten (Dampf / isotherm)</option><option value="humidAdiab">Befeuchten (adiabat / Verdunstung)</option><option value="dehumid">Entfeuchten (Kühlkondensation)</option><option value="mix">Mischen</option></select><span class="field-hint">Art der Luftbehandlung in diesem Schritt</span></div>
+        <div class="field" id="hx_prow4" style="display:none"><label>Zielgrösse</label><select id="hx_pmode4" onchange="hxUpdateValLabel(4);calcHX()"></select><span class="field-hint">Grösse, die nach dem Schritt erreicht wird</span></div>
+        <div class="field"><label id="hx_pvlbl4">Zielwert</label><input type="number" id="hx_pval4" value="20" step="0.5" oninput="calcHX()"><span class="field-hint">Wert der Zielgrösse nach dem Schritt</span></div>
       </div>
       <div id="hx_mix4" style="display:none;margin-top:.75rem" class="grid3">
-        <div class="field"><label>θ Zumischluft [°C]</label><input type="number" id="hx_mxt4" value="20" step="0.5" oninput="calcHX()"></div>
-        <div class="field"><label>φ Zumischluft [%]</label><input type="number" id="hx_mxv4" value="50" step="1" oninput="calcHX()"></div>
+        <div class="field"><label>Temperatur Zumischluft θ [°C]</label><input type="number" id="hx_mxt4" value="20" step="0.5" oninput="calcHX()"></div>
+        <div class="field"><label>Relative Feuchte Zumischluft φ [%]</label><input type="number" id="hx_mxv4" value="50" step="1" oninput="calcHX()"></div>
         <div class="field"><label>Anteil Hauptluft [%]</label><input type="number" id="hx_mxr4" value="50" step="1" oninput="calcHX()"><span class="field-hint">Rest = Zumischluft</span></div>
       </div>
     </div>
@@ -784,15 +784,15 @@ footer{flex-direction:column;align-items:flex-start;gap:.5rem;padding:1rem}
 
 <!-- P9: Luftdichte -->
 <div class="panel" id="p9"><div class="panel-wrap"><div class="panel-content">
-  <div class="panel-header"><div class="panel-title">Luftdichte &amp; Luftdruck</div><span class="norm-ref"><i class="ti ti-file-text" style="font-size:12px"></i> SIA 382/1 § 1.12</span></div>
+  <div class="panel-header"><div class="panel-title">Luftdichte und Luftdruck</div><div class="panel-desc">Luftdruck aus der Standorthöhe, Dichte trockener und feuchter Luft sowie der auf Standardbedingungen umgerechnete Volumenstrom.</div><span class="norm-ref"><i class="ti ti-file-text" style="font-size:12px"></i> SIA 382/1 § 1.12</span></div>
   <div class="form-section"><div class="form-section-title">Eingangsdaten</div>
     <div class="grid3">
       <div class="field"><label>Standorthöhe [m ü.M.]</label><input type="number" id="ld_h" value="500" step="50"><span class="field-hint">Höhe über Meer des Standorts</span></div>
-      <div class="field"><label>θ — Lufttemperatur [°C]</label><input type="number" id="ld_t" value="20" step="0.5"><span class="field-hint">Temperatur der feuchten Luft</span></div>
-      <div class="field"><label>φ — Relative Feuchte [%]</label><input type="number" id="ld_rh" value="50"><span class="field-hint">Relative Luftfeuchtigkeit</span></div>
+      <div class="field"><label>Lufttemperatur θ [°C]</label><input type="number" id="ld_t" value="20" step="0.5"><span class="field-hint">Temperatur der feuchten Luft</span></div>
+      <div class="field"><label>Relative Feuchte φ [%]</label><input type="number" id="ld_rh" value="50"><span class="field-hint">Relative Luftfeuchtigkeit</span></div>
     </div>
     <div class="grid2" style="margin-top:12px">
-      <div class="field"><label>q<sub>v</sub> Standardbedingungen [m³/h]</label><input type="number" id="ld_qv" value="1000" step="50"><span class="field-hint">Volumenstrom bei Normalbedingungen (ρ = 1,20 kg/m³)</span></div>
+      <div class="field"><label>Volumenstrom bei Standardbedingungen q<sub>v</sub> [m³/h]</label><input type="number" id="ld_qv" value="1000" step="50"><span class="field-hint">Volumenstrom bei Normalbedingungen (ρ = 1,20 kg/m³)</span></div>
       <div class="field"></div>
     </div>
   </div>
@@ -1020,7 +1020,7 @@ function calcLeitung(){
   var qv=parseFloat(document.getElementById('vol_strom').value)||0,h=parseFloat(document.getElementById('vollstunden').value)||0,form=document.getElementById('leitungsform').value;
   if(!qv||!h){document.getElementById('res_leitung').style.display='none';return;}
   var vm=interpVmax(qv,h),r='',s='',d='';
-  if(form==='rund_calc'){var A2=qv/3600/vm,dn2=Math.ceil(Math.sqrt(A2/Math.PI)*2*1000/25)*25,An=Math.PI*(dn2/2000)*(dn2/2000),vi2=qv/3600/An;r=mc('Empf. DN',dn2,'mm')+mc('v<sub>max</sub>',vm.toFixed(2),'m/s')+mc('v<sub>ist</sub>',vi2.toFixed(2),'m/s')+mc('A',An.toFixed(4),'m²');s='<div class="status-bar status-cool"><i class="ti ti-check"></i> DN '+dn2+' mm empfohlen</div>';d='Tab.49 | '+h+' h/a';}
+  if(form==='rund_calc'){var A2=qv/3600/vm,dn2=Math.ceil(Math.sqrt(A2/Math.PI)*2*1000/25)*25,An=Math.PI*(dn2/2000)*(dn2/2000),vi2=qv/3600/An;r=mc('Empf. DN',dn2,'mm')+mc('Zulässig v<sub>max</sub>',vm.toFixed(2),'m/s')+mc('Geschwindigkeit v<sub>ist</sub>',vi2.toFixed(2),'m/s')+mc('Querschnitt A',An.toFixed(4),'m²');s='<div class="status-bar status-cool"><i class="ti ti-check"></i> DN '+dn2+' mm empfohlen</div>';d='Tab.49 | '+h+' h/a';}
   else if(form==='rechteckig_calc'||form==='oval_calc'){
     var fixSide=document.getElementById('rect_fixed_side').value,fixVal=parseFloat(document.getElementById('rect_fixed_val').value)||0,isOval=(form==='oval_calc');
     if(!fixVal){document.getElementById('res_leitung').style.display='none';return;}
@@ -1028,7 +1028,7 @@ function calcLeitung(){
     for(var it=0;it<300;it++){var ca=(fixSide==='b')?calcMm:fixVal,cb=(fixSide==='b')?fixVal:calcMm,fRC=getF50(Math.max(ca,cb)/Math.min(ca,cb),isOval),vmC=vm*fRC,viC=qv/3600/((ca/1000)*(cb/1000));if(viC<=vmC)break;calcMm+=25;}
     var caF=(fixSide==='b')?calcMm:fixVal,cbF=(fixSide==='b')?fixVal:calcMm,fRF=getF50(Math.max(caF,cbF)/Math.min(caF,cbF),isOval),vmF=vm*fRF,viF=qv/3600/((caF/1000)*(cbF/1000)),lbl=(fixSide==='b')?'Breite a':'Höhe b';
     document.getElementById('rect_calc_result').value=calcMm+' mm';document.getElementById('rect_calc_f').value=fRF.toFixed(3);
-    r=mc(lbl+' (ber.)',calcMm,'mm')+mc('f (Tab.50)',fRF.toFixed(3),'')+mc('v<sub>max</sub>',vmF.toFixed(2),'m/s')+mc('v<sub>ist</sub>',viF.toFixed(2),'m/s');
+    r=mc(lbl+' (ber.)',calcMm,'mm')+mc('Reduktionsfaktor f (Tab. 50)',fRF.toFixed(3),'')+mc('Zulässig v<sub>max</sub>',vmF.toFixed(2),'m/s')+mc('Geschwindigkeit v<sub>ist</sub>',viF.toFixed(2),'m/s');
     s='<div class="status-bar status-cool"><i class="ti ti-check"></i> '+lbl+' = '+calcMm+' mm empfohlen</div>';d='Tab.49+50 | Vorgabe '+fixVal+' mm | '+h+' h/a';
   }
   document.getElementById('r_metrics').innerHTML=r;document.getElementById('r_status_l').innerHTML=s;document.getElementById('r_detail_l').textContent=d;document.getElementById('res_leitung').style.display='block';
@@ -1038,8 +1038,8 @@ function calcLeitung(){
   if(pRund)pRund.style.display=isRund?'block':'none';if(pRect)pRect.style.display=isRect?'block':'none';
   if(isRund)calcPruefen();if(isRect)calcPruefenRect();
 }
-function calcPruefen(){var qv=parseFloat(document.getElementById('vol_strom').value)||0,h=parseFloat(document.getElementById('vollstunden').value)||0,dn=parseFloat(document.getElementById('r_dn_check').value)||0;if(!qv||!h||!dn)return;var vm=interpVmax(qv,h),A=Math.PI*(dn/2000)*(dn/2000),vi=qv/3600/A,ok=vi<=vm,dnMin=Math.ceil(Math.sqrt(qv/3600/vm/Math.PI)*2*1000/25)*25;document.getElementById('r_pruefen_metrics').innerHTML=mc('DN eingegeben',dn,'mm')+mc('v<sub>max</sub>',vm.toFixed(2),'m/s')+mc('v<sub>ist</sub>',vi.toFixed(2),'m/s',ok?'hi-green':'')+mc('A',A.toFixed(4),'m²');document.getElementById('r_pruefen_status').innerHTML='<div class="status-bar '+(ok?'status-ok':'status-err')+'">'+(ok?'<i class="ti ti-check"></i> Eingehalten — DN '+dn+' mm ist ausreichend':'<i class="ti ti-x"></i> Überschreitung — Mindest-DN: '+dnMin+' mm')+'</div>';document.getElementById('r_pruefen_note').innerHTML='v<sub>ist</sub>='+vi.toFixed(2)+' | v<sub>max</sub>='+vm.toFixed(2)+' m/s | Tab.49 | '+h+' h/a';}
-function calcPruefenRect(){var qv=parseFloat(document.getElementById('vol_strom').value)||0,h=parseFloat(document.getElementById('vollstunden').value)||0,a=parseFloat(document.getElementById('r_a_check').value)||0,b=parseFloat(document.getElementById('r_b_check').value)||0;if(!qv||!h||!a||!b)return;var vm=interpVmax(qv,h),form=document.getElementById('leitungsform').value,isOval=(form==='oval_calc'),big=Math.max(a,b),sm=Math.min(a,b),fR=getF50(big/sm,isOval),vmR=vm*fR,A=(a/1000)*(b/1000),vi=qv/3600/A,ok=vi<=vmR;document.getElementById('r_pruefen_metrics').innerHTML=mc('Querschnitt',a+'×'+b,'mm')+mc('f (Tab.50)',fR.toFixed(3),'')+mc('v<sub>max</sub>',vmR.toFixed(2),'m/s')+mc('v<sub>ist</sub>',vi.toFixed(2),'m/s',ok?'hi-green':'');document.getElementById('r_pruefen_status').innerHTML='<div class="status-bar '+(ok?'status-ok':'status-err')+'">'+(ok?'<i class="ti ti-check"></i> Eingehalten':'<i class="ti ti-x"></i> Überschreitung — v<sub>ist</sub> '+vi.toFixed(2)+' > v<sub>max</sub> '+vmR.toFixed(2)+' m/s')+'</div>';document.getElementById('r_pruefen_note').innerHTML='v<sub>ist</sub>='+vi.toFixed(2)+' | v<sub>max</sub>='+vmR.toFixed(2)+' m/s | f='+fR.toFixed(3)+' | Tab.49+50';}
+function calcPruefen(){var qv=parseFloat(document.getElementById('vol_strom').value)||0,h=parseFloat(document.getElementById('vollstunden').value)||0,dn=parseFloat(document.getElementById('r_dn_check').value)||0;if(!qv||!h||!dn)return;var vm=interpVmax(qv,h),A=Math.PI*(dn/2000)*(dn/2000),vi=qv/3600/A,ok=vi<=vm,dnMin=Math.ceil(Math.sqrt(qv/3600/vm/Math.PI)*2*1000/25)*25;document.getElementById('r_pruefen_metrics').innerHTML=mc('DN eingegeben',dn,'mm')+mc('Zulässig v<sub>max</sub>',vm.toFixed(2),'m/s')+mc('Geschwindigkeit v<sub>ist</sub>',vi.toFixed(2),'m/s',ok?'hi-green':'')+mc('Querschnitt A',A.toFixed(4),'m²');document.getElementById('r_pruefen_status').innerHTML='<div class="status-bar '+(ok?'status-ok':'status-err')+'">'+(ok?'<i class="ti ti-check"></i> Eingehalten — DN '+dn+' mm ist ausreichend':'<i class="ti ti-x"></i> Überschreitung — Mindest-DN: '+dnMin+' mm')+'</div>';document.getElementById('r_pruefen_note').innerHTML='v<sub>ist</sub>='+vi.toFixed(2)+' | v<sub>max</sub>='+vm.toFixed(2)+' m/s | Tab.49 | '+h+' h/a';}
+function calcPruefenRect(){var qv=parseFloat(document.getElementById('vol_strom').value)||0,h=parseFloat(document.getElementById('vollstunden').value)||0,a=parseFloat(document.getElementById('r_a_check').value)||0,b=parseFloat(document.getElementById('r_b_check').value)||0;if(!qv||!h||!a||!b)return;var vm=interpVmax(qv,h),form=document.getElementById('leitungsform').value,isOval=(form==='oval_calc'),big=Math.max(a,b),sm=Math.min(a,b),fR=getF50(big/sm,isOval),vmR=vm*fR,A=(a/1000)*(b/1000),vi=qv/3600/A,ok=vi<=vmR;document.getElementById('r_pruefen_metrics').innerHTML=mc('Querschnitt',a+'×'+b,'mm')+mc('Reduktionsfaktor f (Tab. 50)',fR.toFixed(3),'')+mc('Zulässig v<sub>max</sub>',vmR.toFixed(2),'m/s')+mc('Geschwindigkeit v<sub>ist</sub>',vi.toFixed(2),'m/s',ok?'hi-green':'');document.getElementById('r_pruefen_status').innerHTML='<div class="status-bar '+(ok?'status-ok':'status-err')+'">'+(ok?'<i class="ti ti-check"></i> Eingehalten':'<i class="ti ti-x"></i> Überschreitung — v<sub>ist</sub> '+vi.toFixed(2)+' > v<sub>max</sub> '+vmR.toFixed(2)+' m/s')+'</div>';document.getElementById('r_pruefen_note').innerHTML='v<sub>ist</sub>='+vi.toFixed(2)+' | v<sub>max</sub>='+vmR.toFixed(2)+' m/s | f='+fR.toFixed(3)+' | Tab.49+50';}
 
 function calcNettoALD(){var b=parseFloat(document.getElementById('ald_breite').value)||0,h=parseFloat(document.getElementById('ald_hoehe').value)||0,gp=parseFloat(document.getElementById('ald_gitter').value)||60,qv=parseFloat(document.getElementById('q_ald').value)||0;if(!b||!h)return;var aB=(b/1000)*(h/1000),aN=aB*gp/100;document.getElementById('a_brutto').value=aB.toFixed(4);document.getElementById('a_ald').value=aN.toFixed(4);var prev=document.getElementById('ald_v_preview');if(qv&&aN>0){var v=qv/3600/aN,ok=v<=2.0;prev.style.display='block';prev.innerHTML='<div class="status-bar '+(ok?'status-ok':'status-err')+'" style="padding:.5rem .75rem;font-size:12px">'+(ok?'<i class="ti ti-check"></i>':'<i class="ti ti-x"></i>')+' v = '+v.toFixed(2)+' m/s'+(ok?' — eingehalten':' — Überschreitung')+'</div>';}else prev.style.display='none';}
 var fmMin={'1':2,'3':5,'4_klein':8,'4_mittel':12,'4_gross':16,'4_xl':20};
@@ -1100,7 +1100,7 @@ function calcFL(){var anfa=parseFloat(document.getElementById('fl_anfa').value)|
 
 var evTab='m1';
 function switchEVTab(t,el){evTab=t;document.querySelectorAll('#p4 .tab-btn').forEach(function(b){b.classList.remove('active');});el.classList.add('active');document.querySelectorAll('#p4 .tab-content').forEach(function(c){c.classList.remove('active');});document.getElementById('ev_'+t).classList.add('active');}
-function calcEV(){var qv=parseFloat(document.getElementById('ev_qv').value)||0,psfp=parseFloat(document.getElementById('ev_psfp').value)||0,dp=parseFloat(document.getElementById('ev_dp').value)||0,eta=(parseFloat(document.getElementById('ev_eta').value)||55)/100,pv=dp>0?qv*dp/3600/eta:psfp*qv,ev=0,tval=0;if(evTab==='m1'){tval=parseFloat(document.getElementById('ev_tvfld').value)||0;ev=pv*tval/1000;}else{var top=parseFloat(document.getElementById('ev_top').value)||0,f=parseFloat(document.getElementById('ev_f').value)||1;ev=pv*top*f/1000;tval=top*f;}document.getElementById('ev_metrics').innerHTML=mc('P<sub>V</sub>',Math.round(pv),'W')+mc('E<sub>V</sub>',Math.round(ev),'kWh/a','hi-blue')+mc('Volllaststunden',Math.round(tval),'h');document.getElementById('ev_note').innerHTML='Ca. '+Math.round(ev*0.128)+' kg CO₂-Äq./a (CH Strommix).';document.getElementById('res_ev').style.display='block';}
+function calcEV(){var qv=parseFloat(document.getElementById('ev_qv').value)||0,psfp=parseFloat(document.getElementById('ev_psfp').value)||0,dp=parseFloat(document.getElementById('ev_dp').value)||0,eta=(parseFloat(document.getElementById('ev_eta').value)||55)/100,pv=dp>0?qv*dp/3600/eta:psfp*qv,ev=0,tval=0;if(evTab==='m1'){tval=parseFloat(document.getElementById('ev_tvfld').value)||0;ev=pv*tval/1000;}else{var top=parseFloat(document.getElementById('ev_top').value)||0,f=parseFloat(document.getElementById('ev_f').value)||1;ev=pv*top*f/1000;tval=top*f;}document.getElementById('ev_metrics').innerHTML=mc('Ventilatorleistung P<sub>V</sub>',Math.round(pv),'W')+mc('Elektrizitätsbedarf E<sub>V</sub>',Math.round(ev),'kWh/a','hi-blue')+mc('Volllaststunden',Math.round(tval),'h');document.getElementById('ev_note').innerHTML='Ca. '+Math.round(ev*0.128)+' kg CO₂-Äq./a (CH Strommix).';document.getElementById('res_ev').style.display='block';}
 
 function switchWRGTab(t){document.getElementById('wrg_tab_btn_auslegung').classList.toggle('active',t==='auslegung');document.getElementById('wrg_tab_btn_effizienz').classList.toggle('active',t==='effizienz');document.getElementById('wrg_tab_auslegung').style.display=t==='auslegung'?'block':'none';document.getElementById('wrg_tab_effizienz').style.display=t==='effizienz'?'block':'none';}
 function updateTwrg(){var a=parseFloat(document.getElementById('le_taul').value),b=parseFloat(document.getElementById('le_tabl').value),r=parseFloat(document.getElementById('le_rwz_w').value)||0;if(!isNaN(a)&&!isNaN(b))document.getElementById('le_twrg').value=(a+(r/100)*(b-a)).toFixed(1)+' °C';}
@@ -1127,7 +1127,7 @@ function calcLufterhitzer(){
 var hrcReq={'HRC1a':{grenz:73,ziel:78,cop:25},'HRC1x':{grenz:73,ziel:78,cop:25},'HRC2a':{grenz:70,ziel:75,cop:16},'HRC2b':{grenz:73,ziel:78,cop:25},'HRC3a':{grenz:73,ziel:78,cop:25},'HRC3x':{grenz:73,ziel:78,cop:25}};
 function calcHRC(){var kat=document.getElementById('hrc_kat').value,qv=parseFloat(document.getElementById('hrc_qv').value)||0,t11=parseFloat(document.getElementById('hrc_t11').value),t21=parseFloat(document.getElementById('hrc_t21').value),t22=parseFloat(document.getElementById('hrc_t22').value),dp=parseFloat(document.getElementById('hrc_dp').value)||0;if(isNaN(t11)||isNaN(t21)||t11===t21)return;var etaT=(t22-t21)/(t11-t21)*100,qvS=qv/3600,phi=qvS*1.2*1005*Math.abs(t22-t21),pEl=qvS*dp/0.55,cop=pEl>0?phi/pEl:0,req=hrcReq[kat],x11=parseFloat(document.getElementById('hrc_x11').value),x21=parseFloat(document.getElementById('hrc_x21').value),x22=parseFloat(document.getElementById('hrc_x22').value),etaX=(isNaN(x11)||isNaN(x21)||isNaN(x22)||x11===x21)?NaN:(x22-x21)/(x11-x21)*100;document.getElementById('hrc_metrics').innerHTML=mc('η<sub>t,gro</sub>',etaT.toFixed(1),'%',etaT>=req.grenz?'hi-green':'')+mc('Wärmeleistung',Math.round(phi),'W')+mc('ε<sub>hrs</sub>',cop.toFixed(1),'',cop>=req.cop?'hi-green':'')+(isNaN(etaX)?'':mc('η<sub>x</sub> (Info)',etaX.toFixed(1),'%'));document.getElementById('hrc_checks').innerHTML=chk(etaT>=req.grenz,'Grenzwert η<sub>t,gro</sub> ≥ '+req.grenz+' %','Tab. 40 ('+kat+')',etaT.toFixed(1)+' %','Min. '+req.grenz+' %','')+chk(etaT>=req.ziel,'Zielwert η<sub>t,gro</sub> ≥ '+req.ziel+' %','',etaT.toFixed(1)+' %','Ziel '+req.ziel+' %','')+chk(cop>=req.cop,'ε<sub>hrs</sub> ≥ '+req.cop,'',cop.toFixed(1),'Min. '+req.cop,'');document.getElementById('hrc_note').innerHTML='WRG-Kategorie: '+kat+'. Grenzwert: '+req.grenz+' %, Zielwert: '+req.ziel+' %.'+(isNaN(etaX)?'':' η<sub>x</sub> = (x<sub>22</sub> − x<sub>21</sub>) / (x<sub>11</sub> − x<sub>21</sub>) ist nur informativ, ohne Grenzwertprüfung.');document.getElementById('res_hrc').style.display='block';}
 
-function calcWD(){var art=document.getElementById('wd_art').value,lage=document.getElementById('wd_lage').value,dt=parseFloat(document.getElementById('wd_dt').value)||0,lam=parseFloat(document.getElementById('wd_lambda').value)||0.04,preh=parseInt(document.getElementById('wd_preh').value),dMin=0;if(art==='oda'){if(lage==='innen')dMin=preh?60:100;else if(lage==='geschlossen')dMin=30;}else{if(lage==='innen'){if(dt<5)dMin=0;else if(dt<10)dMin=30;else if(dt<15)dMin=60;else dMin=100;}else if(lage==='geschlossen')dMin=60;else dMin=100;}if(lam!==0.04&&dMin>0)dMin=dMin*lam/0.04;var verlust=dMin>0?lam*dt/(dMin/1000):0;document.getElementById('wd_metrics').innerHTML=mc('Dämmdicke',dMin.toFixed(0),'mm')+mc('λ',lam.toFixed(3),'W/(m·K)')+mc('Wärmestrom',dMin>0?verlust.toFixed(1):'—','W/m²');document.getElementById('wd_status').innerHTML='<div class="status-bar status-ok">'+(dMin===0?'<i class="ti ti-check"></i> Keine Dämmung nötig':'<i class="ti ti-check"></i> '+dMin.toFixed(0)+' mm')+'</div>';document.getElementById('wd_note').innerHTML='Tab. 53 SIA 382/1.';document.getElementById('res_wd').style.display='block';}
+function calcWD(){var art=document.getElementById('wd_art').value,lage=document.getElementById('wd_lage').value,dt=parseFloat(document.getElementById('wd_dt').value)||0,lam=parseFloat(document.getElementById('wd_lambda').value)||0.04,preh=parseInt(document.getElementById('wd_preh').value),dMin=0;if(art==='oda'){if(lage==='innen')dMin=preh?60:100;else if(lage==='geschlossen')dMin=30;}else{if(lage==='innen'){if(dt<5)dMin=0;else if(dt<10)dMin=30;else if(dt<15)dMin=60;else dMin=100;}else if(lage==='geschlossen')dMin=60;else dMin=100;}if(lam!==0.04&&dMin>0)dMin=dMin*lam/0.04;var verlust=dMin>0?lam*dt/(dMin/1000):0;document.getElementById('wd_metrics').innerHTML=mc('Dämmdicke',dMin.toFixed(0),'mm')+mc('Wärmeleitfähigkeit λ',lam.toFixed(3),'W/(m·K)')+mc('Wärmestrom',dMin>0?verlust.toFixed(1):'—','W/m²');document.getElementById('wd_status').innerHTML='<div class="status-bar status-ok">'+(dMin===0?'<i class="ti ti-check"></i> Keine Dämmung nötig':'<i class="ti ti-check"></i> '+dMin.toFixed(0)+' mm')+'</div>';document.getElementById('wd_note').innerHTML='Tab. 53 SIA 382/1.';document.getElementById('res_wd').style.display='block';}
 
 function switchCO2Tab(t){document.getElementById('co2tab_manuell').classList.toggle('active',t==='manuell');document.getElementById('co2tab_profil').classList.toggle('active',t==='profil');document.getElementById('co2_tab_manuell').style.display=t==='manuell'?'block':'none';document.getElementById('co2_tab_profil').style.display=t==='profil'?'block':'none';document.getElementById('res_co2').style.display='none';document.getElementById('res_co2p').style.display='none';}
 function calcCO2(){
@@ -1598,7 +1598,7 @@ function hxDrawChart(states,canvas,pb,mode){
   ctx.strokeStyle='#999';ctx.lineWidth=1.2;ctx.strokeRect(pad.l,pad.t,W,H);
 }
 
-function calcLD(){var h=parseFloat(document.getElementById('ld_h').value)||0,theta=parseFloat(document.getElementById('ld_t').value)||20,rh=parseFloat(document.getElementById('ld_rh').value)||50,qvRef=parseFloat(document.getElementById('ld_qv').value)||0,pb=101325*Math.pow(1-0.0065*h/288.15,5.256),pSat=611.2*Math.exp(17.62*theta/(243.12+theta)),pw=rh/100*pSat,T=theta+273.15,rhoT=pb/(287.058*T),x=0.622*pw/(pb-pw),rhoF=pb/(287.058*T)*0.622*(x+1)/(x+0.622),qvK=qvRef*1.20/rhoF;document.getElementById('ld_metrics').innerHTML=mc('p<sub>b</sub>',pb.toFixed(0),'Pa')+mc('ρ trocken',rhoT.toFixed(3),'kg/m³')+mc('ρ feucht',rhoF.toFixed(3),'kg/m³')+mc('q<sub>v</sub> korr.',Math.round(qvK),'m³/h');document.getElementById('ld_note').innerHTML='Bei '+h+' m ü.M., '+theta+' °C, '+rh+' % r.F.';document.getElementById('res_ld').style.display='block';}
+function calcLD(){var h=parseFloat(document.getElementById('ld_h').value)||0,theta=parseFloat(document.getElementById('ld_t').value)||20,rh=parseFloat(document.getElementById('ld_rh').value)||50,qvRef=parseFloat(document.getElementById('ld_qv').value)||0,pb=101325*Math.pow(1-0.0065*h/288.15,5.256),pSat=611.2*Math.exp(17.62*theta/(243.12+theta)),pw=rh/100*pSat,T=theta+273.15,rhoT=pb/(287.058*T),x=0.622*pw/(pb-pw),rhoF=pb/(287.058*T)*0.622*(x+1)/(x+0.622),qvK=qvRef*1.20/rhoF;document.getElementById('ld_metrics').innerHTML=mc('Luftdruck p<sub>b</sub>',pb.toFixed(0),'Pa')+mc('Dichte trocken ρ',rhoT.toFixed(3),'kg/m³')+mc('Dichte feucht ρ',rhoF.toFixed(3),'kg/m³')+mc('Korrigierter Volumenstrom q<sub>v</sub>',Math.round(qvK),'m³/h');document.getElementById('ld_note').innerHTML='Bei '+h+' m ü.M., '+theta+' °C, '+rh+' % r.F.';document.getElementById('res_ld').style.display='block';}
 
 var modalContent={
   about:{
