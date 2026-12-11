@@ -2029,7 +2029,7 @@ function akSchemaSVG(){
   function span(x1,x2,lbl){return '<path d="M'+x1+' 186 v8 H'+x2+' v-8" fill="none" stroke="'+K+'" stroke-width="1.5"/>'+t((x1+x2)/2,214,lbl,12,K,700);}
   // Kanal mit Strömungsrichtung
   s+='<rect x="100" y="'+(D-6)+'" width="736" height="12" rx="6" fill="'+G1+'" stroke="'+G2+'"/>';
-  [175,395,615].forEach(function(x){s+='<path d="M'+(x-5)+' '+(D-4)+' l7 4 l-7 4" fill="none" stroke="'+G4+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>';});
+  [175,395,735].forEach(function(x){s+='<path d="M'+(x-5)+' '+(D-4)+' l7 4 l-7 4" fill="none" stroke="'+G4+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>';});
   // Raum
   s+='<rect x="836" y="52" width="150" height="160" rx="10" fill="'+ORL+'" stroke="'+OR+'" stroke-width="1.5" stroke-dasharray="6 4"/>'+t(911,202,'Raum',12,OR,700);
   s+='<rect x="832" y="'+(D-16)+'" width="8" height="32" rx="2" fill="'+K+'"/>';
@@ -2042,14 +2042,14 @@ function akSchemaSVG(){
   s+='<circle cx="57" cy="'+(D-4)+'" r="3" fill="'+K+'"/>';
   // Schalldämpfer (Kulissen senkrecht)
   function sd(x,lbl){var r=card(x,74,lbl);for(var k=0;k<4;k++)r+='<rect x="'+(x+12+k*14)+'" y="'+(D-24)+'" width="8" height="40" rx="2" fill="'+(k%2?G2:G4)+'"/>';return r;}
-  s+=sd(250,'Primär-SD')+sd(680,'Sekundär-SD');
+  s+=sd(250,'Primär-SD')+sd(559,'Sekundär-SD');
   // Volumenstromregler (Klappe)
   s+=card(445,106,'Volumenstromregler');
   s+='<circle cx="497" cy="'+(D-4)+'" r="19" fill="none" stroke="'+K+'" stroke-width="1.8"/><line x1="485" y1="'+(D+8)+'" x2="509" y2="'+(D-16)+'" stroke="'+OR+'" stroke-width="3" stroke-linecap="round"/><circle cx="497" cy="'+(D-4)+'" r="2.5" fill="'+K+'"/>';
   // Teilstrecken als Klammern unter dem Kanal
-  s+=span(104,246,'Teilstrecke A')+span(328,441,'Teilstrecke B')+span(758,830,'Teilstrecke C');
+  s+=span(104,246,'Teilstrecke A')+span(328,441,'Teilstrecke B')+span(639,830,'Teilstrecke C');
   // Stellen 1–9
-  [[108,'1'],[240,'2'],[334,'3'],[439,'4'],[557,'5'],[764,'6'],[822,'7']].forEach(function(p){s+=mark(p[0],p[1],D);});
+  [[108,'1'],[240,'2'],[334,'3'],[439,'4'],[555,'5'],[641,'6'],[822,'7']].forEach(function(p){s+=mark(p[0],p[1],D);});
   s+=mark(868,'8',D-10)+mark(935,'9',D-12);
   return '<svg viewBox="0 0 1000 224" role="img" aria-label="Schema der Lüftungsanlage mit Teilstrecken A, B, C und Stellen 1 bis 9" style="width:100%;height:auto;display:block;font-family:Signika,Arial,sans-serif">'+s+'</svg>';
 }
