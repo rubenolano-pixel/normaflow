@@ -55,14 +55,14 @@ footer{background:var(--nf-white);padding:1.125rem 2.5rem;display:flex;align-ite
   <aside class="sidebar">
     <div class="sidebar-section">Strömungstechnik</div>
     <div class="sidebar-item active" onclick="showPanel(0,this)"><i class="ti ti-vector-triangle"></i><span class="sidebar-item-label">Dimensionierung von Luftleitungen</span><span class="norm-chip">§ 5.11</span></div>
-    <div class="sidebar-item" onclick="showPanel(1,this)"><i class="ti ti-wind"></i><span class="sidebar-item-label">Aussenluftfassung</span><span class="norm-chip">§ 5.12</span><span class="beta-chip">Beta</span></div>
-    <div class="sidebar-item" onclick="showPanel(2,this)"><i class="ti ti-arrow-bar-to-down"></i><span class="sidebar-item-label">Luftvolumenstrom</span><span class="norm-chip">§ 5.4</span><span class="beta-chip">Beta</span></div>
-    <div class="sidebar-item" onclick="showPanel(3,this)"><i class="ti ti-window"></i><span class="sidebar-item-label">Fensterlüftung</span><span class="norm-chip">Anh. I</span><span class="beta-chip">Beta</span></div>
+    <div class="sidebar-item" onclick="showPanel(1,this)"><i class="ti ti-wind"></i><span class="sidebar-item-label">Aussenluftfassung</span><span class="norm-chip">§ 5.12</span></div>
+    <div class="sidebar-item" onclick="showPanel(2,this)"><i class="ti ti-arrow-bar-to-down"></i><span class="sidebar-item-label">Luftvolumenstrom</span><span class="norm-chip">§ 5.4</span></div>
+    <div class="sidebar-item" onclick="showPanel(3,this)"><i class="ti ti-window"></i><span class="sidebar-item-label">Fensterlüftung</span><span class="norm-chip">Anh. I</span></div>
     <div class="sidebar-divider"></div>
     <div class="sidebar-section">Energie &amp; Effizienz</div>
     <div class="sidebar-item" onclick="showPanel(5,this)"><i class="ti ti-temperature"></i><span class="sidebar-item-label">Lufterhitzer- und Luftkühlerleistung</span><span class="norm-chip">§ 5.7</span></div>
-    <div class="sidebar-item" onclick="showPanel(4,this)"><i class="ti ti-chart-bar"></i><span class="sidebar-item-label">Elektrizitätsbedarf</span><span class="norm-chip">Anh. G</span><span class="beta-chip">Beta</span></div>
-    <div class="sidebar-item" onclick="showPanel(6,this)"><i class="ti ti-layout-grid"></i><span class="sidebar-item-label">Wärmedämmung</span><span class="norm-chip">§ 5.14</span><span class="beta-chip">Beta</span></div>
+    <div class="sidebar-item" onclick="showPanel(4,this)"><i class="ti ti-chart-bar"></i><span class="sidebar-item-label">Elektrizitätsbedarf</span><span class="norm-chip">Anh. G</span></div>
+    <div class="sidebar-item" onclick="showPanel(6,this)"><i class="ti ti-layout-grid"></i><span class="sidebar-item-label">Wärmedämmung</span><span class="norm-chip">§ 5.14</span></div>
     <div class="sidebar-divider"></div>
     <div class="sidebar-section">Raumklima</div>
     <div class="sidebar-item" onclick="showPanel(7,this)"><i class="ti ti-molecule"></i><span class="sidebar-item-label">CO₂-Konzentration</span><span class="norm-chip">§ 5.4.5</span></div>
@@ -201,8 +201,7 @@ footer{background:var(--nf-white);padding:1.125rem 2.5rem;display:flex;align-ite
 </div>
 
 <!-- P1: Aussenluftfassung -->
-<div class="panel" id="p1"><div class="panel-wrap"><div class="watermark">BETA</div><div class="panel-content">
-  <div class="beta-banner"><div class="beta-banner-icon"><i class="ti ti-flask"></i></div><div class="beta-banner-body"><div class="beta-banner-title">Beta</div><div class="beta-banner-sub">Ergebnisse mit SIA 382/1:2025 gegenprüfen.</div></div></div>
+<div class="panel" id="p1"><div class="panel-wrap"><div class="panel-content">
   <div class="panel-header"><div class="panel-title">Aussenluftfassung</div><span class="norm-ref"><i class="ti ti-file-text" style="font-size:12px"></i> SIA 382/1 Ziff. 5.12.2 + 5.12.4</span></div>
   <div class="form-section"><div class="form-section-title">Standort &amp; Lage</div>
     <div class="grid2"><div class="field"><label>Höhe über Terrain [m]</label><input type="number" id="h_terrain" value="3.0" step="0.1"><span class="field-hint">Unterkante Gitter über Geländeoberfläche</span></div><div class="field"><label>Max. Schneehöhe [m]</label><input type="number" id="h_schnee" value="0.5" step="0.1"><span class="field-hint">Massgebende Schneehöhe am Standort</span></div></div>
@@ -225,8 +224,7 @@ footer{background:var(--nf-white);padding:1.125rem 2.5rem;display:flex;align-ite
 </div></div></div>
 
 <!-- P2: Luftvolumenstrom -->
-<div class="panel" id="p2"><div class="panel-wrap"><div class="watermark">BETA</div><div class="panel-content">
-  <div class="beta-banner"><div class="beta-banner-icon"><i class="ti ti-flask"></i></div><div class="beta-banner-body"><div class="beta-banner-title">Beta</div><div class="beta-banner-sub">Ergebnisse mit SIA 382/1:2025 gegenprüfen.</div></div></div>
+<div class="panel" id="p2"><div class="panel-wrap"><div class="panel-content">
   <div class="panel-header"><div class="panel-title">Luftvolumenstrom-Bemessung</div><div class="panel-desc">Berechnung des erforderlichen Zuluft-Volumenstroms. Massgebend ist der grösste Wert.</div><span class="norm-ref"><i class="ti ti-file-text" style="font-size:12px"></i> SIA 382/1 § 5.4</span><span class="norm-ref-2024"><i class="ti ti-file-text" style="font-size:12px"></i> SIA 2024:2015</span></div>
   <div class="vs-tabs"><button class="vs-tab-btn active" id="vstab_manuell" onclick="switchVSTab('manuell')">Manuelle Eingabe</button><button class="vs-tab-btn" id="vstab_sia2024" onclick="switchVSTab('sia2024')">SIA 2024 Nutzung</button></div>
   <div id="vs_tab_manuell">
@@ -307,8 +305,7 @@ footer{background:var(--nf-white);padding:1.125rem 2.5rem;display:flex;align-ite
 </div></div></div>
 
 <!-- P3: Fensterlüftung -->
-<div class="panel" id="p3"><div class="panel-wrap"><div class="watermark">BETA</div><div class="panel-content">
-  <div class="beta-banner"><div class="beta-banner-icon"><i class="ti ti-flask"></i></div><div class="beta-banner-body"><div class="beta-banner-title">Beta</div><div class="beta-banner-sub">Ergebnisse gegenprüfen.</div></div></div>
+<div class="panel" id="p3"><div class="panel-wrap"><div class="panel-content">
   <div class="panel-header"><div class="panel-title">Fensterlüftung &amp; Nachtauskühlung</div><span class="norm-ref"><i class="ti ti-file-text" style="font-size:12px"></i> SIA 382/1 Anhang I</span></div>
   <div class="form-section"><div class="form-section-title">Geometrie</div>
     <div class="grid3">
@@ -340,8 +337,7 @@ footer{background:var(--nf-white);padding:1.125rem 2.5rem;display:flex;align-ite
 </div></div></div>
 
 <!-- P4: Elektrizitätsbedarf -->
-<div class="panel" id="p4"><div class="panel-wrap"><div class="watermark">BETA</div><div class="panel-content">
-  <div class="beta-banner"><div class="beta-banner-icon"><i class="ti ti-flask"></i></div><div class="beta-banner-body"><div class="beta-banner-title">Beta</div><div class="beta-banner-sub">Ergebnisse gegenprüfen.</div></div></div>
+<div class="panel" id="p4"><div class="panel-wrap"><div class="panel-content">
   <div class="panel-header"><div class="panel-title">Jährlicher Elektrizitätsbedarf</div><span class="norm-ref"><i class="ti ti-file-text" style="font-size:12px"></i> SIA 382/1 Anh. G</span></div>
   <div class="form-section"><div class="form-section-title">Methode</div>
     <div class="tab-row"><button class="tab-btn active" onclick="switchEVTab('m1',this)">Volllaststunden</button><button class="tab-btn" onclick="switchEVTab('m2',this)">Steuer-/Regelfaktor</button></div>
@@ -373,8 +369,7 @@ footer{background:var(--nf-white);padding:1.125rem 2.5rem;display:flex;align-ite
 </div></div></div>
 
 <!-- P5: Lufterhitzer -->
-<div class="panel" id="p5"><div class="panel-wrap"><div class="watermark">BETA</div><div class="panel-content">
-  <div class="beta-banner"><div class="beta-banner-icon"><i class="ti ti-flask"></i></div><div class="beta-banner-body"><div class="beta-banner-title">Beta — In Überprüfung</div><div class="beta-banner-sub">Ergebnisse mit SIA 382/1:2025 gegenprüfen.</div></div></div>
+<div class="panel" id="p5"><div class="panel-wrap"><div class="panel-content">
   <div class="panel-header"><div class="panel-title">Lufterhitzer- und Luftkühlerleistung</div><div class="panel-desc">Vollständige Auslegung: Massenstrom → Rückwärmzahl WRG → Heizleistung Lufterhitzer → Kühlerleistung → Energieeinsparung. Inkl. WRG-Effizienzprüfung nach SIA 382/1 Tab. 40.</div><span class="norm-ref"><i class="ti ti-file-text" style="font-size:12px"></i> SIA 382/1 § 5.7, Tab. 40</span></div>
   <div class="vs-tabs"><button class="vs-tab-btn active" id="wrg_tab_btn_auslegung" onclick="switchWRGTab('auslegung')">Auslegung Heizen &amp; Kühlen</button><button class="vs-tab-btn" id="wrg_tab_btn_effizienz" onclick="switchWRGTab('effizienz')">WRG-Effizienzprüfung</button></div>
   <div id="wrg_tab_auslegung">
@@ -448,8 +443,7 @@ footer{background:var(--nf-white);padding:1.125rem 2.5rem;display:flex;align-ite
 </div></div></div>
 
 <!-- P6: Wärmedämmung -->
-<div class="panel" id="p6"><div class="panel-wrap"><div class="watermark">BETA</div><div class="panel-content">
-  <div class="beta-banner"><div class="beta-banner-icon"><i class="ti ti-flask"></i></div><div class="beta-banner-body"><div class="beta-banner-title">Beta</div><div class="beta-banner-sub">Ergebnisse gegenprüfen.</div></div></div>
+<div class="panel" id="p6"><div class="panel-wrap"><div class="panel-content">
   <div class="panel-header"><div class="panel-title">Wärmedämmung Luftleitungen</div><span class="norm-ref"><i class="ti ti-file-text" style="font-size:12px"></i> SIA 382/1 § 5.14</span></div>
   <div class="form-section"><div class="form-section-title">Leitungseigenschaften</div>
     <div class="grid2">
@@ -477,8 +471,7 @@ footer{background:var(--nf-white);padding:1.125rem 2.5rem;display:flex;align-ite
 </div></div></div>
 
 <!-- P7: CO2 -->
-<div class="panel" id="p7"><div class="panel-wrap"><div class="watermark">BETA</div><div class="panel-content">
-  <div class="beta-banner"><div class="beta-banner-icon"><i class="ti ti-flask"></i></div><div class="beta-banner-body"><div class="beta-banner-title">Beta</div><div class="beta-banner-sub">Ergebnisse gegenprüfen.</div></div></div>
+<div class="panel" id="p7"><div class="panel-wrap"><div class="panel-content">
   <div class="panel-header"><div class="panel-title">CO₂-Konzentration (instationär)</div><span class="norm-ref"><i class="ti ti-file-text" style="font-size:12px"></i> SIA 382/1 § 5.4.5, Gl. (30)</span><span class="norm-ref-2024"><i class="ti ti-file-text" style="font-size:12px"></i> SIA 2024:2015 Belegungsprofile</span></div>
   <div class="vs-tabs"><button class="vs-tab-btn active" id="co2tab_manuell" onclick="switchCO2Tab('manuell')">Manuelle Eingabe</button><button class="vs-tab-btn" id="co2tab_profil" onclick="switchCO2Tab('profil')">SIA 2024 Tagesprofil 24 h</button></div>
   <div id="co2_tab_manuell">
@@ -566,8 +559,7 @@ footer{background:var(--nf-white);padding:1.125rem 2.5rem;display:flex;align-ite
 </div></div></div>
 
 <!-- P8: h,x-Diagramm Rechner -->
-<div class="panel" id="p8"><div class="panel-wrap"><div class="watermark">BETA</div><div class="panel-content">
-  <div class="beta-banner"><div class="beta-banner-icon"><i class="ti ti-flask"></i></div><div class="beta-banner-body"><div class="beta-banner-title">Beta</div><div class="beta-banner-sub">Psychrometrische Berechnungen nach ASHRAE / SIA 382/1 Anhang D. Ergebnisse gegenprüfen.</div></div></div>
+<div class="panel" id="p8"><div class="panel-wrap"><div class="panel-content">
   <div class="panel-header">
     <div class="panel-title">h,x-Diagramm Rechner</div>
     <div class="panel-desc">Startzustand definieren und bis zu 4 Luftbehandlungsschritte simulieren. Alle Zustandspunkte werden im Mollier h,x-Diagramm dargestellt und berechnet.</div>
@@ -693,8 +685,7 @@ footer{background:var(--nf-white);padding:1.125rem 2.5rem;display:flex;align-ite
 </div></div></div>
 
 <!-- P9: Luftdichte -->
-<div class="panel" id="p9"><div class="panel-wrap"><div class="watermark">BETA</div><div class="panel-content">
-  <div class="beta-banner"><div class="beta-banner-icon"><i class="ti ti-flask"></i></div><div class="beta-banner-body"><div class="beta-banner-title">Beta</div><div class="beta-banner-sub">Ergebnisse gegenprüfen.</div></div></div>
+<div class="panel" id="p9"><div class="panel-wrap"><div class="panel-content">
   <div class="panel-header"><div class="panel-title">Luftdichte &amp; Luftdruck</div><span class="norm-ref"><i class="ti ti-file-text" style="font-size:12px"></i> SIA 382/1 § 1.12</span></div>
   <div class="form-section"><div class="form-section-title">Eingangsdaten</div>
     <div class="grid3">
@@ -1276,7 +1267,7 @@ var modalContent={
   about:{
     sub:'Über das Tool',
     title:'Normaflow',
-    body:'<p>Normaflow ist ein webbasiertes Berechnungstool für Lüftungsplaner. Es unterstützt bei der schnellen, normenkonformen Dimensionierung von Lüftungsanlagen — von der Luftleitungsdimensionierung über die Aussenluftfassung bis zum psychrometrischen h,x-Diagramm.</p><p>Alle Berechnungen orientieren sich an SIA 382/1:2025 und SIA 2024:2015. Module mit dem Hinweis «Beta» befinden sich noch in Überprüfung — Ergebnisse vor der praktischen Verwendung bitte gegenprüfen.</p>'
+    body:'<p>Normaflow ist ein webbasiertes Berechnungstool für Lüftungsplaner. Es unterstützt bei der schnellen, normenkonformen Dimensionierung von Lüftungsanlagen — von der Luftleitungsdimensionierung über die Aussenluftfassung bis zum psychrometrischen h,x-Diagramm.</p><p>Alle Berechnungen orientieren sich an SIA 382/1:2025 und SIA 2024:2015. Ergebnisse vor der praktischen Verwendung bitte gegenprüfen.</p>'
   },
   sia382:{
     sub:'Norm',
