@@ -840,11 +840,12 @@ footer{flex-direction:column;align-items:flex-start;gap:.5rem;padding:1rem}
   <div class="form-section"><div class="form-section-title">1 · Nutzung</div>
     <div class="grid3">
       <div class="field"><label>Nutzung (SIA 2024)</label><select id="ak_nutz" onchange="akNutzChange()"></select><span class="field-hint">Bestimmt Beurteilungspegel und Nachhallzeit</span></div>
-      <div class="field"><label>Beurteilungspegel haustechn. Anlagen [dB(A)]</label><input type="text" id="ak_grenz" readonly value="—"><span class="field-hint">Geräusche haustechnischer Anlagen (SIA 181 / SIA MB 2024)</span></div>
       <div class="field"><label>Nachhallzeit [s]</label><input type="text" id="ak_T" readonly value="—"><span class="field-hint">Gemäss SIA 181 / SIA MB 2024 für die Nutzung</span></div>
     </div>
     <div class="grid3" style="margin-top:12px">
-      <div class="field"><label>Beurteilungspegel abweichend [dB(A)]</label><input type="number" id="ak_grenz_man" step="1"><span class="field-hint">Optional: ersetzt den Wert der Nutzung, z.B. projektspezifische Anforderung</span></div>
+      <div class="field"><label>Beurteilungspegel gemäss Nutzung [dB(A)]</label><input type="text" id="ak_grenz" readonly value="—"><span class="field-hint">Wird aus der gewählten Nutzung übernommen (SIA 181 / SIA MB 2024)</span></div>
+      <div class="field"><label>Beurteilungspegel eigener Wert [dB(A)]</label><input type="number" id="ak_grenz_man" step="1" placeholder="leer = Wert der Nutzung" oninput="akGrenzUpdate()"><span class="field-hint">Optional, z.B. projektspezifische Anforderung. Hat Vorrang vor dem Wert der Nutzung</span></div>
+      <div class="field"><label>Massgebender Beurteilungspegel [dB(A)]</label><input type="text" id="ak_grenz_eff" readonly value="—"><span class="field-hint" id="ak_grenz_eff_hint">Dieser Wert wird für die Berechnung verwendet</span></div>
     </div>
   </div>
 
@@ -964,7 +965,7 @@ footer{flex-direction:column;align-items:flex-start;gap:.5rem;padding:1rem}
   <div class="tab-content" id="ak_tab_beispiel">
     <div class="sia-info"><i class="ti ti-info-circle"></i><div class="sia-info-text">Rechenbeispiel «Theorieraum» (28.02.2026). Mit <b>«Beispiel laden»</b> im Tab Rechner werden alle Eingaben übernommen und berechnet.</div></div>
     <div class="form-section"><div class="form-section-title">1 · Nutzung und Anforderung</div>
-      <div class="result-note">Für den Theorieraum gilt ein projektspezifischer Beurteilungspegel von <b>28 dB(A)</b>. Er wird im Feld «Beurteilungspegel abweichend» eingetragen. Die Nachhallzeit von 0.7 s stammt aus der gewählten Nutzung «12.8 Garderobe, Dusche».</div>
+      <div class="result-note">Für den Theorieraum gilt ein projektspezifischer Beurteilungspegel von <b>28 dB(A)</b>. Er wird im Feld «Beurteilungspegel eigener Wert» eingetragen. Die Nachhallzeit von 0.7 s stammt aus der gewählten Nutzung «12.8 Garderobe, Dusche».</div>
     </div>
     <div class="form-section"><div class="form-section-title">2 · Schallquellen und Schalldämpfer [dB]</div>
       <div style="overflow-x:auto"><table class="sum-table ak-res" style="background:var(--nf-white)"><thead><tr><th>Grösse</th><th>63</th><th>125</th><th>250</th><th>500</th><th>1k</th><th>2k</th><th>4k</th><th>8k</th></tr></thead><tbody>
@@ -1716,7 +1717,9 @@ function switchAKTab(t,el){document.querySelectorAll('#p10 .tab-btn').forEach(fu
 function akNum(id){var e=document.getElementById(id);if(!e||e.value==='')return null;var v=parseFloat(e.value);return isNaN(v)?null:v;}
 function akBand(pref){var a=[];for(var i=0;i<8;i++)a.push(akNum(pref+'_'+i));return a;}
 function akSel(){var i=document.getElementById('ak_nutz').value;return i===''?null:AK_NUTZ[+i];}
-function akNutzChange(){var n=akSel();document.getElementById('ak_grenz').value=n&&n[2]!==null?n[2]:'—';document.getElementById('ak_T').value=n&&n[3]!==null?n[3]:'—';}
+function akNutzChange(){var n=akSel();document.getElementById('ak_grenz').value=n&&n[2]!==null?n[2]:'—';document.getElementById('ak_T').value=n&&n[3]!==null?n[3]:'—';akGrenzUpdate();}
+function akGrenzUpdate(){var n=akSel(),m=akNum('ak_grenz_man'),nv=n&&n[2]!==null?n[2]:null;document.getElementById('ak_grenz_eff').value=m!==null?m:(nv!==null?nv:'—');document.getElementById('ak_grenz_eff_hint').textContent=m!==null?'Eigener Wert wird verwendet':(nv!==null?'Wert der Nutzung wird verwendet':'Kein Beurteilungspegel: Nutzung wählen oder eigenen Wert eintragen');}
+window.addEventListener('load',akGrenzUpdate);
 function akPosChange(){var i=document.getElementById('ak_pos').value;document.getElementById('ak_omega').value=i===''?'—':AK_POS[+i][1].toFixed(3);document.getElementById('ak_Q').value=i===''?'—':AK_POS[+i][2];}
 function akAddNetz(s,idx,len){
   var c=document.getElementById('ak_netz_'+s);if(c.children.length>=10)return;
@@ -1829,7 +1832,7 @@ function akLoadExample(){
   function band(pref,a){a.forEach(function(v,i){set(pref+'_'+i,v);});}
   function netzIdx(name){for(var i=0;i<AK_NETZ.length;i++)if(AK_NETZ[i][0]===name)return i;return '';}
   var iN='';AK_NUTZ.forEach(function(n,i){if(n[1]==='12.8')iN=i;});
-  set('ak_nutz',iN);akNutzChange();set('ak_grenz_man',28);
+  set('ak_nutz',iN);set('ak_grenz_man',28);akNutzChange();
   set('ak_fan_u','dB');band('ak_fan',[58.1,57,57.6,54.2,51,49.8,52,40.1]);
   set('ak_vsr_u','dB');band('ak_vsr',[62,61,54,53,50,48,46,37]);
   band('ak_sdp',[5,9,17,13,8,5,8,8]);band('ak_sds',[5,14,30,32,34,25,17,14]);
@@ -1878,7 +1881,7 @@ function akPrint(){
    '<div class="akp-head"><div class="akp-logo"><div class="nav-logo-mark">'+document.querySelector('.nav-logo-mark').innerHTML+'</div><span class="akp-brand">Normaflow</span></div><div class="akp-meta">'+(v('ak_proj')?'<b>'+akEsc(v('ak_proj'))+'</b><br>':'')+'Akustikberechnung Lüftungsanlage<br>'+(v('ak_bearb')?'Bearbeitet von '+akEsc(v('ak_bearb'))+' · ':'')+'Erstellt am '+ds+'</div></div>'+
    '<div class="akp-title">Schalldämpfer-Auslegung'+(room?' – '+akEsc(room):'')+'</div>'+
    '<div class="akp-sub">Oktavbänder 63–8000 Hz · Beurteilungspegel gemäss SIA 181 / SIA MB 2024</div>'+(v('ak_bem')?'<div class="akp-sub"><b>Bemerkung:</b> '+akEsc(v('ak_bem'))+'</div>':'')+st+
-   '<div class="akp-grid"><div class="akp-block"><div class="akp-h">Nutzung und Raum</div>'+kv([['Nutzung (SIA 2024)',nz],['Beurteilungspegel [dB(A)]',L.N9===null?'–':L.N9+(v('ak_grenz_man')!==''?' (abweichend)':'')],['Nachhallzeit [s]',L.T===null?'–':L.T],['Raumfläche [m²]',v('ak_fl')],['Raumhöhe [m]',v('ak_hoe')],['Absorptionsvermögen A [m²]',L.Aabs===null?'–':L.Aabs.toFixed(1)],['Raumdämpfung [dB]',L.dR===null?'–':L.dR.toFixed(1)]])+'</div>'+
+   '<div class="akp-grid"><div class="akp-block"><div class="akp-h">Nutzung und Raum</div>'+kv([['Nutzung (SIA 2024)',nz],['Beurteilungspegel [dB(A)]',L.N9===null?'–':L.N9+(v('ak_grenz_man')!==''?' (eigener Wert)':' (gemäss Nutzung)')],['Nachhallzeit [s]',L.T===null?'–':L.T],['Raumfläche [m²]',v('ak_fl')],['Raumhöhe [m]',v('ak_hoe')],['Absorptionsvermögen A [m²]',L.Aabs===null?'–':L.Aabs.toFixed(1)],['Raumdämpfung [dB]',L.dR===null?'–':L.dR.toFixed(1)]])+'</div>'+
    '<div class="akp-block"><div class="akp-h">Luftauslass</div>'+kv([['Anströmfläche [m²]',v('ak_S')],['Position',pos],['Verhältnis Länge/Höhe',v('ak_lh')],['Anzahl Luftdurchlässe',v('ak_n')],['Effektive Auslassfläche [m²]',v('ak_aeff')],['Entfernung Betrachtungspunkt [m]',v('ak_r')]])+'</div></div>'+
    '<div class="akp-block"><div class="akp-h">Schallquellen und Schalldämpfer</div>'+src+'</div>'+
    '<div class="akp-block"><div class="akp-h">Leitungsnetz</div>'+netz+'</div>'+
