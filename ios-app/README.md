@@ -30,14 +30,19 @@ Jede Änderung an `index.html` auf `main` baut über GitHub Actions automatisch 
 
 ## Im App Store veröffentlichen
 
-In App Store Connect bei der App ausfüllen und «Zur Prüfung einreichen»:
+Store-Texte (Deutsch) liegen in `fastlane/metadata/`, Screenshots für iPhone 6,9" und iPad 13" in `fastlane/screenshots/`. Datenschutz- und Support-Seite liegen als `datenschutz.html` und `support.html` im Repo und erscheinen auf GitHub Pages.
 
-- Screenshots (iPhone 6,9" und iPad 13"), Beschreibung, Schlüsselwörter, Support-URL (z. B. die Website)
-- **Datenschutzrichtlinie-URL** (Pflicht). Die App sammelt keine Daten; Eingaben bleiben lokal auf dem Gerät. Unter «App-Datenschutz» → «Keine Daten erfasst».
-- Altersfreigabe-Fragebogen, Kategorie z. B. «Produktivität» oder «Dienstprogramme»
+**Einmalig in App Store Connect** (die API von Apple lässt diese Angaben nicht zu):
+
+1. App → Preise und Verfügbarkeit → Preis **Kostenlos**, Länder wählen.
+2. App → App-Datenschutz → Datenschutzrichtlinie-URL `https://rubenolano-pixel.github.io/normaflow/datenschutz.html`, Datenerfassung **«Keine Daten erfasst»**, veröffentlichen.
+3. App → Allgemeine Informationen → Altersfreigabe: Fragebogen ausfüllen (alles «Nein»).
+4. Version 1.0 → App-Review-Informationen: Kontaktname, Telefon, E-Mail für Apple. «Anmeldung erforderlich» ausschalten.
+
+**Danach einreichen**: Actions → «iOS-App im App Store einreichen» → Run workflow. Der Ablauf lädt Texte und Screenshots hoch, wählt den neuesten TestFlight-Build und reicht ihn zur Prüfung ein. Nach der Freigabe durch Apple (meist 1–3 Tage) erscheint die App automatisch im Store. Mit «einreichen» = aus nur Texte und Bilder aktualisieren.
+
 - Exportkonformität ist bereits beantwortet (`ITSAppUsesNonExemptEncryption = NO`).
-
-Hinweis: Apple lehnt Apps manchmal ab, die «nur eine Website» sind (Richtlinie 4.2). Für Normaflow spricht, dass die Rechner vollständig offline in der App laufen. Bei einer Ablehnung kann man native Funktionen ergänzen (z. B. PDF teilen über das iOS-Teilen-Menü).
+- Apple lehnt Apps manchmal ab, die «nur eine Website» sind (Richtlinie 4.2). Für Normaflow sprechen: alle Rechner laufen offline in der App, und der A4-Bericht wird nativ als PDF erzeugt und über das iOS-Teilen-Menü gesichert.
 
 ## Lokal auf dem Mac (optional)
 
@@ -55,4 +60,6 @@ Benötigt Node.js 24 und Xcode 26.
 - `scripts/build-www.mjs` kopiert `../index.html` nach `www/` und ersetzt die Online-Quellen (Tabler-Icons von jsDelivr, Signika von Google Fonts) durch lokale Dateien aus `node_modules`. Taucht in `index.html` eine neue externe Quelle auf, bricht der Build mit einer Meldung ab.
 - `ios/` ist das Xcode-Projekt (von Capacitor erzeugt, Swift Package Manager, keine CocoaPods).
 - `assets/` enthält Quellbilder für App-Icon und Startbild; neu erzeugen mit `npx capacitor-assets generate --ios`.
+- `ios/App/App/CapacitorView.swift` leitet `window.print()` (A4-Bericht) auf ein natives PDF mit Teilen-Menü um, weil die iOS-WebView nicht drucken kann.
+- `.github/workflows/ios-appstore.yml` lädt Store-Texte und Screenshots hoch und reicht ein (fastlane deliver).
 - `.github/workflows/ios-app.yml` baut bei Pull Requests einen unsignierten Simulator-Build als Test und auf `main` bzw. manuell den signierten Build für TestFlight.

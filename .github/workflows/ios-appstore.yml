@@ -1,0 +1,79 @@
+name: iOS-App im App Store einreichen
+
+# Lädt Store-Texte (ios-app/fastlane/metadata) und Screenshots (ios-app/fastlane/screenshots) zu App Store Connect
+# und reicht – wenn gewählt – den neuesten TestFlight-Build zur Prüfung bei Apple ein.
+# Voraussetzung: Der Workflow «iOS-App» hat einen Build hochgeladen und Apple hat ihn verarbeitet (TestFlight zeigt ihn an).
+# Braucht dieselben Secrets wie «iOS-App»: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8.
+
+on:
+  workflow_dispatch:
+    inputs:
+      einreichen:
+        description: 'Nach dem Hochladen der Texte und Bilder direkt zur Prüfung einreichen'
+        type: boolean
+        default: true
+      version:
+        description: 'App-Version im Store (wie MARKETING_VERSION im Xcode-Projekt)'
+        type: string
+        default: '1.0'
+
+jobs:
+  store:
+    runs-on: macos-26
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: ios-app
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Secrets prüfen
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          if [ -z "$ASC_KEY_P8" ] || [ -z "$ASC_KEY_ID" ] || [ -z "$ASC_ISSUER_ID" ]; then
+            echo "::error::Secrets ASC_KEY_ID, ASC_ISSUER_ID oder ASC_KEY_P8 fehlen (siehe ios-app/README.md)."
+            exit 1
+          fi
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+
+      - name: fastlane installieren
+        run: gem install fastlane --no-document
+
+      - name: API-Schlüssel für fastlane ablegen
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/keys"
+          ruby -rjson -e 'puts JSON.generate({key_id: ENV["ASC_KEY_ID"], issuer_id: ENV["ASC_ISSUER_ID"], key: ENV["ASC_KEY_P8"], in_house: false})' > "$RUNNER_TEMP/keys/asc.json"
+
+      - name: Store-Eintrag aktualisieren und einreichen
+        env:
+          SUBMIT: ${{ inputs.einreichen }}
+          APP_VERSION: ${{ inputs.version }}
+        run: |
+          fastlane deliver \
+            --api_key_path "$RUNNER_TEMP/keys/asc.json" \
+            --app_identifier ch.normaflow.app \
+            --app_version "$APP_VERSION" \
+            --platform ios \
+            --metadata_path fastlane/metadata \
+            --screenshots_path fastlane/screenshots \
+            --overwrite_screenshots true \
+            --skip_binary_upload true \
+            --force true \
+            --run_precheck_before_submit false \
+            --submit_for_review "$SUBMIT" \
+            --automatic_release true \
+            --submission_information '{"add_id_info_uses_idfa": false, "export_compliance_uses_encryption": false}'
+
+      - name: Schlüssel entfernen
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/keys"

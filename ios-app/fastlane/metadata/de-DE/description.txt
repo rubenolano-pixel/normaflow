@@ -1,0 +1,23 @@
+Normaflow ist das Berechnungstool für Lüftungsplanerinnen und Lüftungsplaner in der Schweiz. Alle Rechner folgen der SIA 382/1:2025 und dem Merkblatt SIA 2024 und laufen vollständig offline auf dem Gerät.
+
+RECHNER
+• Dimensionierung von Luftleitungen – maximale Luftgeschwindigkeit nach Volumenstrom und Volllaststunden, Reduktionsfaktor für Nicht-Rund-Leitungen
+• Aussenluftfassung – Lage und Abstände nach SIA 382/1
+• Luftvolumenstrom – Bemessung des Zuluft-Volumenstroms, auch mit SIA-2024-Nutzungen
+• Fensterlüftung und Nachtauskühlung
+• Lufterhitzer- und Luftkühlerleistung inkl. WRG-Effizienzprüfung
+• Elektrizitätsbedarf pro Jahr
+• Wärmedämmung von Luftleitungen
+• CO₂-Konzentration mit Tagesverlauf nach SIA-2024-Belegungsprofil
+• h,x-Diagramm-Rechner mit bis zu vier Luftbehandlungsschritten
+• Luftdichte und Luftdruck
+• Schalldämpfer-Auslegung in Oktavbändern 63–8000 Hz
+
+PRAKTISCH
+• Ergebnisse werden bei jeder Eingabe sofort aktualisiert
+• Jedes Feld mit ausgeschriebener Bezeichnung und kurzem Hinweis
+• Eingaben bleiben auf dem Gerät gespeichert
+• Diagramme gestochen scharf auf Retina-Displays
+• Kein Konto, keine Werbung, keine Datenerfassung
+
+Hinweis: Normaflow unterstützt die Planung, ersetzt aber nicht die Prüfung durch eine Fachperson und nicht die Normtexte selbst.
