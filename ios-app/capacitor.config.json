@@ -1,0 +1,11 @@
+{
+  "appId": "ch.normaflow.app",
+  "appName": "Normaflow",
+  "webDir": "www",
+  "backgroundColor": "#ffffff",
+  "ios": {
+    "contentInset": "always",
+    "backgroundColor": "#ffffff",
+    "scheme": "Normaflow"
+  }
+}
