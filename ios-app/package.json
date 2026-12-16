@@ -1,0 +1,21 @@
+{
+  "name": "normaflow-ios",
+  "version": "1.0.0",
+  "private": true,
+  "description": "iOS-App (Capacitor) für Normaflow – bündelt index.html aus dem Repo-Stamm",
+  "scripts": {
+    "build": "node scripts/build-www.mjs",
+    "sync": "node scripts/build-www.mjs && npx cap sync ios",
+    "open": "npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/ios": "^9.2.0",
+    "@fontsource/signika": "^5.3.1",
+    "@tabler/icons-webfont": "2.44.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.2.0"
+  }
+}
