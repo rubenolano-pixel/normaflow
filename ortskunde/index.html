@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Ortskunde – Standort- und Pflichtencheck Schweiz</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f5f0e6; --paper2:#ece5d6; --ink:#1c1a16; --mute:#6f695d; --line:#d9d0bd;
+  --red:#b3402a; --amber:#b5791a; --green:#3d6b4a; --blue:#2f5d8a;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --shadow:0 10px 40px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:var(--sans);color:var(--ink);background:#20241f;font-size:15px;line-height:1.4;overflow:hidden}
+button,input{font:inherit;color:inherit}
+a{color:var(--blue)}
+#map{position:fixed;inset:0;background:#20241f}
+.leaflet-container{font-family:var(--sans)}
+.leaflet-control-attribution{font-size:10px;background:rgba(245,240,230,.8)!important}
+.gem-label{font-family:var(--serif);color:#fff;font-size:26px;text-shadow:0 1px 8px rgba(0,0,0,.8);white-space:nowrap;text-align:center;pointer-events:none}
+.gem-label small{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.14em;font-weight:600}
+
+/* Kopf */
+#top{position:fixed;z-index:1000;top:0;left:0;right:0;padding:12px;display:flex;gap:10px;align-items:flex-start;pointer-events:none}
+#top>*{pointer-events:auto}
+.brand{font-family:var(--serif);font-size:30px;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.7);line-height:44px;padding:0 4px;font-style:italic}
+#searchwrap{position:relative;flex:1;max-width:520px}
+#q{width:100%;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--paper);padding:0 44px 0 18px;box-shadow:var(--shadow);outline:none}
+#q:focus{border-color:var(--ink)}
+#qclear{position:absolute;right:6px;top:6px;width:32px;height:32px;border:0;border-radius:50%;background:transparent;font-size:18px;color:var(--mute);cursor:pointer}
+#sugg{position:absolute;top:50px;left:0;right:0;background:var(--paper);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;display:none}
+#sugg button{display:block;width:100%;text-align:left;border:0;background:none;padding:11px 18px;border-bottom:1px solid var(--line);cursor:pointer}
+#sugg button:last-child{border-bottom:0}
+#sugg button:hover,#sugg button:focus{background:var(--paper2)}
+#sugg small{color:var(--mute);margin-left:6px}
+
+/* Karte/Panel */
+#panel{position:fixed;z-index:900;left:12px;top:68px;width:420px;max-height:calc(100% - 80px);background:var(--paper);border-radius:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden}
+#handle{display:none}
+#tabs{display:flex;gap:4px;padding:10px 10px 0;flex-shrink:0;overflow-x:auto;scrollbar-width:none}
+#tabs::-webkit-scrollbar{display:none}
+#tabs button{border:0;background:transparent;padding:8px 14px;border-radius:18px;cursor:pointer;color:var(--mute);white-space:nowrap;font-weight:500}
+#tabs button[aria-selected=true]{background:var(--ink);color:var(--paper)}
+#body{overflow-y:auto;padding:14px 18px 20px;-webkit-overflow-scrolling:touch}
+.view{display:none}.view.on{display:block}
+h1{font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.05;margin:4px 0 2px}
+h2{font-family:var(--serif);font-weight:400;font-size:22px;margin:22px 0 6px}
+.sub{color:var(--mute);font-size:13px;margin-bottom:10px}
+.kv{display:grid;grid-template-columns:42% 58%;border-top:1px solid var(--line)}
+.kv>div{padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;overflow-wrap:anywhere}
+.kv>div:nth-child(odd){color:var(--mute);padding-right:8px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:1px 8px;font-size:12px;color:var(--mute);margin:0 4px 4px 0;background:#fff8}
+.tag.r{border-color:var(--red);color:var(--red)} .tag.a{border-color:var(--amber);color:var(--amber)} .tag.g{border-color:var(--green);color:var(--green)}
+.note{font-size:12px;color:var(--mute);margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:20px;padding:8px 16px;cursor:pointer;text-decoration:none;font-weight:500;font-size:14px;margin:4px 6px 4px 0}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.chips button{border:1px solid var(--line);background:transparent;border-radius:18px;padding:7px 13px;cursor:pointer;font-weight:500}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.grp{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:18px 0 6px;font-weight:600;display:flex;align-items:center;gap:8px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex-shrink:0}
+.dot.ja{background:var(--red)}.dot.pruefen{background:var(--amber)}.dot.info{background:var(--green)}
+.item{border-top:1px solid var(--line);padding:9px 0;display:grid;grid-template-columns:26px 1fr;gap:4px}
+.item input{width:18px;height:18px;margin-top:2px;accent-color:var(--ink)}
+.item summary{cursor:pointer;font-weight:600;list-style:none}
+.item summary::-webkit-details-marker{display:none}
+.item .why{font-size:13px;color:var(--ink);background:var(--paper2);border-radius:8px;padding:5px 9px;margin-top:5px;font-weight:400}
+.item p{margin:7px 0 0;font-size:14px}
+.item .meta{font-size:12px;color:var(--mute);margin-top:6px}
+.item.done summary{text-decoration:line-through;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:6px 6px 6px 0;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:500}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.tog{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.tog input{width:18px;height:18px;accent-color:var(--ink)}
+.links a{display:block;padding:9px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.links a::after{content:" ↗";color:var(--mute)}
+.links small{display:block;color:var(--mute)}
+#cesium{position:fixed;inset:0;z-index:5;display:none;background:#20241f}
+#cesium .cesium-viewer-bottom{display:none}
+.src{border-top:1px solid var(--line);padding:11px 0;display:grid;grid-template-columns:16px 1fr;gap:8px}
+.src .dot{margin-top:6px}.dot.g{background:var(--green)}.dot.a{background:var(--amber)}.dot.r{background:var(--red)}.dot.n{background:#b9b1a0}
+.src b{display:block}.src .v{font-weight:600;font-size:13px;margin:2px 0}.src .v.g{color:var(--green)}.src .v.a{color:var(--amber)}.src .v.r{color:var(--red)}.src .v.n{color:var(--mute)}
+.src p{margin:3px 0 0;font-size:14px}.src small{color:var(--mute)}
+.big{font-family:var(--serif);font-size:44px;line-height:1}
+.box{background:var(--paper2);border-radius:14px;padding:12px 14px;margin:10px 0}
+.fld{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.fld label{font-size:12px;color:var(--mute);display:block}
+.fld input,.fld select,textarea,.full{width:100%;border:1px solid var(--line);background:#fffdf8;border-radius:10px;padding:8px 10px;font:inherit}
+textarea{min-height:170px;font-size:13px;line-height:1.35}
+.mail{border-top:1px solid var(--line);padding:10px 0}
+.mail summary{cursor:pointer;font-weight:600}
+.mail .to{font-size:13px;color:var(--mute);margin:6px 0}
+ul.tight{margin:6px 0 0 18px;padding:0;font-size:14px}ul.tight li{margin:3px 0}
+#toast{position:fixed;z-index:2000;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:9px 16px;border-radius:20px;display:none;font-size:14px}
+.load{color:var(--mute);padding:20px 0}
+@media (max-width:760px){
+  .brand{display:none}
+  #searchwrap{max-width:none}
+  #panel{left:0;right:0;top:auto;bottom:0;width:auto;height:58%;max-height:none;border-radius:22px 22px 0 0;transition:height .25s}
+  #panel.min{height:96px}
+  #panel.max{height:calc(100% - 68px)}
+  #handle{display:block;border:0;background:none;width:100%;height:18px;padding:0;cursor:pointer;flex-shrink:0}
+  #handle::before{content:"";display:block;width:44px;height:4px;border-radius:2px;background:var(--line);margin:8px auto 0}
+  #tabs{padding-top:2px}
+  h1{font-size:28px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div id="cesium"></div>
+
+<div id="top">
+  <div class="brand">Ortskunde</div>
+  <div id="searchwrap">
+    <input id="q" type="search" autocomplete="off" placeholder="Adresse in der Schweiz suchen …" aria-label="Adresse suchen">
+    <button id="qclear" aria-label="Eingabe löschen">×</button>
+    <div id="sugg" role="listbox"></div>
+  </div>
+</div>
+
+<section id="panel" aria-label="Standortinformationen">
+  <button id="handle" aria-label="Panel vergrössern oder verkleinern"></button>
+  <nav id="tabs" role="tablist">
+    <button role="tab" data-v="standort" aria-selected="true">Standort</button>
+    <button role="tab" data-v="gebaeude" aria-selected="false">Gebäude</button>
+    <button role="tab" data-v="energie" aria-selected="false">Wärmequellen</button>
+    <button role="tab" data-v="luft" aria-selected="false">Luft &amp; Lärm</button>
+    <button role="tab" data-v="wasser" aria-selected="false">Entwässerung</button>
+    <button role="tab" data-v="pflichten" aria-selected="false">Pflichten</button>
+    <button role="tab" data-v="plaene" aria-selected="false">Pläne &amp; Anfragen</button>
+    <button role="tab" data-v="nachweis" aria-selected="false">Nachweis</button>
+    <button role="tab" data-v="drei" aria-selected="false">3D</button>
+    <button role="tab" data-v="karten" aria-selected="false">Karten &amp; Links</button>
+  </nav>
+  <div id="body">
+    <div class="view on" id="v-standort">
+      <h1>Alles zum Standort, bevor geplant wird.</h1>
+      <p class="sub">Adresse suchen oder ein Gebäude auf der Karte antippen. Die Daten kommen live vom Bund (swisstopo, GWR, BFE, BAG, ARE).</p>
+      <div class="chips" id="demo">
+        <button data-q="Albert-Einstein-Strasse 15 Winterthur">Albert-Einstein-Strasse 15, Winterthur</button>
+        <button data-q="Bahnhofstrasse 1 Davos Platz">Bahnhofstrasse 1, Davos</button>
+        <button data-q="Kramgasse 49 Bern">Kramgasse 49, Bern</button>
+      </div>
+      <p class="note">Arbeitshilfe für die Vorabklärung, keine Rechtsauskunft. Kantonale und kommunale Vorschriften sind im Einzelfall zu prüfen.</p>
+    </div>
+    <div class="view" id="v-gebaeude"><p class="load">Noch kein Standort gewählt.</p></div>
+    <div class="view" id="v-energie"><p class="load">Noch kein Standort gewählt.</p></div>
+    <div class="view" id="v-luft"><p class="load">Noch kein Standort gewählt.</p></div>
+    <div class="view" id="v-wasser"><p class="load">Noch kein Standort gewählt.</p></div>
+    <div class="view" id="v-pflichten"><p class="load">Noch kein Standort gewählt.</p></div>
+    <div class="view" id="v-plaene"><p class="load">Noch kein Standort gewählt.</p></div>
+    <div class="view" id="v-nachweis"><p class="load">Noch kein Standort gewählt.</p></div>
+    <div class="view" id="v-drei"><p class="load">Noch kein Standort gewählt.</p></div>
+    <div class="view" id="v-karten"></div>
+  </div>
+</section>
+<div id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="app1.js"></script>
+<script src="app2.js"></script>
+<script src="app3.js"></script>
+<script src="app4.js"></script>
+</body>
+</html>
