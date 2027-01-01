@@ -28,9 +28,9 @@ jobs:
     env:
       HAS_SIGNING: ${{ secrets.ASC_KEY_P8 != '' && secrets.ASC_KEY_ID != '' && secrets.ASC_ISSUER_ID != '' && secrets.APPLE_TEAM_ID != '' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
@@ -74,7 +74,8 @@ jobs:
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
-          BUILD_NUMBER=$(( 100 + ${{ github.run_number }} ))
+          BUILD_NUMBER=$(date -u +%y%m%d%H%M)
+          echo "BUILD_NUMBER=$BUILD_NUMBER" >> "$GITHUB_ENV"
           xcodebuild archive \
             -project ios/App/App.xcodeproj -scheme App -configuration Release \
             -destination 'generic/platform=iOS' \
@@ -115,7 +116,7 @@ jobs:
             -authenticationKeyPath "$RUNNER_TEMP/keys/AuthKey_${ASC_KEY_ID}.p8" \
             -authenticationKeyID "$ASC_KEY_ID" \
             -authenticationKeyIssuerID "$ASC_ISSUER_ID"
-          echo "Build $(( 100 + ${{ github.run_number }} )) ist hochgeladen. In App Store Connect → TestFlight erscheint er nach der Verarbeitung (meist 5–30 Minuten)."
+          echo "Build $BUILD_NUMBER ist hochgeladen. In App Store Connect → TestFlight erscheint er nach der Verarbeitung (meist 5–30 Minuten)."
 
       - name: Schlüssel entfernen
         if: always()

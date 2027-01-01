@@ -1,42 +1,122 @@
 name: iOS-App im App Store einreichen
 
-# Lädt Store-Texte (ios-app/fastlane/metadata) und Screenshots (ios-app/fastlane/screenshots) zu App Store Connect
-# und reicht – wenn gewählt – den neuesten TestFlight-Build zur Prüfung bei Apple ein.
-# Voraussetzung: Der Workflow «iOS-App» hat einen Build hochgeladen und Apple hat ihn verarbeitet (TestFlight zeigt ihn an).
-# Braucht dieselben Secrets wie «iOS-App»: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8.
+# Ein Klick bis zur Einreichung, ohne TestFlight-Testphase:
+# baut und signiert die App aus index.html, lädt sie mit Store-Texten (ios-app/fastlane/metadata) und
+# Screenshots (ios-app/fastlane/screenshots) zu App Store Connect, wartet auf die Verarbeitung bei Apple
+# und reicht sie zur Prüfung ein. Nach der Freigabe erscheint die App automatisch im App Store.
+# Braucht die Secrets APPLE_TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (siehe ios-app/README.md).
 
 on:
   workflow_dispatch:
     inputs:
       einreichen:
-        description: 'Nach dem Hochladen der Texte und Bilder direkt zur Prüfung einreichen'
+        description: 'Zur Prüfung bei Apple einreichen (aus = nur hochladen und Store-Eintrag aktualisieren)'
         type: boolean
         default: true
       version:
-        description: 'App-Version im Store (wie MARKETING_VERSION im Xcode-Projekt)'
+        description: 'App-Version im Store (z. B. 1.0, 1.1)'
         type: string
         default: '1.0'
+
+concurrency:
+  group: ios-appstore
+  cancel-in-progress: false
 
 jobs:
   store:
     runs-on: macos-26
-    timeout-minutes: 30
+    timeout-minutes: 120
     defaults:
       run:
         working-directory: ios-app
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Secrets prüfen
         env:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
-          if [ -z "$ASC_KEY_P8" ] || [ -z "$ASC_KEY_ID" ] || [ -z "$ASC_ISSUER_ID" ]; then
-            echo "::error::Secrets ASC_KEY_ID, ASC_ISSUER_ID oder ASC_KEY_P8 fehlen (siehe ios-app/README.md)."
+          if [ -z "$ASC_KEY_P8" ] || [ -z "$ASC_KEY_ID" ] || [ -z "$ASC_ISSUER_ID" ] || [ -z "$APPLE_TEAM_ID" ]; then
+            echo "::error::Secrets APPLE_TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID oder ASC_KEY_P8 fehlen (siehe ios-app/README.md)."
             exit 1
           fi
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: ios-app/package-lock.json
+
+      - name: Abhängigkeiten installieren
+        run: npm ci
+
+      - name: Web-Inhalt bauen und ins Xcode-Projekt kopieren
+        run: npm run sync
+
+      - name: Schlüssel ablegen
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/keys"
+          printf '%s\n' "$ASC_KEY_P8" > "$RUNNER_TEMP/keys/AuthKey_${ASC_KEY_ID}.p8"
+          ruby -rjson -e 'puts JSON.generate({key_id: ENV["ASC_KEY_ID"], issuer_id: ENV["ASC_ISSUER_ID"], key: ENV["ASC_KEY_P8"], in_house: false})' > "$RUNNER_TEMP/keys/asc.json"
+
+      - name: Archiv bauen und signieren
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APP_VERSION: ${{ inputs.version }}
+        run: |
+          BUILD_NUMBER=$(date -u +%y%m%d%H%M)
+          echo "Version $APP_VERSION, Build $BUILD_NUMBER"
+          xcodebuild archive \
+            -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/Normaflow.xcarchive" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/keys/AuthKey_${ASC_KEY_ID}.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
+            CODE_SIGN_STYLE=Automatic \
+            MARKETING_VERSION="$APP_VERSION" \
+            CURRENT_PROJECT_VERSION="$BUILD_NUMBER" | tail -n 40
+
+      - name: IPA exportieren
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>export</string>
+            <key>teamID</key><string>${APPLE_TEAM_ID}</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>uploadSymbols</key><true/>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          EOF
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/Normaflow.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/keys/AuthKey_${ASC_KEY_ID}.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+          IPA=$(ls "$RUNNER_TEMP"/export/*.ipa | head -n 1)
+          test -f "$IPA"
+          echo "IPA=$IPA" >> "$GITHUB_ENV"
 
       - uses: ruby/setup-ruby@v1
         with:
@@ -45,16 +125,7 @@ jobs:
       - name: fastlane installieren
         run: gem install fastlane --no-document
 
-      - name: API-Schlüssel für fastlane ablegen
-        env:
-          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
-          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
-          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
-        run: |
-          mkdir -p "$RUNNER_TEMP/keys"
-          ruby -rjson -e 'puts JSON.generate({key_id: ENV["ASC_KEY_ID"], issuer_id: ENV["ASC_ISSUER_ID"], key: ENV["ASC_KEY_P8"], in_house: false})' > "$RUNNER_TEMP/keys/asc.json"
-
-      - name: Store-Eintrag aktualisieren und einreichen
+      - name: Hochladen, Store-Eintrag aktualisieren und einreichen
         env:
           SUBMIT: ${{ inputs.einreichen }}
           APP_VERSION: ${{ inputs.version }}
@@ -64,10 +135,10 @@ jobs:
             --app_identifier ch.normaflow.app \
             --app_version "$APP_VERSION" \
             --platform ios \
+            --ipa "$IPA" \
             --metadata_path fastlane/metadata \
             --screenshots_path fastlane/screenshots \
             --overwrite_screenshots true \
-            --skip_binary_upload true \
             --force true \
             --run_precheck_before_submit false \
             --submit_for_review "$SUBMIT" \
