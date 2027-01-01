@@ -100,6 +100,12 @@ textarea{min-height:170px;font-size:13px;line-height:1.35}
 .mail summary{cursor:pointer;font-weight:600}
 .mail .to{font-size:13px;color:var(--mute);margin:6px 0}
 ul.tight{margin:6px 0 0 18px;padding:0;font-size:14px}ul.tight li{margin:3px 0}
+#legbtn{position:fixed;z-index:950;top:68px;right:12px;display:none;border:1px solid var(--line);background:var(--paper);border-radius:20px;padding:8px 14px;font-weight:600;font-size:14px;box-shadow:var(--shadow);cursor:pointer}
+#legbox{position:fixed;z-index:950;top:112px;right:12px;width:min(340px,calc(100% - 24px));max-height:44%;overflow:auto;background:var(--paper);border-radius:16px;box-shadow:var(--shadow);padding:12px 14px;display:none}
+#legbox b{display:block;font-size:13px;margin:8px 0 4px}#legbox b:first-child{margin-top:0}
+.legimg{display:block;max-width:100%;background:#fff;border-radius:8px;padding:6px;margin:4px 0 8px}
+.leg{padding:0 0 6px 28px;border-bottom:1px solid var(--line)}
+@media (min-width:761px){#legbox{max-height:70%}}
 #toast{position:fixed;z-index:2000;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:9px 16px;border-radius:20px;display:none;font-size:14px}
 .load{color:var(--mute);padding:20px 0}
 @media (max-width:760px){
@@ -165,6 +171,8 @@ ul.tight{margin:6px 0 0 18px;padding:0;font-size:14px}ul.tight li{margin:3px 0}
     <div class="view" id="v-karten"></div>
   </div>
 </section>
+<button id="legbtn" aria-expanded="false">Legende</button>
+<div id="legbox" aria-label="Legende der eingeblendeten Karten"></div>
 <div id="toast"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
