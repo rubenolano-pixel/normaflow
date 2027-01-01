@@ -168,9 +168,39 @@ ul.tight{margin:6px 0 0 18px;padding:0;font-size:14px}ul.tight li{margin:3px 0}
 <div id="toast"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="app1.js"></script>
-<script src="app2.js"></script>
-<script src="app3.js"></script>
-<script src="app4.js"></script>
+<div id="gate" style="position:fixed;inset:0;z-index:5000;background:#20241f;display:flex;align-items:center;justify-content:center;padding:20px">
+  <form id="gateform" style="background:var(--paper);border-radius:22px;padding:26px;max-width:360px;width:100%;box-shadow:var(--shadow)">
+    <div style="font-family:var(--serif);font-size:34px;font-style:italic;line-height:1">Ortskunde</div>
+    <p class="sub" style="margin:8px 0 14px">Zugang nur mit Code.</p>
+    <label for="gatecode" style="font-size:12px;color:var(--mute)">Zugangscode</label>
+    <input id="gatecode" type="password" class="full" autocomplete="current-password" autocapitalize="characters" style="margin:4px 0 10px">
+    <label style="display:flex;gap:8px;align-items:center;font-size:13px;margin-bottom:12px"><input type="checkbox" id="gatekeep" checked> Auf diesem Gerät angemeldet bleiben</label>
+    <button class="btn" type="submit" style="margin:0">Öffnen</button>
+    <div id="gatemsg" class="sub" style="margin:10px 0 0;min-height:18px"></div>
+  </form>
+</div>
+<script>
+(function(){
+  var PARTS = 4, IT = 250000, msg = document.getElementById('gatemsg'), data = null;
+  function b64(s){ var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
+  async function load(){ if (data) return data; var t = await Promise.all(Array.from({length: PARTS}, function(_, i){ return fetch('d' + (i + 1) + '.txt').then(function(r){ if (!r.ok) throw new Error('load'); return r.text(); }); })); data = b64(t.join('').trim()); return data; }
+  async function unlock(code, keep){
+    msg.textContent = 'Wird geöffnet …';
+    var d; try { d = await load(); } catch(e){ msg.textContent = 'Daten konnten nicht geladen werden. Verbindung prüfen.'; return false; }
+    try {
+      var km = await crypto.subtle.importKey('raw', new TextEncoder().encode(code.trim().toUpperCase()), 'PBKDF2', false, ['deriveKey']);
+      var key = await crypto.subtle.deriveKey({name: 'PBKDF2', salt: d.slice(0, 16), iterations: IT, hash: 'SHA-256'}, km, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
+      var pt = await crypto.subtle.decrypt({name: 'AES-GCM', iv: d.slice(16, 28)}, key, d.slice(28));
+      var sc = document.createElement('script'); sc.textContent = new TextDecoder().decode(pt); document.body.appendChild(sc);
+      document.getElementById('gate').remove();
+      try { if (keep) localStorage.setItem('ok.gate', code.trim().toUpperCase()); } catch(e){}
+      return true;
+    } catch(e){ msg.textContent = 'Code stimmt nicht.'; try { localStorage.removeItem('ok.gate'); } catch(e2){} return false; }
+  }
+  document.getElementById('gateform').addEventListener('submit', function(e){ e.preventDefault(); unlock(document.getElementById('gatecode').value, document.getElementById('gatekeep').checked); });
+  var saved = null; try { saved = localStorage.getItem('ok.gate'); } catch(e){}
+  if (saved) unlock(saved, true);
+})();
+</script>
 </body>
 </html>
