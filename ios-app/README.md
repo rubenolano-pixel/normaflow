@@ -8,7 +8,7 @@ Jede Änderung an `index.html` auf `main` baut über GitHub Actions automatisch 
 |---|---|
 | App-Name | Normaflow |
 | Bundle-ID | `ch.normaflow.app` (änderbar in `capacitor.config.json` und im Xcode-Projekt) |
-| Version | 1.0, Build-Nummer = 100 + Laufnummer des Workflows |
+| Version | 1.0 (beim Einreichen wählbar), Build-Nummer = Datum und Uhrzeit (UTC, JJMMTTHHMM) |
 | Mindest-iOS | 16, iPhone und iPad |
 
 ## Einmalig einrichten (nur bei Apple und GitHub, ca. 15 Minuten)
@@ -26,7 +26,7 @@ Jede Änderung an `index.html` auf `main` baut über GitHub Actions automatisch 
    | `ASC_ISSUER_ID` | Issuer ID aus Schritt 3 |
    | `ASC_KEY_P8` | gesamter Text der `.p8`-Datei, inkl. `-----BEGIN PRIVATE KEY-----` und `-----END PRIVATE KEY-----` |
 
-6. **Ersten Build starten**: Repository → Actions → «iOS-App» → Run workflow. Nach 10–20 Minuten erscheint der Build in App Store Connect unter TestFlight. Auf dem iPhone die App **TestFlight** installieren und Normaflow von dort laden.
+6. **Optional: Test über TestFlight**: Repository → Actions → «iOS-App» → Run workflow. Nach 10–20 Minuten erscheint der Build in App Store Connect unter TestFlight. Für den direkten Weg in den Store diesen Schritt überspringen (siehe unten).
 
 ## Im App Store veröffentlichen
 
@@ -39,7 +39,7 @@ Store-Texte (Deutsch) liegen in `fastlane/metadata/`, Screenshots für iPhone 6,
 3. App → Allgemeine Informationen → Altersfreigabe: Fragebogen ausfüllen (alles «Nein»).
 4. Version 1.0 → App-Review-Informationen: Kontaktname, Telefon, E-Mail für Apple. «Anmeldung erforderlich» ausschalten.
 
-**Danach einreichen**: Actions → «iOS-App im App Store einreichen» → Run workflow. Der Ablauf lädt Texte und Screenshots hoch, wählt den neuesten TestFlight-Build und reicht ihn zur Prüfung ein. Nach der Freigabe durch Apple (meist 1–3 Tage) erscheint die App automatisch im Store. Mit «einreichen» = aus nur Texte und Bilder aktualisieren.
+**Danach einreichen, ohne TestFlight**: Actions → «iOS-App im App Store einreichen» → Run workflow. Der Ablauf baut und signiert die App, lädt sie mit Texten und Screenshots hoch, wartet, bis Apple den Build verarbeitet hat (meist 10–30 Minuten), und reicht ihn zur Prüfung ein. Nach der Freigabe durch Apple (meist 1–3 Tage) erscheint die App automatisch im Store. Mit «einreichen» = aus werden nur Build, Texte und Bilder hochgeladen. Für ein Update die Version erhöhen (z. B. 1.1).
 
 - Exportkonformität ist bereits beantwortet (`ITSAppUsesNonExemptEncryption = NO`).
 - Apple lehnt Apps manchmal ab, die «nur eine Website» sind (Richtlinie 4.2). Für Normaflow sprechen: alle Rechner laufen offline in der App, und der A4-Bericht wird nativ als PDF erzeugt und über das iOS-Teilen-Menü gesichert.
